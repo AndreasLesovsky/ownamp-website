@@ -1,0 +1,57 @@
+{% import "macros/ui.njk" as ui with context %}
+{% block php %}{% endblock %}
+<!doctype html>
+<html lang="{{ lang }}" data-look="hifi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ meta.title }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  {% if page.index === false %}
+  <meta name="robots" content="noindex">
+  {% else %}
+  <link rel="canonical" href="{{ path | absolute }}">
+  {% if alternates.length > 1 %}
+  {% for entry in alternates %}
+  <link rel="alternate" hreflang="{{ entry.code }}" href="{{ entry.url | absolute }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ alternates[0].url | absolute }}">
+  {% endif %}
+  {% endif %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eff0f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)">
+  <script src="{{ assets['theme.js'] }}"></script>
+  <link rel="preload" href="{{ assets['archivo-latin.woff2'] }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ styles.site }}">
+  {% block styles %}{% endblock %}
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  {% if page.index !== false %}
+  <meta property="og:type" content="{{ 'article' if guide else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ language.ogLocale }}">
+  <meta property="og:url" content="{{ path | absolute }}">
+  <meta property="og:title" content="{{ meta.title }}">
+  <meta property="og:description" content="{{ meta.description }}">
+  <meta property="og:image" content="{{ preview | absolute }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.guides.pictures[still] if still else t.home.meta.picture_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  {% block data %}{% endblock %}
+</head>
+<body{% block body_attributes %}{% endblock %}>
+  <a class="skip-link visually-hidden-focusable" href="#main">{{ t.site.skip }}</a>
+  {% include "partials/header.njk" %}
+  <main id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+  {% include "partials/footer.njk" %}
+  {% block scripts %}<script type="module" src="{{ assets['site.js'] }}"></script>{% endblock %}
+</body>
+</html>

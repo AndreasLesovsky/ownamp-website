@@ -1,0 +1,50 @@
+{# Small building blocks used by the layouts and sections. #}
+
+{% macro icon(name, class="") %}<svg class="icon{{ ' ' + class if class }}" aria-hidden="true"><use href="{{ icons.sprite }}#{{ name }}"/></svg>{% endmacro %}
+
+{% macro picture(name, alt, sizes, class="", eager=false, texture=null) %}
+{% set file = image(name) %}
+<img{% if class %} class="{{ class }}"{% endif %} src="{{ file.variants[file.variants.length - 1].url }}" srcset="{{ file | srcset }}" sizes="{{ sizes }}" width="{{ file.width }}" height="{{ file.height }}" alt="{{ alt }}"{% if texture %} data-texture="{{ file.textures[texture] }}"{% endif %}{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+
+{# A still from the 3D stage, in the finish of the page. #}
+{% macro still(name, alt, sizes) %}
+{{ picture('stage/' + name + '-dark', alt, sizes, 'only-dark') }}
+{{ picture('stage/' + name + '-light', alt, sizes, 'only-light') }}
+{%- endmacro %}
+
+{% macro guideCard(guide) %}
+<li class="guide-card">
+  {{ still(guide.still, '', '(width < 768px) 90vw, 30vw') }}
+  <h3><a class="stretched-link" href="{{ guide.url }}">{{ guide.short }}</a></h3>
+  <p>{{ guide.teaser }}</p>
+</li>
+{%- endmacro %}
+
+{# The main call to action. The release switch in site.config.mjs decides where it leads. After the release
+   Google's own badge takes the place of the key as soon as src/files/google-play-<language>.svg exists. #}
+{% macro cta(class="key") %}
+{% if released %}
+{% set badge = assets['google-play-' + lang + '.svg'] or null %}
+{% if badge and 'header-cta' not in class %}
+<a class="store-badge" href="{{ site.release.playStoreUrl }}&amp;hl={{ lang }}"><img src="{{ badge }}" width="180" height="53" alt="{{ t.site.cta.store }}"></a>
+{%- else %}
+<a class="{{ class }}" href="{{ site.release.playStoreUrl }}&amp;hl={{ lang }}">{{ t.site.cta.store }}</a>
+{%- endif %}
+{%- else %}
+<a class="{{ class }}" href="{{ url('home') }}?subject=beta#contact" data-subject="beta"><span class="led" aria-hidden="true"></span>{{ t.site.cta.beta }}</a>
+{%- endif %}
+{% endmacro %}
+
+{% macro finishSwitch(id) %}
+<fieldset class="finish-switch" data-finish-switch>
+  <legend class="visually-hidden">{{ t.site.finish.label }}</legend>
+  {% for value, symbol in { light: 'sun', dark: 'moon', auto: 'monitor' } %}
+  <label class="finish-option" title="{{ t.site.finish[value] }}">
+    <input class="visually-hidden" type="radio" name="finish-{{ id }}" value="{{ value }}">
+    {{ icon(symbol) }}
+    <span class="visually-hidden">{{ t.site.finish[value] }}</span>
+  </label>
+  {% endfor %}
+</fieldset>
+{% endmacro %}

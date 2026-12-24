@@ -1,0 +1,24 @@
+{# Text pages: breadcrumb, one heading, content on a quiet ground. #}
+{% extends "layouts/base.njk" %}
+{% block body_attributes %} class="plain"{% endblock %}
+{% block main %}
+{% if still %}
+<figure class="page-still">{{ ui.still(still, t.guides.pictures[still], '(width < 768px) 100vw, 66vw') }}</figure>
+{% endif %}
+<div class="container page{{ ' page-with-still' if still }}">
+  {% block breadcrumb %}
+  <nav class="page-path" aria-label="{{ t.site.breadcrumb }}">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ url('home') }}">{{ t.site.start }}</a></li>
+      {% if guide %}
+      <li class="breadcrumb-divider" aria-hidden="true"></li>
+      <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ url('guides') }}">{{ t.site.nav.guides }}</a></li>
+      {% endif %}
+      <li class="breadcrumb-divider" aria-hidden="true"></li>
+      <li class="breadcrumb-item"><a class="breadcrumb-link active" href="{{ path }}" aria-current="page">{% block crumb %}{% endblock %}</a></li>
+    </ol>
+  </nav>
+  {% endblock %}
+  {% block content %}{% endblock %}
+</div>
+{% endblock %}

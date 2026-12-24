@@ -1,0 +1,9 @@
+{% extends "layouts/plain.njk" %}
+{% block breadcrumb %}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-title">{{ t.guides.missing.title }}</h1>
+  <p class="page-lead">{{ t.guides.missing.text }}</p>
+</header>
+<p><a class="key" href="{{ url('home') }}">{{ t.guides.missing.home }}</a></p>
+{% endblock %}

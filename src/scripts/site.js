@@ -1,0 +1,40 @@
+// Behaviour of every page: finish switch, menu, header.
+import Drawer from 'bootstrap/js/dist/drawer.js';
+import { initFinishSwitch } from './lib/finish.js';
+
+const root = document.documentElement;
+
+initFinishSwitch();
+
+// Header: a plate as soon as the page has moved, and the seek bar of the page.
+const header = document.querySelector('.site-header');
+let scheduled = false;
+function onScroll() {
+  scheduled = false;
+  const length = root.scrollHeight - innerHeight;
+  header.classList.toggle('is-raised', scrollY > 24);
+  header.style.setProperty('--amp-progress', length > 0 ? Math.min(1, scrollY / length).toFixed(4) : '0');
+}
+addEventListener('scroll', () => {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(onScroll);
+}, { passive: true });
+onScroll();
+
+// Menu for small windows.
+const menu = document.querySelector('#site-menu');
+const toggler = document.querySelector('[data-bs-target="#site-menu"]');
+const drawer = Drawer.getOrCreateInstance(menu);
+menu.addEventListener('show.bs.drawer', () => toggler.setAttribute('aria-expanded', 'true'));
+menu.addEventListener('hidden.bs.drawer', () => toggler.setAttribute('aria-expanded', 'false'));
+menu.addEventListener('click', async (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link?.hash || link.pathname !== location.pathname) return;
+  event.preventDefault();
+  await drawer.hide();
+  history.replaceState(null, '', location.pathname + location.search);
+  // Goes through the link itself, so the contact form hears of it as well.
+  link.dispatchEvent(new CustomEvent('followed', { bubbles: true }));
+  location.hash = link.hash;
+});

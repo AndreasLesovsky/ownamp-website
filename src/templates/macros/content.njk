@@ -1,0 +1,32 @@
+{# Building blocks for the text of the guides. Called with the page's context. #}
+
+{# A screenshot of the app with a caption. `kind` is phone, phones, wide or watch. #}
+{% macro shot(name, alt, caption=null, kind="phone") %}
+<figure class="shot shot-{{ kind }}">
+  {% set file = image(name) %}
+  <img src="{{ file.variants[file.variants.length - 1].url }}" srcset="{{ file | srcset }}" sizes="{{ '(width < 768px) 90vw, 720px' if kind == 'wide' else '(width < 768px) 60vw, 300px' }}" width="{{ file.width }}" height="{{ file.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+  {% if caption %}
+  <figcaption>{{ caption }}</figcaption>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{# Two or three phone screenshots side by side: [{ name, alt, caption }] #}
+{% macro shots(items) %}
+<div class="shots">
+  {% for item in items %}
+  {{ shot(item.name, item.alt, item.caption, item.kind or 'phone') }}
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# A remark that must not be missed. #}
+{% macro note(title) %}
+<aside class="guide-note" aria-label="{{ title }}">
+  <p class="guide-note-title">{{ title }}</p>
+  {{ caller() }}
+</aside>
+{% endmacro %}
+
+{# A link to another website, for sources. #}
+{% macro source(url, label) %}<a href="{{ url }}" rel="noopener">{{ label }}</a>{% endmacro %}

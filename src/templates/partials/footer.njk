@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>{{ site.name }}</p>
+    <p class="footer-claim">{{ t.site.footer.claim }}<br>{{ t.site.availability.released if released else t.site.availability.beta }}</p>
+    <nav class="footer-nav" aria-label="{{ t.site.footer.product }}">
+      <h2 class="footer-heading">{{ t.site.footer.product }}</h2>
+      <ul>
+        {% for id in ['coverdeck', 'themes', 'sound', 'visualizer', 'watch'] %}
+        <li><a href="{{ url('home#' + id) }}">{{ t.site.nav[id] }}</a></li>
+        {% endfor %}
+        <li><a href="{{ url('home#contact') }}">{{ t.site.footer.contact }}</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-nav footer-guides" aria-label="{{ t.site.footer.guides }}">
+      <h2 class="footer-heading">{{ t.site.footer.guides }}</h2>
+      <ul>
+        {% for entry in guides %}
+        <li><a href="{{ entry.url }}">{{ entry.short }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <nav class="footer-nav" aria-label="{{ t.site.footer.legal }}">
+      <h2 class="footer-heading">{{ t.site.footer.legal }}</h2>
+      <ul>
+        <li><a href="{{ url('imprint') }}">{{ t.site.footer.imprint }}</a></li>
+        <li><a href="{{ url('privacy') }}">{{ t.site.footer.privacy }}</a></li>
+        <li><a href="{{ url('app-privacy') }}">{{ t.site.footer.app_privacy }}</a></li>
+        <li><a href="/licenses.txt">{{ t.site.footer.licenses }}</a></li>
+      </ul>
+      {% for entry in language_links %}
+      <p><a href="{{ entry.url }}" hreflang="{{ entry.code }}" lang="{{ entry.code }}">{{ entry.label }}</a></p>
+      {% endfor %}
+    </nav>
+    <p class="footer-small">© {{ year }} {{ legal.name }}. {{ t.site.footer.made }} {{ t.site.footer.covers }}</p>
+    <p class="footer-small">{{ t.site.footer.marks }}</p>
+  </div>
+</footer>
