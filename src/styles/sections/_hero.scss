@@ -1,0 +1,213 @@
+@use '../mixins' as *;
+
+// Wide windows set the claim beside the mark, tall ones above it. Low windows drop the link and slim the panel.
+$beside: '(width >= 768px) and (min-aspect-ratio: 1)';
+$low: '(height < 860px)';
+
+@layer custom {
+  .hero {
+    --track: 1.9;
+
+    .stage {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(.75rem, 2.2svh, 2.25rem);
+      padding-block: calc(var(--amp-header) + clamp(.75rem, 3.4svh, 2.25rem)) clamp(.875rem, 3.2svh, 2rem);
+
+      @media #{$beside} { grid-template-rows: auto minmax(0, 1fr) auto; }
+    }
+  }
+
+  .hero-title {
+    margin: 0 0 0 -.035em;
+    font-size: min(25.5vw, 10.6svh);
+    font-stretch: var(--amp-display-stretch);
+    font-weight: var(--amp-display-weight);
+    line-height: .845;
+    letter-spacing: -.055em;
+    hyphens: none;
+
+    span {
+      display: block;
+      width: fit-content;
+      margin-bottom: -.13em;
+      padding: 0 .06em .13em .035em;
+      @include black { @include platinum-type; }
+    }
+
+    // Three lines and everything below them have to fit into the window.
+    @media #{$beside} { font-size: min(11.5vw, 18.6svh, (100svh - 31.5rem) / 2.54); }
+    @media #{$beside} and #{$low} { font-size: clamp(4rem, (100svh - 26rem) / 2.54, min(11.5vw, 18.6svh)); }
+  }
+
+  .hero-text { align-self: end; max-width: 27.5rem; @media #{$beside} { grid-row: 2; } }
+
+  .hero-lead, .hero-promise {
+    margin: 0;
+    font-size: clamp(1rem, .85rem + .55vw, 1.25rem);
+    line-height: 1.42;
+    text-wrap: balance;
+    color: var(--fg-2);
+  }
+
+  .hero-promise { margin-top: .5rem; font-weight: 620; color: var(--fg-body); }
+
+  .hero .quiet-link { margin-top: .5rem; }
+
+  // Phones and low windows show the claim, the mark, one sentence and the panel; the rest follows further down.
+  @media (width < 768px), #{$low} { .hero .quiet-link { display: none; } }
+  @media (width < 768px) and (height < 780px) { .hero-promise { display: none; } }
+
+  // The place of the mark. The 3D stage reads this box; without 3D a still picture fills it. In a tall window
+  // it reaches a little beyond the free room: its lower quarter is only the reflection on the floor.
+  .hero-mark {
+    z-index: -1;
+    align-self: center;
+    justify-self: center;
+    height: min(100% + 4.5rem, 68vw, 34svh);
+    aspect-ratio: 1200 / 820;
+    margin-block: -1.25rem -3.25rem;
+
+    img {
+      width: 100%;
+      height: auto;
+      mask: linear-gradient(90deg, transparent, #000 7% 93%, transparent), linear-gradient(0deg, transparent, #000 24% 92%, transparent);
+      mask-composite: intersect;
+    }
+
+    @media #{$beside} {
+      position: absolute;
+      top: 18svh;
+      right: 2.5%;
+      width: min(60vw, 96svh);
+      height: auto;
+      margin: 0;
+    }
+
+    // While the 3D stage is on its way the place stays empty, for 2.5 seconds at most.
+    .motion:not(.slow) & img, .webgl & img { display: none; }
+  }
+
+  .hero-mark-dark { display: none; @include black { display: block; } }
+  .hero-mark-light { @include black { display: none; } }
+
+  .hero-panel {
+    display: grid;
+    gap: .625rem;
+    align-items: center;
+    padding: .75rem .875rem .875rem;
+
+    .glass { display: none; }
+
+    @media (width >= 768px) { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; padding: 1.5rem 2rem; }
+
+    @media (width >= 1200px) {
+      grid-template-columns: minmax(0, 1fr) 24.5rem auto;
+      .glass { display: grid; }
+    }
+
+    @media (width >= 768px) and #{$low} { padding: 1rem 1.5rem; }
+  }
+
+  .hero-glass {
+    grid-template-columns: 1fr auto;
+    gap: .625rem 1rem;
+    align-content: center;
+    height: 5.75rem;
+    padding: 1rem 1.125rem;
+
+    .glass-digits { align-self: end; }
+    .glass-line { align-self: start; }
+    .glass-bars { grid-row: 1 / 3; grid-column: 2; }
+  }
+
+  // The knob and its scale: four radio buttons in the clothes of an input selector.
+  .selector {
+    --knob: 4.25rem;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    @media (width >= 768px) { --knob: 6.5rem; }
+    @media (width >= 768px) and #{$low} { --knob: 5rem; }
+  }
+
+  .knob {
+    position: relative;
+    flex: none;
+    width: var(--knob);
+    aspect-ratio: 1;
+    margin: .375rem clamp(.75rem, 2.4vw, 2.5rem) .375rem .375rem;
+    touch-action: none;
+    background: var(--amp-knob);
+    border-radius: 50%;
+    box-shadow: 0 14px 22px -8px light-dark(#000b, #000), 0 0 0 1px #6d7177, 0 0 0 8px light-dark(#0000001f, #0006), inset 0 0 0 calc(var(--knob) * .096) light-dark(#ffffff4d, #ffffff40);
+    cursor: grab;
+
+    &:active { cursor: grabbing; }
+
+    // The pointer; the script writes the angle.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 7.5%;
+      left: 50%;
+      width: calc(var(--knob) * .058);
+      height: calc(var(--knob) * .26);
+      margin-left: calc(var(--knob) * -.029);
+      background: var(--amp-glow);
+      border-radius: 1rem;
+      box-shadow: 0 0 0 2px #17120a, 0 0 10px color-mix(in oklch, var(--amp-glow) 55%, transparent);
+      transform: rotate(var(--amp-knob-angle, 30deg));
+      transform-origin: 50% calc(var(--knob) * .425);
+    }
+  }
+
+  .selector-option {
+    display: grid;
+    flex: 1 1 0;
+    gap: .625rem;
+    place-items: end center;
+    min-width: 0;
+    min-height: 4.5rem;
+    padding-bottom: .5rem;
+    font-size: clamp(.71875rem, 2.95vw, .875rem);
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--fg-3);
+    cursor: pointer;
+
+    @media (width < 360px) { white-space: normal; }
+    &:hover { color: var(--fg-body); }
+    &:has(:checked) { font-weight: 660; color: var(--fg-body); }
+    &:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -2px; border-radius: .5rem; }
+  }
+
+  .selector-tick {
+    width: 1.5px;
+    height: 1.125rem;
+    background: var(--fg-3);
+    transition: height .3s var(--amp-ease);
+
+    :checked + & {
+      width: 4px;
+      height: 1.875rem;
+      background: var(--amp-glow);
+      border-radius: 2px;
+      box-shadow: 0 0 0 1.5px #17120a, 0 0 10px color-mix(in oklch, var(--amp-glow) 50%, transparent);
+    }
+  }
+
+  @include sideways {
+    .hero-title { font-size: min(11.5vw, 16.5svh); }
+    .hero-promise, .hero-panel .selector { display: none; }
+    .hero-mark { top: 15svh; width: min(56vw, 104svh); }
+    .hero-panel { display: block; padding: 0; background: none; box-shadow: none; }
+  }
+}

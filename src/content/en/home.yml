@@ -1,0 +1,203 @@
+# Landing page.
+meta:
+  title: "OwnAmp – Offline Music Player for Android and Wear OS"
+  description: "Plays the music files on your phone: tactile CoverDeck album view, four themes, True Peak preamp, visualizer and a watch app. No account, no ads."
+  picture_alt: "The OwnAmp mark, a row of album covers in polished platinum, on black piano lacquer"
+
+# The claim stays English in every language: it carries the name.
+hero:
+  title: [Own, your, music.]
+  lead: "The music player for the files you own: on your Android phone, and on your watch when the phone stays in the locker."
+  promise: "No account, no ads, no internet permission."
+  more: See CoverDeck
+  panel: Choose the light
+  mark_alt: "The OwnAmp mark: a row of covers in polished platinum, the front one with a play symbol cut out of it."
+  display: Preamp, measured per track
+  looks: { nano: Nano, retro: Retro 2000, hifi: Hi-Fi, ambient: Ambient }
+
+story:
+  title: How it began
+  lines:
+    - It began with an old iPod nano.
+    - And a shelf full of CDs.
+    - How do I bring that feeling back, on the devices I use today?
+  answer: I built OwnAmp.
+  signature: "{name}, developer of OwnAmp"
+
+deck:
+  title: CoverDeck
+  lead: Flick through your albums like through a shelf. The covers have weight, they swing, and they always come to rest on an album.
+  hint: Drag the covers or use the arrow keys.
+  proof: This is not a video. Angles, momentum and snapping are the ones of the app.
+  region: CoverDeck, album view to try out
+  previous: Previous album
+  next: Next album
+  open: Open album
+  close: Back to the covers
+  position: "Album {n} of {total}: {album} by {artist}"
+  tracks: Tracks
+
+themes:
+  title: One player, four characters
+  lead: Each theme changes the whole app, down to the angle of the covers, and the widgets on the home screen with it. Every one comes in light and dark.
+  items:
+    nano: { name: Nano, text: "Silver controls, light type, covers that float above their reflection. The quiet one, and the default.", alt: "Now Playing in the Nano theme: a large cover, thin type and silver transport buttons" }
+    retro: { name: Retro 2000, text: "Charcoal metal, a green LCD, segment digits. The desktop players of the turn of the millennium, rethought for touch.", alt: "Now Playing in the Retro 2000 theme: a green LCD with segment digits and a level meter" }
+    hifi: { name: Hi-Fi, text: "Polished chrome, engraved lettering, amber displays. The front panel of a big amplifier.", alt: "Now Playing in the Hi-Fi theme: chrome keys and an amber display with the preamp's gain" }
+    ambient: { name: Ambient, text: "No frame, no ornament. The cover that is playing sets the colours.", alt: "Now Playing in the Ambient theme: colours taken from the album cover" }
+
+sound:
+  title: Loud, but never too loud
+  lead: "OwnAmp measures the True Peak of every track. From that it knows how much room a recording has, and uses it: up to 12 dB more, without compression and without a limiter."
+  original: Prefer the recording as it is? Original mode is the default.
+  try: Try the equalizer
+  play: Play demo
+  pause: Pause demo
+  power: Use equalizer
+  preset: Preset
+  reset: Set all bands to 0 dB
+  curve: Response curve of the equalizer
+  gain: Level adjustment for this track
+  unchanged: No level adjustment needed
+  idle: Play the demo to have it measured
+  note: "The same ten filters and the same 17 presets as in the app, calculated in your browser. The demo is a short piece made for this page."
+  custom: Own curve
+  presets:
+    flat: Neutral
+    bass_boost: Bass Boost
+    bass_reducer: Bass Reducer
+    treble_boost: Treble Boost
+    treble_reducer: Treble Reducer
+    loudness: Loudness
+    rock: Rock
+    pop: Pop
+    hip_hop: Hip-Hop
+    electronic: Electronic
+    rnb: R&B
+    jazz: Jazz
+    classical: Classical
+    acoustic: Acoustic
+    piano: Piano
+    vocal: Vocal
+    small_speakers: Small Speakers
+
+visualizer:
+  title: 31 worlds that listen
+  lead: A city whose towers are the frequencies. Northern lights that rise with the melody. Every picture follows exactly the music that is playing.
+  own: All 31 presets were written for OwnAmp. Presets in the .milk format, known from MilkDrop, can be added from a folder or a ZIP file.
+  pause: Pause the pictures
+  resume: Show the pictures moving
+  presets:
+    - { id: neon-horizon, name: Neon Horizon, alt: "A striped sun over glowing mountains and a violet grid that runs to the horizon" }
+    - { id: aurora, name: Aurora, alt: "Green northern lights over dark hills" }
+    - { id: fractal-bloom, name: Fractal Bloom, alt: "A flower of blue and violet petals that grows from a bright centre" }
+    - { id: pulse-city, name: Pulse City, alt: "A skyline at night, its towers as high as the frequencies, mirrored in water" }
+    - { id: ocean-at-sunset, name: Ocean at Sunset, alt: "A low sun over a glittering sea" }
+
+watch:
+  title: Leave the phone in the locker
+  lead: "At the gym or on a run, the watch and a pair of headphones are enough. OwnAmp for Wear OS plays on its own and holds exactly what you picked for it: single tracks, playlists, whole albums."
+  beats:
+    - { title: Pick your training music, text: "An album, a few tracks, a playlist. One tap on “Send to the watch” in the phone app." }
+    - { title: It travels as it is, text: "Over Bluetooth, without conversion, in full quality. The watch checks every file before it plays it." }
+    - { title: "Lock the phone away, and go", text: "The bezel or crown turns the covers and the volume. Play, skip, shuffle: everything is on your wrist." }
+  note: "For watches with Wear OS 5.1 or later. Phone and watch app are one purchase."
+  alt: "The OwnAmp watch app: album covers on a round display"
+
+everyday:
+  title: Made for every day
+  lead: The things you use a hundred times a month, done properly.
+  items:
+    widgets: { title: Widgets the size of a player, text: "Three sizes, up to a full home-screen page with cover, transport, seek bar and preamp. In every theme.", alt: "Full-page widget of OwnAmp on the home screen" }
+    gapless: { title: Gapless, text: "Live albums and mixes run through, without a pause between the tracks of an album." }
+    formats: { title: The formats you have, text: "MP3, FLAC, WAV, AAC and M4A, Ogg Vorbis and Opus, high-resolution files included." }
+    car: { title: Android Auto, text: "Albums, artists and playlists in the car, with covers and search." }
+    search: { title: Search by voice, text: "One search over everything. Speech is recognised on the device, never in a cloud." }
+    lists: { title: Playlists that write themselves, text: "Favourites, recently added, recently played, most played, next to your own lists." }
+    statistics: { title: Statistics for you alone, text: "Play time, plays, how much of your library you have really heard. It stays on the phone." }
+    tags: { title: Fix a tag, text: "Correct title, artist and album right in the file, with a backup until it is written." }
+    timer: { title: Sleep timer, text: "Stops the music after the time you set." }
+    bluetooth:
+      title: Every device has its rule
+      text: "A Bluetooth device comes back, and the music goes on or stays paused. You decide once for each."
+      rules:
+        - { name: Headphones, state: goes on, active: true }
+        - { name: Car, state: goes on, active: true }
+        - { name: Kitchen speaker, state: stays paused, active: false }
+
+principles:
+  title: What OwnAmp does not do
+  items: [No account., No ads., No tracking., No subscription.]
+  permission: No internet permission.
+  text: Android shows what an app is allowed to do. OwnAmp does not ask for access to the internet, so it cannot send anywhere what you listen to, when, or how often. You pay once, and that is the whole business model.
+  link: How privacy works in the app
+
+specs:
+  title: Technical data
+  rows:
+    - { name: System, value: "Android 13 or later; watch app: Wear OS 5.1 or later" }
+    - { name: Formats, value: "MP3, FLAC, WAV, AAC/M4A, Ogg Vorbis, Opus" }
+    - { name: Views, value: "CoverDeck, artists, albums, tracks, folders" }
+    - { name: Preamp, value: "Original, Manual, Auto-Maximum up to −1 dBTP, at most +12 dB" }
+    - { name: Equalizer, value: "10 bands, 31 Hz to 16 kHz, ±12 dB in steps of 0.5 dB, 17 presets" }
+    - { name: True Peak, value: "16-times oversampling after ITU-R BS.1770" }
+    - { name: Visualizer, value: "31 presets, up to 120 pictures a second, import of .milk presets" }
+    - { name: Themes, value: "Nano, Retro 2000, Hi-Fi, Ambient, each in light and dark" }
+    - { name: Widgets, value: "Compact, medium and full page" }
+    - { name: Watch, value: "Plays on its own over Bluetooth headphones; about 10 MB a minute from the phone" }
+    - { name: Permissions, value: "No internet access; music folders are chosen in the system picker" }
+    - { name: Languages, value: "English, German" }
+    - { name: Price, value: "One purchase for phone and watch, no subscription" }
+
+guides:
+  title: Guides
+  lead: Short answers to the questions that come before the player.
+  all: All guides
+
+faq:
+  title: Questions and answers
+  items:
+    - { q: Does OwnAmp stream music?, a: "No. It plays the audio files that are stored on your phone or watch. There is no catalogue, no account and no download of songs." }
+    - { q: Which devices does it run on?, a: "Phones with Android 13 or later. The watch app needs Wear OS 5.1 or later and is built for round displays." }
+    - { q: Does the watch app work without the phone?, a: "Yes. Once the music is on the watch, it plays on its own through Bluetooth headphones. The phone is only needed to send new music." }
+    - { q: "Is music changed or converted, on the phone or for the watch?", a: "No. Files are played and transferred as they are. The only edit OwnAmp can make is the one you ask for: title, artist and album in the tag editor." }
+    - { q: What does Auto-Maximum do?, a: "It raises a track or an album until its measured True Peak reaches −1 dBTP, by at most 12 dB, and lowers it if it is above. The dynamics stay as they are, because nothing is compressed." }
+    - { q: "If there is no internet permission, how does music reach the watch?", a: "Over the link the system itself keeps between a phone and its watch. OwnAmp only sends while the watch is connected directly, in practice over Bluetooth. Google documents that this link can route data through its servers, end-to-end encrypted, when Bluetooth is not available; the app avoids that as far as an app can." }
+    - { q: Can I use my own visualizer presets?, a: "Yes. Presets in the .milk format can be imported from a folder or a ZIP file, together with their textures. Some presets look different from the original or do not load; those are skipped." }
+    - { q: What does it cost?, a: "OwnAmp is bought once. Phone app and watch app belong together, there is no subscription and there are no in-app purchases." }
+
+contact:
+  title_beta: Become a beta tester
+  title_released: Get in touch
+  lead_beta: "Before OwnAmp opens on Google Play, a small group tries it on their own phones and watches. If you own music files and an Android device, you are who I am looking for."
+  lead_released: Questions, wishes or a bug? Write to me. I read everything myself.
+  required: Fields marked with * are required.
+  fields:
+    subject: { label: Subject, placeholder: Please choose }
+    name: { label: Name, help: Optional. }
+    email: { label: E-mail, help: My answer goes to this address. }
+    google: { label: E-mail of your Google account, help: "Google Play unlocks the closed test for this account. Leave it empty if it is the address above." }
+    devices: { label: Your devices, help: "For example Galaxy S25 and Galaxy Watch 7. Optional." }
+    message: { label: Message, help_beta: "What do you listen with today, and what do you miss? Optional." }
+  subjects:
+    beta: Take part in the closed test
+    question: Question about OwnAmp
+    bug: Report a problem
+    press: Press and cooperation
+    other: Something else
+  privacy_before: "How your data is handled:"
+  privacy_link: privacy policy
+  submit: Send message
+  submit_beta: Apply for the test
+  sending: Sending …
+  success: "Thank you, your message has arrived. You will get an answer by e-mail."
+  failure: "Your message could not be sent just now. Please try again later or write to {email}."
+  invalid: "Please check the marked fields."
+  trap: Leave this field empty
+  errors:
+    subject: { required: Please choose a subject. }
+    name: { maxlength: Please use at most 80 characters. }
+    email: { required: Please enter your e-mail address., email: "Please enter a complete address, for example name@example.com.", maxlength: Please use at most 190 characters. }
+    google: { email: "Please enter a complete address, for example name@gmail.com.", maxlength: Please use at most 190 characters. }
+    devices: { maxlength: Please use at most 160 characters. }
+    message: { required: Please write a message., minlength: Please write at least 10 characters., maxlength: Please use at most 4000 characters. }

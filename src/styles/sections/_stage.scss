@@ -1,0 +1,51 @@
+// The stage behind the page. One canvas stays in the window while the sections scroll over it.
+//
+// Without motion (no script, reduced motion) every section is an ordinary block with its own picture.
+// `.motion` on <html> turns the sections with data-scene into tall tracks with a sticky stage.
+// `.webgl` is added when the first 3D frame has been drawn.
+@use '../mixins' as *;
+
+@layer custom {
+  // Sticky, so the browser moves it together with the page; it takes no room of its own.
+  .journey {
+    position: sticky;
+    display: block;
+    top: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100lvh;
+    margin-bottom: -100lvh;
+    pointer-events: none;
+    background:
+      radial-gradient(56% 62% at 72% 26%, var(--amp-spot), transparent 74%) no-repeat,
+      linear-gradient(180deg, var(--amp-wall) 0, var(--amp-wall-low) 59.8%, var(--amp-floor) 60%, var(--amp-floor-near) 100%);
+  }
+
+  .stage {
+    position: relative;
+    min-height: 100svh;
+    padding-block: calc(var(--amp-header) + 1.5rem) 2rem;
+  }
+
+  .motion {
+    // A link from the menu leads into the scene, to where its objects have arrived.
+    [data-scene]:not(.contact) { height: calc(var(--track, 2) * 100svh); scroll-margin-top: calc(-40svh - var(--amp-header) - 1.5rem); }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+    }
+  }
+
+  // Quiet sections cover the stage.
+  .sound, .everyday, .principles, .specs, .guides, .faq {
+    position: relative;
+    padding-block: var(--amp-space);
+    scroll-margin-top: calc(-1 * var(--amp-header) - 1.5rem); // their own space above is enough
+    background: var(--bg-body);
+  }
+
+  .section-head { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+}

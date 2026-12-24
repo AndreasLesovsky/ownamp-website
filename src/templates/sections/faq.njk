@@ -1,0 +1,13 @@
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <h2 class="section-title" id="faq-title">{{ t.home.faq.title }}</h2>
+    <div class="accordion accordion-flush">
+      {% for item in t.home.faq.items %}
+      <details class="accordion-item">
+        <summary class="accordion-header"><h3>{{ item.q }}</h3>{{ ui.icon('chevron-down', 'accordion-icon') }}</summary>
+        <div class="accordion-body"><p>{{ item.a }}</p></div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

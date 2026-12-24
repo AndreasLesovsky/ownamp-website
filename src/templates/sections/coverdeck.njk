@@ -1,0 +1,29 @@
+<section class="deck" id="coverdeck" aria-labelledby="deck-title" data-scene="deck">
+  <div class="stage container">
+    <header class="deck-head">
+      <h2 class="section-title" id="deck-title">{{ t.home.deck.title }}</h2>
+      <p class="section-lead">{{ t.home.deck.lead }}</p>
+    </header>
+    <div class="deck-view" role="group" aria-roledescription="{{ t.home.deck.title }}" aria-label="{{ t.home.deck.region }}" tabindex="0" data-deck>
+      <ul class="deck-shelf">
+        {% for album in albums %}
+        <li>{{ ui.picture('covers/' + album.slug, album.alt[lang], '(width < 768px) 40vw, 200px') }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="deck-controls">
+      <button class="round-key" type="button" data-deck-previous aria-label="{{ t.home.deck.previous }}">{{ ui.icon('skip-back') }}</button>
+      <p class="deck-caption" aria-live="polite" data-deck-caption data-position="{{ t.home.deck.position }}"><strong>{{ albums[0].album }}</strong><span>{{ albums[0].artist }}</span></p>
+      <button class="round-key" type="button" data-deck-next aria-label="{{ t.home.deck.next }}">{{ ui.icon('skip-forward') }}</button>
+      <button class="key key-sm" type="button" aria-expanded="false" aria-controls="deck-album" data-deck-open data-label-open="{{ t.home.deck.open }}" data-label-close="{{ t.home.deck.close }}">{{ t.home.deck.open }}</button>
+    </div>
+    <p class="deck-hint">{{ t.home.deck.hint }} {{ t.home.deck.proof }}</p>
+    <section class="deck-album" id="deck-album" aria-labelledby="deck-album-title" hidden data-deck-album>
+      <p class="deck-album-cover" aria-hidden="true" data-deck-cover></p>
+      <h3 class="deck-album-title" id="deck-album-title"></h3>
+      <p class="deck-album-artist"></p>
+      <ol class="deck-tracks" aria-label="{{ t.home.deck.tracks }}" tabindex="0"></ol>
+    </section>
+    <script type="application/json" data-albums>{{ albums_data | json }}</script>
+  </div>
+</section>

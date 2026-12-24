@@ -1,0 +1,20 @@
+<section class="themes" id="themes" aria-labelledby="themes-title" data-scene="themes">
+  <div class="stage container">
+    <header class="themes-head">
+      <h2 class="section-title" id="themes-title">{{ t.home.themes.title }}</h2>
+      <p class="section-lead">{{ t.home.themes.lead }}</p>
+    </header>
+    <ol class="theme-list">
+      {% for id, item in t.home.themes.items %}
+      <li class="theme-card" data-theme-card="{{ id }}">
+        <h3 class="theme-name">{{ item.name }}</h3>
+        <p class="theme-text">{{ item.text }}</p>
+        <figure class="theme-screens">
+          {{ ui.picture('screens/' + id + '-dark-player-' + lang, item.alt, '(width < 768px) 60vw, 270px', 'screen only-dark', false, 720) }}
+          {{ ui.picture('screens/' + id + '-light-player-' + lang, item.alt, '(width < 768px) 60vw, 270px', 'screen only-light', false, 720) }}
+        </figure>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

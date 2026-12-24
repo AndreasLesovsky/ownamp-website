@@ -1,0 +1,20 @@
+<section class="visualizer" id="visualizer" aria-labelledby="visualizer-title" data-scene="visualizer">
+  <div class="stage container">
+    <header class="visualizer-head">
+      <h2 class="section-title" id="visualizer-title">{{ t.home.visualizer.title }}</h2>
+      <p class="section-lead">{{ t.home.visualizer.lead }}</p>
+    </header>
+    <ul class="visualizer-presets">
+      {% for preset in t.home.visualizer.presets %}
+      <li class="visualizer-preset" data-wide="{{ assets[preset.id + '-wide.mp4'] }}" data-tall="{{ assets[preset.id + '-tall.mp4'] }}">
+        <figure>
+          {{ ui.picture('visualizer/' + preset.id, preset.alt, '(width < 768px) 40vw, 240px') }}
+          <figcaption>{{ preset.name }}</figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="visualizer-own">{{ t.home.visualizer.own }}</p>
+    <button class="round-key visualizer-pause" type="button" aria-pressed="false" data-visualizer-pause data-label-pause="{{ t.home.visualizer.pause }}" data-label-resume="{{ t.home.visualizer.resume }}" aria-label="{{ t.home.visualizer.pause }}">{{ ui.icon('pause') }}</button>
+  </div>
+</section>

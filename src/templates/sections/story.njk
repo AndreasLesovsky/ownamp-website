@@ -1,0 +1,10 @@
+<section class="story" id="story" aria-labelledby="story-title" data-scene="story">
+  <h2 class="visually-hidden" id="story-title">{{ t.home.story.title }}</h2>
+  <blockquote class="stage container story-lines">
+    {% for line in t.home.story.lines %}
+    <p class="story-line">{{ line }}</p>
+    {% endfor %}
+    <p class="story-line story-answer">{{ t.home.story.answer }}</p>
+    <footer class="story-signature">{{ t.home.story.signature | fill({ name: legal.name }) }}</footer>
+  </blockquote>
+</section>

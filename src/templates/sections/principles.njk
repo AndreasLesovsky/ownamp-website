@@ -1,0 +1,15 @@
+<section class="principles" id="principles" aria-labelledby="principles-title">
+  <div class="container">
+    <h2 class="principles-title" id="principles-title">{{ t.home.principles.title }}</h2>
+    <ul class="principles-list">
+      {% for item in t.home.principles.items %}
+      <li>{{ item }}</li>
+      {% endfor %}
+      <li class="principles-permission">{{ t.home.principles.permission }}</li>
+    </ul>
+    <div class="principles-text">
+      <p>{{ t.home.principles.text }}</p>
+      <a class="quiet-link" href="{{ url('app-privacy') }}">{{ t.home.principles.link }}{{ ui.icon('arrow-right') }}</a>
+    </div>
+  </div>
+</section>

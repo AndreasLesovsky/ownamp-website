@@ -1,0 +1,71 @@
+{% macro screens(name, alt) %}
+{{ ui.picture('screens/' + name[0] + '-' + lang, alt, '(width < 768px) 90vw, 440px', 'only-dark') }}
+{{ ui.picture('screens/' + name[1] + '-' + lang, alt, '(width < 768px) 90vw, 440px', 'only-light') }}
+{% endmacro %}
+{% set items = t.home.everyday.items %}
+<section class="everyday" id="everyday" aria-labelledby="everyday-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 class="section-title" id="everyday-title">{{ t.home.everyday.title }}</h2>
+      <p class="section-lead">{{ t.home.everyday.lead }}</p>
+    </header>
+    <ul class="wall">
+      <li class="tile tile-widgets">
+        <h3>{{ items.widgets.title }}</h3>
+        <p>{{ items.widgets.text }}</p>
+        <figure>{{ screens(['widget-dark', 'widget-light'], items.widgets.alt) }}</figure>
+      </li>
+      <li class="tile tile-formats glass">
+        <p class="glass-digits" aria-hidden="true">{% for name in ['FLAC', 'MP3', 'WAV', 'AAC', 'OGG', 'OPUS'] %}<span>{{ name }}</span> {% endfor %}</p>
+        <h3>{{ items.formats.title }}</h3>
+        <p>{{ items.formats.text }}</p>
+      </li>
+      <li class="tile tile-gapless">
+        <h3>{{ items.gapless.title }}</h3>
+        <p>{{ items.gapless.text }}</p>
+      </li>
+      <li class="tile tile-statistics">
+        <h3>{{ items.statistics.title }}</h3>
+        <p>{{ items.statistics.text }}</p>
+        <figure>{{ screens(['nano-dark-statistics', 'nano-light-statistics'], items.statistics.title) }}</figure>
+      </li>
+      <li class="tile tile-search">
+        <h3>{{ items.search.title }}</h3>
+        <p>{{ items.search.text }}</p>
+        {{ ui.icon('mic') }}
+      </li>
+      <li class="tile tile-lists">
+        <h3>{{ items.lists.title }}</h3>
+        <p>{{ items.lists.text }}</p>
+        <figure>{{ screens(['nano-dark-playlists', 'nano-light-playlists'], items.lists.title) }}</figure>
+      </li>
+      <li class="tile tile-tags">
+        <h3>{{ items.tags.title }}</h3>
+        <p>{{ items.tags.text }}</p>
+        <figure>{{ screens(['nano-dark-tags', 'nano-light-tags'], items.tags.title) }}</figure>
+      </li>
+      <li class="tile tile-car">
+        <h3>{{ items.car.title }}</h3>
+        <p>{{ items.car.text }}</p>
+        <div class="dash glass" aria-hidden="true">
+          {% for slug in ['tangerine-freight', 'velour-static', 'casa-palmera', 'nova-kestrel'] %}
+          {{ ui.picture('covers/' + slug, '', '160px') }}
+          {% endfor %}
+        </div>
+      </li>
+      <li class="tile tile-timer">
+        <h3>{{ items.timer.title }}</h3>
+        <p>{{ items.timer.text }}</p>
+      </li>
+      <li class="tile tile-bluetooth">
+        <h3>{{ items.bluetooth.title }}</h3>
+        <p>{{ items.bluetooth.text }}</p>
+        <ul class="rules">
+          {% for rule in items.bluetooth.rules %}
+          <li{% if rule.active %} class="active"{% endif %}><strong>{{ rule.name }}</strong> {{ rule.state }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>

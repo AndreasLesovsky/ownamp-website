@@ -1,0 +1,36 @@
+// How it began: a few sentences as large as the room, over the shelf of records.
+@use '../mixins' as *;
+
+@layer custom {
+  .story { --track: 4.6; }
+
+  .story-lines {
+    display: grid;
+    gap: clamp(2.5rem, 8vw, 6rem);
+    align-content: center;
+    margin-block: 0;
+
+    .motion & { display: block; }
+  }
+
+  .story-line {
+    max-width: 11.5em;
+    margin: 0;
+    @include display(clamp(2.5rem, min(8.2vw, 13svh), 8.5rem));
+
+    // All sentences share one place; the scroll shows one after the other.
+    .motion & {
+      position: absolute;
+      inset: auto var(--amp-edge) clamp(3rem, 11svh, 7rem);
+      visibility: hidden;
+    }
+  }
+
+  .story-signature {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--fg-2);
+
+    .motion & { position: absolute; inset: auto var(--amp-edge) clamp(1.25rem, 5svh, 3rem); visibility: hidden; }
+  }
+}

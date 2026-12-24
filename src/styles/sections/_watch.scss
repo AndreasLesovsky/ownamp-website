@@ -1,0 +1,91 @@
+// Watch: the music leaves the phone, the phone leaves the stage.
+@use '../mixins' as *;
+
+@layer custom {
+  .watch { --track: 5; }
+
+  .watch-head { max-width: 64rem; }
+
+  .watch-beats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem 3rem;
+    margin: clamp(2rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .watch-beat {
+    h3 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem); font-stretch: 90%; font-weight: 640; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+    p { margin: 0; font-size: clamp(1.0625rem, .95rem + .45vw, 1.25rem); line-height: 1.45; color: var(--fg-2); }
+  }
+
+  .watch-still { margin: 2.5rem 0; img { width: 15rem; height: auto; border-radius: 50%; } }
+
+  .watch-foot { margin-top: 2rem; p { margin: 0; color: var(--fg-3); } }
+  .watch-guides { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+
+  .motion {
+    .watch-head {
+      position: absolute;
+      inset: calc(var(--amp-header) + clamp(1rem, 5svh, 3.5rem)) var(--amp-edge) auto;
+
+      // The devices stand on the right.
+      @media (min-aspect-ratio: 1) { max-width: min(64rem, 49vw); }
+    }
+
+    // All beats stand in one place, above the foot.
+    .watch .stage {
+      display: grid;
+      grid-template-rows: 1fr auto auto;
+      gap: clamp(1rem, 4svh, 2.5rem);
+      padding-bottom: clamp(1rem, 4svh, 2.5rem);
+    }
+
+    // Stands in until the stage draws the watch.
+    .watch-still {
+      position: absolute;
+      inset: 24svh 12vw auto auto;
+      margin: 0;
+
+      img { width: min(38vw, 48svh); }
+    }
+
+    .watch-beats {
+      display: grid;
+      grid-row: 2;
+      grid-template-columns: minmax(0, 27rem);
+      align-items: end;
+      margin: 0;
+
+      @include sideways { grid-template-columns: minmax(0, 42vw); }
+    }
+
+    @include sideways { .watch-foot { display: none; } }
+
+    .watch-foot { grid-row: 3; }
+
+    // On a tall window the devices stand above the texts and fade out towards them.
+    @media (max-aspect-ratio: 1) {
+      .watch .stage::before {
+        content: '';
+        grid-row: 2 / 4;
+        grid-column: 1;
+        z-index: -1;
+        margin: -4rem calc(var(--amp-edge) * -1) calc(clamp(1rem, 4svh, 2.5rem) * -1);
+        background: linear-gradient(0deg, light-dark(#d5d7db, #000) calc(100% - 5rem), transparent);
+        opacity: var(--texts, 1);
+      }
+
+      .watch-foot:not(:focus-within) { opacity: var(--texts, 1); }
+
+      .watch-beats, .watch-foot { grid-column: 1; }
+    }
+
+    .watch-beat { grid-area: 1 / 1; visibility: hidden; }
+    .watch-foot { margin: 0; }
+    @media (height < 700px) { .watch-foot p { display: none; } }
+  }
+
+  .webgl .watch-still { display: none; }
+}

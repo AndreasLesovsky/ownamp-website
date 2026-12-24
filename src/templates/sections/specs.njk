@@ -1,0 +1,13 @@
+<section class="specs" id="specs" aria-labelledby="specs-title">
+  <div class="container">
+    <h2 class="section-title" id="specs-title">{{ t.home.specs.title }}</h2>
+    <dl class="spec-sheet">
+      {% for row in t.home.specs.rows %}
+      <div class="spec-row">
+        <dt>{{ row.name }}</dt>
+        <dd>{{ row.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>

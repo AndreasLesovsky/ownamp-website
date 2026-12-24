@@ -1,0 +1,77 @@
+// Visualizer: the pictures fill the window through the seven openings of the mark.
+@use '../mixins' as *;
+
+@layer custom {
+  .visualizer { --track: 5; }
+
+  .visualizer-head { max-width: 58rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+
+  .visualizer-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(46%, 12rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    figure { margin: 0; }
+    img { width: 100%; height: auto; border-radius: 1rem; }
+    figcaption { margin-top: .5rem; font-weight: 620; }
+  }
+
+  .visualizer-own { max-width: 40em; margin: 2rem 0 0; color: var(--fg-2); }
+
+  .visualizer-pause { display: none; }
+
+  .motion {
+    .visualizer-head {
+      position: absolute;
+      inset: calc(var(--amp-header) + clamp(1rem, 5svh, 3.5rem)) var(--amp-edge) auto;
+      margin: 0;
+    }
+
+    .visualizer-presets { display: contents; }
+
+    // Names over the running pictures: white with a soft shade, whatever the finish.
+    .visualizer-preset {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+      list-style: none;
+
+      // The picture stands in until the stage draws the running one.
+      img { position: absolute; inset: 0; height: 100%; object-fit: cover; border-radius: 0; }
+
+      figcaption {
+        position: absolute;
+        inset: auto var(--amp-edge) clamp(1.5rem, 7svh, 4.5rem);
+        margin: 0;
+        color: #fff;
+        text-shadow: 0 2px 40px #000a;
+        @include display(min(15vw, 30svh));
+        line-height: .84;
+      }
+    }
+
+    .visualizer-own {
+      position: absolute;
+      inset: calc(var(--amp-header) + 1.25rem) auto auto var(--amp-edge);
+      width: min(100% - 2 * var(--amp-edge) - 4.5rem, 25rem);
+      margin: 0;
+      padding: 1.125rem 1.25rem;
+      color: #f1f2f4;
+      background: #0a0a0cd9;
+      border-radius: .75rem;
+      visibility: hidden;
+    }
+
+    .visualizer-pause {
+      position: absolute;
+      inset: calc(var(--amp-header) + 1.25rem) var(--amp-edge) auto auto;
+      display: grid;
+      visibility: hidden;
+    }
+  }
+
+  .webgl .visualizer-preset img, .motion:not(.webgl) .visualizer-pause { display: none; }
+}

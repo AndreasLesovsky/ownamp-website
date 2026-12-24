@@ -1,0 +1,25 @@
+{% extends "layouts/base.njk" %}
+{% block php %}
+<?php require __DIR__ . '/{{ '../' if language.path }}app/contact.php'; ?>
+{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ styles.home }}">{% endblock %}
+{% block data %}
+{% set app = {
+  "@type": "MobileApplication", "@id": ("/" | absolute) + "#app", "name": site.name, "url": path | absolute, "inLanguage": lang,
+  "description": t.home.hero.lead, "applicationCategory": "MultimediaApplication", "operatingSystem": "Android " + site.app.minAndroid + "+, Wear OS " + site.app.minWearOs + "+",
+  "screenshot": image("screens/hifi-dark-player-" + lang).variants[2].url | absolute, "publisher": { "@id": ("/" | absolute) + "#organization" }
+} %}
+{% if released %}{% set app = app | assign({ "installUrl": site.release.playStoreUrl }) %}{% endif %}
+{% if released and site.release.price %}{% set app = app | assign({ "offers": { "@type": "Offer", "price": site.release.price.amount, "priceCurrency": site.release.price.currency, "availability": "https://schema.org/InStock", "url": site.release.playStoreUrl } }) %}{% endif %}
+{% set organization = { "@type": "Organization", "@id": ("/" | absolute) + "#organization", "name": site.name, "url": "/" | absolute, "logo": icons.icon512 | absolute, "founder": { "@type": "Person", "name": legal.name } } %}
+{% set website = { "@type": "WebSite", "@id": ("/" | absolute) + "#website", "name": site.name, "alternateName": "own-amp.app", "url": "/" | absolute, "publisher": { "@id": ("/" | absolute) + "#organization" } } %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [website, organization, app] if not language.path else [organization, app] } | json }}</script>
+{% endblock %}
+{% block main %}
+<canvas class="journey" aria-hidden="true" data-journey></canvas>
+{% for name in ['hero', 'story', 'coverdeck', 'themes', 'sound', 'visualizer', 'watch', 'everyday', 'principles', 'specs', 'guides', 'faq', 'contact'] %}
+{% include "sections/" + name + ".njk" %}
+{% endfor %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ assets['site.js'] }}"></script>
+<script type="module" src="{{ assets['home.js'] }}"></script>{% endblock %}

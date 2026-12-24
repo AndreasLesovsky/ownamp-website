@@ -1,0 +1,171 @@
+// Everyday: a wall of plates, each with a piece of the real app or a small instrument.
+@use '../mixins' as *;
+
+@layer custom {
+  .wall {
+    display: grid;
+    gap: clamp(.75rem, 1.2vw, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (width >= 768px) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 13rem;
+    padding: clamp(1.25rem, 1.9vw, 1.875rem);
+    overflow: hidden;
+    border-radius: .875rem;
+
+    &:not(.glass) {
+      background: linear-gradient(180deg, light-dark(#f8f9fa, #17181b), light-dark(#eceef0, #0d0e10));
+      box-shadow: inset 0 1px 0 var(--amp-plate-light), 0 0 0 1px light-dark(#c0c4ca, #24262b);
+    }
+
+    h3 { margin: 0 0 .5rem; font-size: clamp(1.375rem, 1.1rem + .8vw, 1.875rem); font-stretch: 92%; font-weight: 640; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+    > p { max-width: 30em; margin: 0; line-height: 1.5; color: var(--fg-2); }
+
+    // A window onto the app, cut at the lower edge of the plate.
+    figure {
+      flex: 1;
+      width: min(100%, 23rem);
+      min-height: 14rem;
+      margin: 1.75rem auto -5rem;
+
+      @media (width < 768px) { flex: none; height: 23rem; }
+    }
+    figure img { width: 100%; height: auto; border-radius: 1.375rem 1.375rem 0 0; box-shadow: 0 0 0 1px light-dark(#0002, #ffffff1f), 0 30px 60px -30px #000; transition: translate .7s var(--amp-ease); }
+    &:hover figure img { translate: 0 -1rem; }
+  }
+
+  @media (width >= 768px) {
+    .tile-widgets { grid-column: 1 / 6; grid-row: 1 / 4; }
+    .tile-formats, .tile-gapless { grid-column: 6 / -1; }
+    .tile-statistics { grid-column: 6 / 10; height: 29rem; }
+    .tile-search { grid-column: 10 / -1; }
+    .tile-lists { grid-column: 1 / 5; height: 29rem; }
+    .tile-tags { grid-column: 5 / 9; height: 29rem; }
+    .tile-car { grid-column: 9 / -1; }
+    .tile-timer { grid-column: 1 / 7; }
+    .tile-bluetooth { grid-column: 7 / -1; }
+  }
+
+  .tile-widgets {
+    h3 { font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem); line-height: 1; letter-spacing: -.035em; }
+    figure { width: min(100%, 27rem); }
+
+    @media (width < 768px) { figure { height: 33rem; } }
+  }
+
+  // An amber display with the formats; one is being played.
+  .tile-formats {
+    justify-content: flex-end;
+    color: var(--amp-glow);
+
+    h3 { color: #f4f5f7; }
+    > p { color: #b9bdc4; }
+
+    .glass-digits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35em .9em;
+      max-width: none;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 3.1vw, 3.25rem);
+      line-height: 1;
+      color: inherit;
+
+      span { opacity: .26; }
+      span:first-child { opacity: 1; }
+    }
+  }
+
+  // The music runs through the line where one track ends and the next begins.
+  .tile-gapless {
+    padding-bottom: 8.5rem;
+
+    &::before, &::after { content: ''; position: absolute; inset: auto 0 1.75rem; height: 6rem; }
+    &::before { background: linear-gradient(90deg, var(--fg-body) 58%, var(--fg-4) 58%); mask: url('asset:waveform.svg') 50% / 100% 100% no-repeat; }
+    &::after { left: 58%; right: auto; width: 1px; background: light-dark(#101114, #ffb629); }
+  }
+
+  // A key to speak to, with its sound going out.
+  .tile-search {
+    min-height: 23rem;
+
+    .icon {
+      position: relative;
+      z-index: 1;
+      width: 6.5rem;
+      height: 6.5rem;
+      margin: auto;
+      padding: 2rem;
+      stroke-width: 1.6;
+      color: #0b0c0e;
+      background: var(--amp-knob);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #6d7177, 0 18px 30px -14px #000;
+      translate: 0 1rem;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto -4rem -7rem;
+      aspect-ratio: 1;
+      background: repeating-radial-gradient(circle, transparent 0 1.625rem, var(--fg-4) 1.6875rem, transparent 1.75rem);
+      mask: radial-gradient(circle, #000 20%, transparent 60%);
+    }
+  }
+
+  // The display in the car.
+  .tile-car {
+    min-height: 22rem;
+
+    .dash {
+      display: flex;
+      gap: .875rem;
+      align-items: center;
+      margin: auto calc(clamp(1.25rem, 1.9vw, 1.875rem) * -1) 1.5rem 0;
+      padding: 1.5rem 0 1.5rem 1.5rem;
+      border-radius: 1rem 0 0 1rem;
+    }
+
+    img { flex: none; width: 7.5rem; height: auto; border-radius: .375rem; }
+    img:first-child { box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--amp-glow); }
+    img:not(:first-child) { opacity: .55; }
+  }
+
+  .tile-timer {
+    padding-right: 13rem;
+
+    &::before, &::after { content: ''; position: absolute; top: 50%; right: 1.75rem; width: 10rem; aspect-ratio: 1; translate: 0 -50%; }
+    &::before { background: conic-gradient(light-dark(#101114, #ffb629) 0 40%, var(--fg-4) 40%); mask: url('asset:dial.svg') 50% / 100% no-repeat; }
+    &::after { right: 5rem; width: 3.5rem; background: var(--amp-knob); border-radius: 50%; box-shadow: 0 8px 14px -6px #000, 0 0 0 1px #6d7177; }
+
+    @media (width < 768px) {
+      padding: 1.25rem 1.25rem 12.5rem;
+
+      &::before { top: auto; right: auto; bottom: 1rem; left: 1.25rem; translate: none; }
+      &::after { top: auto; right: auto; bottom: 4.25rem; left: 4.5rem; translate: none; }
+    }
+  }
+
+  // One lamp per device.
+  .rules {
+    display: grid;
+    margin: auto 0 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+    color: var(--fg-2);
+
+    li { display: flex; gap: .875rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--amp-hairline); }
+    li::before { content: ''; flex: none; width: .5625rem; height: .5625rem; background: #4a3a17; border-radius: 50%; box-shadow: 0 0 0 2.5px #0d0a04; }
+    .active::before { background: var(--amp-glow); box-shadow: 0 0 0 2.5px #0d0a04, 0 0 12px 2px color-mix(in oklch, var(--amp-glow) 65%, transparent); }
+    strong { min-width: 9.5em; font-weight: 600; color: var(--fg-body); }
+  }
+}

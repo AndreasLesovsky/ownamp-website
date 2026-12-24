@@ -1,0 +1,30 @@
+<section class="watch" id="watch" aria-labelledby="watch-title" data-scene="watch">
+  <div class="stage container">
+    <header class="watch-head">
+      <h2 class="section-title" id="watch-title">{{ t.home.watch.title }}</h2>
+      <p class="section-lead">{{ t.home.watch.lead }}</p>
+    </header>
+    <ol class="watch-beats">
+      {% for beat in t.home.watch.beats %}
+      <li class="watch-beat">
+        <h3>{{ beat.title }}</h3>
+        <p>{{ beat.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% set steps = [] %}
+    {% for i in range(0, 8) %}{% set steps = (steps.push(image('watch/deck-step-' + i + '-en').textures[498]), steps) %}{% endfor %}
+    <figure class="watch-still" data-watch="{{ {
+      phone: { black: image('screens/nano-dark-player-' + lang).textures[720], silver: image('screens/nano-light-player-' + lang).textures[720] },
+      watch: { receiving: image('watch/receiving-' + lang).textures[498], player: image('watch/player-' + lang).textures[498], steps: steps }
+    } | dump }}">{{ ui.picture('watch/deck-' + lang, t.home.watch.alt, '240px') }}</figure>
+    <footer class="watch-foot">
+      <p>{{ t.home.watch.note }}</p>
+      <ul class="watch-guides">
+        {% for id in ['music-on-wear-os-without-phone', 'transfer-music-to-galaxy-watch'] %}
+        <li><a class="quiet-link" href="{{ url(id) }}">{{ guide_short[id] }}{{ ui.icon('arrow-right') }}</a></li>
+        {% endfor %}
+      </ul>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,922 @@
+[
+  {
+    "slug": "winterklavier",
+    "artist": "Winterklavier",
+    "album": "Stille Post",
+    "year": 2018,
+    "genre": "Neoclassical / Solo piano",
+    "colors": [
+      "#F0EDE9",
+      "#A5A8AD",
+      "#E4522F"
+    ],
+    "alt": {
+      "en": "A white paper relief seen from the air: piano keys dissolve into small fir woods and snow-covered fields, crossed by one thin vermilion thread that makes a single loop and ends at a lone farm.",
+      "de": "Ein weißes Papierrelief, aus der Luft gesehen: Klaviertasten gehen in Tannenwäldchen und verschneite Felder über, durchzogen von einem dünnen zinnoberroten Faden, der eine einzige Schleife legt und an einem einsamen Gehöft endet."
+    },
+    "tracks": [
+      {
+        "title": "Erste Taste, erster Schnee",
+        "length": "2:48"
+      },
+      {
+        "title": "Stille Post",
+        "length": "4:21"
+      },
+      {
+        "title": "Feldweg, verweht",
+        "length": "3:36"
+      },
+      {
+        "title": "Raureif",
+        "length": "2:12"
+      },
+      {
+        "title": "Der rote Faden",
+        "length": "5:04"
+      },
+      {
+        "title": "Zwölf Krähen",
+        "length": "1:57"
+      },
+      {
+        "title": "Lichtung",
+        "length": "3:42"
+      },
+      {
+        "title": "Nachricht an niemanden",
+        "length": "4:33"
+      },
+      {
+        "title": "Unter dem Eis",
+        "length": "3:18"
+      },
+      {
+        "title": "Fensterlicht",
+        "length": "2:39"
+      },
+      {
+        "title": "Was ankam",
+        "length": "3:55"
+      },
+      {
+        "title": "Tauwetter",
+        "length": "5:26"
+      }
+    ]
+  },
+  {
+    "slug": "goldgrund",
+    "artist": "Goldgrund",
+    "album": "Ringe",
+    "year": 2003,
+    "genre": "Minimal Techno",
+    "colors": [
+      "#17137d",
+      "#d89f36",
+      "#fad886"
+    ],
+    "alt": {
+      "en": "Eight hammered gold-leaf rings on deep ultramarine, a wide one low and left of the middle followed by ever thinner ones that run off the edges, with fine radial strokes catching the light and the tiny words goldgrund ringe in the blue hole at their centre.",
+      "de": "Acht gehämmerte Ringe aus Blattgold auf tiefem Ultramarin, ein breiter links unterhalb der Mitte, gefolgt von immer schmaleren, die über den Rand hinauslaufen, mit feinen radialen Strichen, die das Licht fangen, und den winzigen Worten goldgrund ringe im blauen Loch in ihrer Mitte."
+    },
+    "tracks": [
+      {
+        "title": "Erster Ring",
+        "length": "7:12"
+      },
+      {
+        "title": "Punzierung",
+        "length": "6:48"
+      },
+      {
+        "title": "Blattgold",
+        "length": "8:05"
+      },
+      {
+        "title": "Ultramarin",
+        "length": "9:21"
+      },
+      {
+        "title": "Nachhall",
+        "length": "6:34"
+      },
+      {
+        "title": "Exzenter",
+        "length": "7:47"
+      },
+      {
+        "title": "Haarriss",
+        "length": "5:56"
+      },
+      {
+        "title": "Äußerster Ring",
+        "length": "9:48"
+      }
+    ]
+  },
+  {
+    "slug": "halden-quartet",
+    "artist": "The Halden Quartet",
+    "album": "Blue Hour, Second Set",
+    "year": 1963,
+    "genre": "Jazz",
+    "colors": [
+      "#1C3BB1",
+      "#F3E5C6",
+      "#759CC5"
+    ],
+    "alt": {
+      "en": "On a cobalt field, a cream hand in coarse halftone grips the neck of a double bass that grows out of the letter l in a giant, cropped lowercase \"blue\".",
+      "de": "Auf kobaltblauem Grund greift eine cremefarbene Hand im groben Halbtonraster den Hals eines Kontrabasses, der aus dem l des riesigen, angeschnittenen Wortes „blue“ wächst."
+    },
+    "tracks": [
+      {
+        "title": "Last Tram to Halden",
+        "length": "7:48"
+      },
+      {
+        "title": "Rosin and Smoke",
+        "length": "6:26"
+      },
+      {
+        "title": "Blue Hour",
+        "length": "9:12"
+      },
+      {
+        "title": "Quarter to Two",
+        "length": "5:53"
+      },
+      {
+        "title": "A Table Near the Door",
+        "length": "5:34"
+      },
+      {
+        "title": "Lamplight, Slow",
+        "length": "4:47"
+      },
+      {
+        "title": "Second Set",
+        "length": "8:19"
+      }
+    ]
+  },
+  {
+    "slug": "casa-palmera",
+    "artist": "Casa Palmera",
+    "album": "Siesta Club",
+    "year": 1968,
+    "genre": "Bossa nova / Latin lounge",
+    "colors": [
+      "#F0B62F",
+      "#C9532C",
+      "#27938C"
+    ],
+    "alt": {
+      "en": "On a patio of yellow and cream petal tiles, a terracotta guitar casts the turquoise shadow of a palm tree, above the title Siesta Club in chunky hand-cut letter tiles.",
+      "de": "Auf einem Patio mit gelb-cremefarbenen Blütenfliesen wirft eine terrakottafarbene Gitarre den türkisfarbenen Schatten einer Palme, darunter steht der Titel „Siesta Club“ in kräftigen, wie von Hand geschnittenen Buchstabenfliesen."
+    },
+    "tracks": [
+      {
+        "title": "Siesta Club",
+        "length": "2:34"
+      },
+      {
+        "title": "Patio de Azulejos",
+        "length": "2:51"
+      },
+      {
+        "title": "La Sombra de la Palmera",
+        "length": "3:08"
+      },
+      {
+        "title": "Terracota",
+        "length": "2:22"
+      },
+      {
+        "title": "Um Café às Quatro",
+        "length": "2:46"
+      },
+      {
+        "title": "Guitarra al Sol",
+        "length": "2:39"
+      },
+      {
+        "title": "Bossa para Nadie",
+        "length": "2:55"
+      },
+      {
+        "title": "Limón y Hielo",
+        "length": "2:17"
+      },
+      {
+        "title": "Persianas Cerradas",
+        "length": "3:12"
+      },
+      {
+        "title": "El Gato Duerme",
+        "length": "2:28"
+      },
+      {
+        "title": "Hasta las Cinco",
+        "length": "3:21"
+      }
+    ]
+  },
+  {
+    "slug": "mirovia",
+    "artist": "Mirovia",
+    "album": "Deep Water Catalogue",
+    "year": 2009,
+    "genre": "Ambient",
+    "colors": [
+      "#06191c",
+      "#0e5e69",
+      "#4ec7cf"
+    ],
+    "alt": {
+      "en": "Dark petrol water seen from below the surface: a single slanting shaft of light, split by the shadow of a tiny black disc, falls through the O of the hairline name MIROVIA.",
+      "de": "Blick von unter der Meeresoberfläche in petrolfarbenes, nach unten schwarzes Wasser: Ein einzelner schräger Lichtschacht, geteilt vom Schatten einer winzigen schwarzen Scheibe, fällt durch das O des haarfein gesetzten Namens MIROVIA."
+    },
+    "tracks": [
+      {
+        "title": "Labrador Sea Water",
+        "length": "11:48"
+      },
+      {
+        "title": "Mediterranean Outflow",
+        "length": "9:36"
+      },
+      {
+        "title": "Thermocline",
+        "length": "8:12"
+      },
+      {
+        "title": "Circumpolar Deep Water",
+        "length": "14:27"
+      },
+      {
+        "title": "North Atlantic Deep Water",
+        "length": "17:05"
+      },
+      {
+        "title": "Antarctic Bottom Water",
+        "length": "12:53"
+      }
+    ]
+  },
+  {
+    "slug": "iron-meridian",
+    "artist": "Iron Meridian",
+    "album": "Fault Lines",
+    "year": 1989,
+    "genre": "Heavy metal",
+    "colors": [
+      "#100c0d",
+      "#b2531e",
+      "#efbb4a"
+    ],
+    "alt": {
+      "en": "A black obsidian mountain under a night sky is split from foot to summit by a blinding orange-white fissure that carries on upwards through the chiselled iron band logo, shifting its right half higher.",
+      "de": "Ein schwarzer Obsidianberg unter dunklem Himmel ist vom Fuß bis zum Gipfel von einem gleißenden orange-weißen Riss gespalten, der sich nach oben durch das gemeißelte eiserne Bandlogo zieht und dessen rechte Hälfte nach oben versetzt."
+    },
+    "tracks": [
+      {
+        "title": "First Tremor",
+        "length": "1:24"
+      },
+      {
+        "title": "Fault Lines",
+        "length": "4:52"
+      },
+      {
+        "title": "Obsidian Throne",
+        "length": "5:17"
+      },
+      {
+        "title": "Ride the Meridian",
+        "length": "3:58"
+      },
+      {
+        "title": "Hammer of the Deep",
+        "length": "4:36"
+      },
+      {
+        "title": "Where the Mountain Broke",
+        "length": "7:43"
+      },
+      {
+        "title": "Cold Iron Oath",
+        "length": "4:11"
+      },
+      {
+        "title": "Ashes Fall Upward",
+        "length": "5:05"
+      },
+      {
+        "title": "Magma Heart",
+        "length": "6:29"
+      }
+    ]
+  },
+  {
+    "slug": "tangerine-freight",
+    "artist": "Tangerine Freight",
+    "album": "Overnight to Lisbon",
+    "year": 1972,
+    "genre": "Psychedelic Funk / Soul",
+    "colors": [
+      "#ef8023",
+      "#451930",
+      "#e8d0a8"
+    ],
+    "alt": {
+      "en": "A screen-printed pattern in orange, plum, cream and olive: hand-drawn block letters circle a tangerine slice that doubles as a train wheel, while railway tracks and liquid stripes flow outwards to a crescent moon.",
+      "de": "Siebdruckmuster in Orange, Pflaume, Creme und Oliv: Handgezeichnete Blockbuchstaben umkreisen eine Mandarinenscheibe, die zugleich ein Eisenbahnrad ist, während Gleise und flüssige Streifen nach außen zu einer Mondsichel fließen."
+    },
+    "tracks": [
+      {
+        "title": "All Aboard the Citrus Line",
+        "length": "3:46"
+      },
+      {
+        "title": "Boxcar Boogaloo",
+        "length": "2:58"
+      },
+      {
+        "title": "Peel It Slow",
+        "length": "4:21"
+      },
+      {
+        "title": "Third Class to the Moon",
+        "length": "5:09"
+      },
+      {
+        "title": "Sleeping Car Shuffle",
+        "length": "3:12"
+      },
+      {
+        "title": "Olive Grove Breakdown",
+        "length": "4:37"
+      },
+      {
+        "title": "Coal Dust and Cologne",
+        "length": "3:55"
+      },
+      {
+        "title": "Overnight to Lisbon (Parts I & II)",
+        "length": "8:24"
+      },
+      {
+        "title": "Santa Apolónia, 6 A.M.",
+        "length": "2:33"
+      }
+    ]
+  },
+  {
+    "slug": "velour-static",
+    "artist": "Velour Static",
+    "album": "Afterglow Engine",
+    "year": 1986,
+    "genre": "Synth-pop / New Wave",
+    "colors": [
+      "#f36667",
+      "#892158",
+      "#1b1846"
+    ],
+    "alt": {
+      "en": "A coral-red sun built like a jet engine, with glowing blades and a rim of nozzle petals, sinks at the right behind rippling horizontal steel slats that mirror its light from coral through magenta into ink blue, while small, wide pale capitals stand just above the horizon at the left.",
+      "de": "Eine korallenrote Sonne, gebaut wie ein Strahltriebwerk mit glühenden Schaufeln und einem Kranz aus Düsenklappen, versinkt rechts hinter gewellten waagerechten Stahllamellen, die ihr Licht von Koralle über Magenta bis Tintenblau spiegeln, während links knapp über dem Horizont kleine, breite helle Versalien stehen."
+    },
+    "tracks": [
+      {
+        "title": "Ignition Blue",
+        "length": "4:06"
+      },
+      {
+        "title": "Venetian Light",
+        "length": "3:52"
+      },
+      {
+        "title": "Afterglow Engine",
+        "length": "5:14"
+      },
+      {
+        "title": "Satin Voltage",
+        "length": "3:38"
+      },
+      {
+        "title": "The Horizon Is a Machine",
+        "length": "4:47"
+      },
+      {
+        "title": "Coral Radio",
+        "length": "3:44"
+      },
+      {
+        "title": "Slow Shutter",
+        "length": "4:21"
+      },
+      {
+        "title": "Magenta on the Water",
+        "length": "4:33"
+      },
+      {
+        "title": "Night Ferry to Nowhere",
+        "length": "4:02"
+      },
+      {
+        "title": "Last Light, Turning",
+        "length": "6:08"
+      }
+    ]
+  },
+  {
+    "slug": "dj-bandsalat",
+    "artist": "DJ Kassettendeck",
+    "album": "Bandsalat",
+    "year": 1999,
+    "genre": "Instrumental hip-hop",
+    "colors": [
+      "#da9825",
+      "#472c1c",
+      "#e6d6b2"
+    ],
+    "alt": {
+      "en": "One endless glossy brown cassette tape lies tangled in sweeping calligraphic loops on a mustard-yellow background, its lowest loops hanging over the thick, rounded cream lettering of the title.",
+      "de": "Ein einziges glänzend braunes Kassettenband liegt in schwungvollen, kalligrafischen Schlaufen verheddert auf senfgelbem Grund, die untersten Schlaufen hängen über den dicken, runden cremefarbenen Buchstaben des Titels."
+    },
+    "tracks": [
+      {
+        "title": "Aufnahme läuft",
+        "length": "0:52"
+      },
+      {
+        "title": "Bandsalat",
+        "length": "2:47"
+      },
+      {
+        "title": "Sechskantbleistift",
+        "length": "2:12"
+      },
+      {
+        "title": "Eisenoxid",
+        "length": "3:05"
+      },
+      {
+        "title": "Hinterhof, halb drei",
+        "length": "2:58"
+      },
+      {
+        "title": "Vorspulen",
+        "length": "1:19"
+      },
+      {
+        "title": "Zwischen zwei Sendern",
+        "length": "2:51"
+      },
+      {
+        "title": "Seite umdrehen",
+        "length": "0:41"
+      },
+      {
+        "title": "Zählwerk 347",
+        "length": "2:24"
+      },
+      {
+        "title": "Rauschunterdrückung",
+        "length": "2:33"
+      },
+      {
+        "title": "Kopf reinigen",
+        "length": "1:36"
+      },
+      {
+        "title": "Nachtbus ohne Batterien",
+        "length": "3:14"
+      },
+      {
+        "title": "Klebestreifen",
+        "length": "1:47"
+      },
+      {
+        "title": "Löschschutz",
+        "length": "1:02"
+      }
+    ]
+  },
+  {
+    "slug": "nova-kestrel",
+    "artist": "Nova Kestrel",
+    "album": "Neon Pastoral",
+    "year": 2014,
+    "genre": "IDM / Electronica",
+    "colors": [
+      "#9cc927",
+      "#8544d1",
+      "#100d21"
+    ],
+    "alt": {
+      "en": "Rolling hills at night drawn from thousands of fine glowing contour threads in acid green and violet, with a tiny white hovering kestrel alone in the near-black sky and small monospaced lettering at the lower right.",
+      "de": "Sanfte Hügel bei Nacht, gezeichnet aus Tausenden feiner leuchtender Höhenlinien in Giftgrün und Violett, darüber ein winziger weißer Turmfalke im Rüttelflug allein am fast schwarzen Himmel und rechts unten eine kleine Schrift mit fester Zeichenbreite."
+    },
+    "tracks": [
+      {
+        "title": "First Thermal",
+        "length": "2:41"
+      },
+      {
+        "title": "Contour Line 88",
+        "length": "4:57"
+      },
+      {
+        "title": "Hayfield, 4 a.m.",
+        "length": "5:22"
+      },
+      {
+        "title": "Acid Clover",
+        "length": "4:13"
+      },
+      {
+        "title": "Neon Pastoral",
+        "length": "6:36"
+      },
+      {
+        "title": "Hover",
+        "length": "3:08"
+      },
+      {
+        "title": "Drystone Grid",
+        "length": "4:44"
+      },
+      {
+        "title": "Violet Barley",
+        "length": "5:19"
+      },
+      {
+        "title": "Small Bird, Large Room",
+        "length": "3:35"
+      },
+      {
+        "title": "Slope Index",
+        "length": "4:50"
+      },
+      {
+        "title": "Windhover Protocol",
+        "length": "7:24"
+      }
+    ]
+  },
+  {
+    "slug": "cinder-and-salt",
+    "artist": "Cinder & Salt",
+    "album": "Ember Roads",
+    "year": 1974,
+    "genre": "Folk / Americana",
+    "colors": [
+      "#251406",
+      "#E2982D",
+      "#C63C0C"
+    ],
+    "alt": {
+      "en": "A linocut in ochre, ember red and black: a glowing road winds between dark, gouge-marked mountains towards a pale sun, past a farmhouse with one lit window.",
+      "de": "Ein Linolschnitt in Ocker, Glutrot und Schwarz: Eine glühende Straße windet sich zwischen dunklen Bergen mit sichtbaren Schnittspuren auf eine helle Sonne zu, vorbei an einem Bauernhaus mit einem erleuchteten Fenster."
+    },
+    "tracks": [
+      {
+        "title": "Ember Roads",
+        "length": "4:12"
+      },
+      {
+        "title": "Salt on the Sill",
+        "length": "3:28"
+      },
+      {
+        "title": "Ochre Morning",
+        "length": "3:51"
+      },
+      {
+        "title": "The Miller's Long Way Home",
+        "length": "4:36"
+      },
+      {
+        "title": "Matchbook Letters",
+        "length": "2:57"
+      },
+      {
+        "title": "Kettle Creek Crossing",
+        "length": "3:44"
+      },
+      {
+        "title": "One Window Lit",
+        "length": "3:19"
+      },
+      {
+        "title": "Ridge Line Waltz",
+        "length": "4:05"
+      },
+      {
+        "title": "Ash Wednesday, Dry County",
+        "length": "5:02"
+      },
+      {
+        "title": "Carry the Coals",
+        "length": "4:48"
+      }
+    ]
+  },
+  {
+    "slug": "paper-satellites",
+    "artist": "Foldaway Moons",
+    "album": "Small Orbits",
+    "year": 2021,
+    "genre": "Indie Pop",
+    "colors": [
+      "#f29a95",
+      "#e47421",
+      "#f3e1c9"
+    ],
+    "alt": {
+      "en": "A paper model on a warm pink ground: a pleated tangerine globe is circled by cream paper orbits, one of which grows into the words small orbits, while four blue and cream fold-out paper moons open from a closed half to a full globe.",
+      "de": "Papiermodell auf warmem Rosa: Um eine gefaltete mandarinenfarbene Kugel laufen cremefarbene Papierbahnen, aus einer wächst der Schriftzug small orbits, und auf der äußersten falten sich vier blau-cremefarbene Papiermonde vom geschlossenen Halbmond zur vollen Kugel auf."
+    },
+    "tracks": [
+      {
+        "title": "Paper Round",
+        "length": "2:58"
+      },
+      {
+        "title": "Cardboard Perigee",
+        "length": "3:21"
+      },
+      {
+        "title": "Crease Along the Dotted Line",
+        "length": "3:07"
+      },
+      {
+        "title": "Half Moon, Half Price",
+        "length": "2:49"
+      },
+      {
+        "title": "Blue Tissue Weather",
+        "length": "3:34"
+      },
+      {
+        "title": "Scissors Beat Rocket",
+        "length": "2:41"
+      },
+      {
+        "title": "You Are Here (Not to Scale)",
+        "length": "3:52"
+      },
+      {
+        "title": "Glue Stick Summer",
+        "length": "3:15"
+      },
+      {
+        "title": "Waning, but Politely",
+        "length": "3:28"
+      },
+      {
+        "title": "Fold Here, Then Sleep",
+        "length": "4:36"
+      }
+    ]
+  },
+  {
+    "slug": "werk-neun",
+    "artist": "Werk Neun",
+    "album": "Beton und Chrom",
+    "year": 1991,
+    "genre": "Industrial / EBM",
+    "colors": [
+      "#dc1510",
+      "#1f2020",
+      "#e9e8e6"
+    ],
+    "alt": {
+      "en": "Black-and-white view of a brutalist concrete facade with nine deep window recesses holding chrome panels in hard raking light, the band name cast as huge condensed concrete letters reading upward along the left edge, and one vertical signal-red bar carrying the title Beton und Chrom.",
+      "de": "Schwarz-weiße Ansicht einer brutalistischen Betonfassade mit neun tiefen Fensternischen und Chromflächen im harten Streiflicht, am linken Rand der Bandname in riesigen, schmalen, von unten nach oben laufenden Betonlettern und rechts ein senkrechter signalroter Balken mit dem Titel Beton und Chrom."
+    },
+    "tracks": [
+      {
+        "title": "Schichtbeginn",
+        "length": "4:08"
+      },
+      {
+        "title": "Beton und Chrom",
+        "length": "4:52"
+      },
+      {
+        "title": "Träger 9",
+        "length": "3:47"
+      },
+      {
+        "title": "Druckluft",
+        "length": "4:15"
+      },
+      {
+        "title": "Sperrzone Süd",
+        "length": "5:03"
+      },
+      {
+        "title": "Takt der Pressen",
+        "length": "4:36"
+      },
+      {
+        "title": "Kein Fenster zur Stadt",
+        "length": "3:58"
+      },
+      {
+        "title": "Rotes Signal",
+        "length": "4:24"
+      },
+      {
+        "title": "Feierabend für Maschinen",
+        "length": "6:31"
+      }
+    ]
+  },
+  {
+    "slug": "lumen-choir",
+    "artist": "Lanthorn Choir",
+    "album": "Vesper in Glass",
+    "year": 1995,
+    "genre": "Choral / Contemporary Classical",
+    "colors": [
+      "#d4353f",
+      "#3049a7",
+      "#1a182f"
+    ],
+    "alt": {
+      "en": "An abstract leaded-glass rose in ruby, sapphire and amber fills the upper right, and the light it throws onto dark slate colours the carved capitals VESPER IN GLASS.",
+      "de": "Eine abstrakte bleiverglaste Rose in Rubin, Saphir und Bernstein füllt die rechte obere Ecke, und ihr Licht fällt auf dunklen Schiefer und färbt die eingemeißelten Versalien VESPER IN GLASS."
+    },
+    "tracks": [
+      {
+        "title": "Lucernarium",
+        "length": "5:42"
+      },
+      {
+        "title": "Ruby (Deus in adiutorium)",
+        "length": "4:18"
+      },
+      {
+        "title": "Psalm for a West Window",
+        "length": "7:06"
+      },
+      {
+        "title": "Sapphire (Lucis Creator optime)",
+        "length": "6:24"
+      },
+      {
+        "title": "The Glazier's Antiphon",
+        "length": "3:55"
+      },
+      {
+        "title": "Amber (Phos hilaron)",
+        "length": "5:37"
+      },
+      {
+        "title": "Magnificat in Lead and Light",
+        "length": "9:31"
+      },
+      {
+        "title": "What the Stone Keeps",
+        "length": "8:12"
+      }
+    ]
+  },
+  {
+    "slug": "pixel-paladin",
+    "artist": "Pixel Paladin",
+    "album": "Level Twelve",
+    "year": 1990,
+    "genre": "Chiptune",
+    "colors": [
+      "#3766c5",
+      "#1a1748",
+      "#c64544"
+    ],
+    "alt": {
+      "en": "Pixel-art scene of a knight with a red cape resting on his sword on a grassy cliff, facing a lit castle in front of a huge coral moon while a small pale moon hangs above, with the title as a game status bar below.",
+      "de": "Pixelgrafik: Ein Ritter mit rotem Umhang stützt sich auf einer grasbewachsenen Klippe auf sein Schwert und blickt auf eine erleuchtete Burg vor einem riesigen korallenroten Mond, darüber steht ein kleiner blasser Mond, unten der Titel als Statusleiste eines Spiels."
+    },
+    "tracks": [
+      {
+        "title": "Press Start",
+        "length": "0:47"
+      },
+      {
+        "title": "Village of Eight Colours",
+        "length": "2:18"
+      },
+      {
+        "title": "Sprite of the Forest",
+        "length": "2:31"
+      },
+      {
+        "title": "Toll Bridge",
+        "length": "1:56"
+      },
+      {
+        "title": "Underground, No Map",
+        "length": "2:44"
+      },
+      {
+        "title": "Shopkeeper's Waltz",
+        "length": "1:33"
+      },
+      {
+        "title": "Moon One",
+        "length": "2:52"
+      },
+      {
+        "title": "Moon Two",
+        "length": "2:49"
+      },
+      {
+        "title": "Castle on the Water",
+        "length": "3:17"
+      },
+      {
+        "title": "One Heart Left",
+        "length": "2:05"
+      },
+      {
+        "title": "Level Twelve",
+        "length": "3:58"
+      },
+      {
+        "title": "Enter Your Initials",
+        "length": "1:21"
+      }
+    ]
+  },
+  {
+    "slug": "fuzz-cabinet",
+    "artist": "Fuzz Cabinet",
+    "album": "Loud in the Kitchen",
+    "year": 1997,
+    "genre": "Garage rock",
+    "colors": [
+      "#d83823",
+      "#e2dbca",
+      "#141211"
+    ],
+    "alt": {
+      "en": "Photocopied collage of a cast-iron frying pan whose base is a loudspeaker with a tomato-red dust cap, taped onto a red gingham cloth beneath a torn sheet with the band name in thick black marker.",
+      "de": "Fotokopierte Collage: Eine gusseiserne Bratpfanne, deren Boden ein Lautsprecher mit tomatenroter Staubkappe ist, klebt mit Kreppband auf einem rot karierten Tischtuch, darüber ein abgerissenes Blatt mit dem Bandnamen in dickem schwarzem Filzstift."
+    },
+    "tracks": [
+      {
+        "title": "Preheat",
+        "length": "1:48"
+      },
+      {
+        "title": "Loud in the Kitchen",
+        "length": "2:36"
+      },
+      {
+        "title": "Cast Iron Baby",
+        "length": "2:21"
+      },
+      {
+        "title": "Burnt on One Side",
+        "length": "2:54"
+      },
+      {
+        "title": "Tomato Red",
+        "length": "2:09"
+      },
+      {
+        "title": "Landlord on the Stairs",
+        "length": "3:12"
+      },
+      {
+        "title": "Blown Speaker Blues",
+        "length": "3:41"
+      },
+      {
+        "title": "Two Plates, No Forks",
+        "length": "1:57"
+      },
+      {
+        "title": "Grease Fire",
+        "length": "2:28"
+      },
+      {
+        "title": "Refrigerator Hum",
+        "length": "3:05"
+      },
+      {
+        "title": "Dishes Till Monday",
+        "length": "2:17"
+      },
+      {
+        "title": "Turn It Off at the Wall",
+        "length": "4:26"
+      }
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+// Four themes: the device turns on the stage, its theme's name stands behind it as large as the window.
+@use '../mixins' as *;
+
+@layer custom {
+  .themes { --track: 5.2; }
+
+  .themes-head { max-width: 60rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+
+  .theme-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 3rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .theme-name { margin: 0; @include display(clamp(2.25rem, 4vw, 3.5rem)); }
+  .theme-text { max-width: 26em; margin: .875rem 0 1.5rem; font-size: 1.125rem; line-height: 1.5; color: var(--fg-2); }
+  .theme-screens { margin: 0; .screen { width: 100%; max-width: 16.875rem; height: auto; border-radius: 1.5rem; box-shadow: 0 0 0 1px var(--amp-hairline), 0 30px 60px -30px #000; } }
+
+  .motion {
+    .themes-head {
+      position: absolute;
+      inset: calc(var(--amp-header) + clamp(1rem, 5svh, 3.5rem)) var(--amp-edge) auto;
+      z-index: 2;
+      margin: 0;
+
+      // The device waits on the right.
+      @media (min-aspect-ratio: 1) { max-width: min(60rem, 60vw); }
+    }
+
+    .theme-list { display: contents; }
+
+    .theme-card {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+      list-style: none;
+    }
+
+    // The name crosses the whole window behind the device.
+    .theme-name {
+      position: absolute;
+      inset: auto 0 clamp(1rem, 6svh, 4rem);
+      font-size: min(23vw, 44svh);
+      line-height: .8;
+      text-align: center;
+      white-space: nowrap;
+      letter-spacing: -.06em;
+    }
+
+    .theme-text {
+      position: absolute;
+      inset: calc(var(--amp-header) + 13svh) var(--amp-edge) auto auto;
+      width: min(100% - 2 * var(--amp-edge), 21rem);
+      margin: 0;
+      font-size: clamp(1.0625rem, .9rem + .5vw, 1.3125rem);
+      color: var(--fg-1);
+
+      @media (width < 768px) {
+        inset: auto var(--amp-edge) clamp(1.25rem, 4svh, 2.5rem);
+        width: auto;
+      }
+
+      @include sideways {
+        inset: calc(var(--amp-header) + 1rem) auto auto var(--amp-edge);
+        width: 38vw;
+        font-size: .9375rem;
+      }
+    }
+
+    @media (width < 768px) { .theme-name { inset: auto 0 21svh; font-size: 24vw; } }
+  }
+
+  // The stage shows device and names itself. The headings stay in the document for screen readers.
+  .motion.webgl .theme-screens { display: none; }
+  .motion.webgl .theme-name { inset: 0 auto auto 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .motion:not(.webgl) .theme-screens {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    .screen { width: auto; height: 62svh; }
+  }
+}

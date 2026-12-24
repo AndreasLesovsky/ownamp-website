@@ -1,0 +1,185 @@
+// CoverDeck: the covers are drawn on the stage; this is what lies around them.
+@use '../mixins' as *;
+
+// Room for the tracks beside the cover of an opened album.
+$beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
+
+@layer custom {
+  .deck {
+    --track: 2.4;
+
+    .stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); gap: clamp(.75rem, 2svh, 1.5rem); }
+
+    // Fixed places: an opened album lies over the first rows.
+    .stage > * { grid-column: 1; }
+  }
+
+  .deck-head {
+    display: grid;
+    grid-row: 1;
+    gap: .75rem 3rem;
+    align-items: end;
+
+    .section-lead { margin: 0; }
+
+    @media (width >= 1100px) { grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; }
+    @media (width < 768px) { .section-lead { font-size: 1.0625rem; } }
+  }
+
+  // The area that takes swipes and arrow keys.
+  .deck-view {
+    position: relative;
+    grid-row: 2;
+    min-height: 16rem;
+    margin-inline: calc(-1 * var(--amp-edge));
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+
+    &:focus-visible { outline-offset: -4px; }
+
+    .motion.webgl & {
+      overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+
+      &:active { cursor: grabbing; }
+    }
+  }
+
+  // Without 3D the covers are a shelf that scrolls sideways.
+  .deck-shelf {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: max-content;
+    height: 100%;
+    margin: 0;
+    padding: 1rem var(--amp-edge);
+    list-style: none;
+
+    li { flex: none; width: clamp(9rem, 40vw, 16rem); scroll-snap-align: center; }
+    img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 20px 40px -20px #000; }
+
+    .motion.webgl & { display: none; }
+  }
+
+  .deck-controls {
+    display: grid;
+    grid-row: 3;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .75rem 1.25rem;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 40rem);
+    margin-inline: auto;
+
+    .key { grid-column: 1 / -1; justify-self: center; }
+
+    :root:not(.webgl) & { display: none; }
+  }
+
+  .deck-caption {
+    display: grid;
+    margin: 0;
+    line-height: 1.25;
+    text-align: center;
+
+    strong, span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    strong { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 620; letter-spacing: -.015em; }
+    span { font-size: 1.0625rem; color: var(--fg-2); }
+  }
+
+  .deck-hint {
+    grid-row: 4;
+    max-width: 60rem;
+    margin: 0 auto;
+    font-size: .9375rem;
+    text-align: center;
+    color: var(--fg-3);
+
+    :root:not(.webgl) & { display: none; }
+  }
+
+  // The opened album takes the place of the headline and the row: the cover flies into its box, the tracks
+  // stand below it or, on a wide window, beside it.
+  .deck-album {
+    display: grid;
+    grid-row: 1 / 4;
+    grid-template-rows: 40% auto auto minmax(0, 1fr);
+    margin-bottom: 4.25rem;
+
+    &[hidden] { display: none; }
+
+    @media #{$beside} {
+      grid-row: 1 / 3;
+      grid-template-rows: 1fr auto auto auto 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+      column-gap: 5vw;
+      margin: 0;
+
+      > * { grid-column: 2; }
+      .deck-album-title { grid-row: 2; }
+      .deck-album-artist { grid-row: 3; }
+      .deck-tracks { grid-row: 4; }
+    }
+
+    > :not(.deck-album-cover) {
+      transition: opacity .5s .15s, translate .7s .15s var(--amp-ease);
+      @starting-style { opacity: 0; translate: 2rem 0; }
+    }
+  }
+
+  .deck-album-cover {
+    margin: 0;
+    cursor: pointer;
+
+    @media #{$beside} { grid-row: 1 / -1; grid-column: 1; }
+  }
+
+  .album-open {
+    .deck-head, .deck-hint, .deck-caption, .deck-controls .round-key { visibility: hidden; opacity: 0; }
+    .deck-controls .key { z-index: 1; }
+  }
+
+  .deck-head, .deck-hint, .deck-caption { transition: opacity .3s, visibility .3s; }
+
+  .deck-album-title { margin: 1rem 0 0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem); font-weight: 640; letter-spacing: -.025em; line-height: 1.05; }
+  .deck-album-artist { margin: .375rem 0 1.25rem; font-size: 1.125rem; color: var(--fg-2); }
+
+  .deck-tracks {
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    counter-reset: track;
+    scrollbar-width: thin;
+
+    @media #{$beside} { max-height: 52svh; }
+
+    li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      gap: .5rem;
+      padding-block: .5rem;
+      font-size: 1rem;
+      line-height: 1.35;
+      border-top: 1px solid var(--amp-hairline);
+      counter-increment: track;
+
+      &::before { content: counter(track); color: var(--fg-3); font-variant-numeric: tabular-nums; }
+    }
+
+    time { color: var(--fg-3); font-variant-numeric: tabular-nums; }
+  }
+
+  @include sideways {
+    .motion.webgl {
+      .deck-head .section-lead, .deck-hint { display: none; }
+      .deck-controls { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+      .deck-controls .key { grid-column: auto; }
+      .deck-view { min-height: 8rem; }
+    }
+  }
+}

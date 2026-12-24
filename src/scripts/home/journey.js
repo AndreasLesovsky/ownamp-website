@@ -1,0 +1,173 @@
+// Opens the 3D stage and connects it with the page: scroll, pointer, finish and look.
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isSilver } from '../lib/finish.js';
+import { Stage } from '../stage/stage.js';
+import { MarkScene } from '../stage/scenes/mark.js';
+import { ShelfScene } from '../stage/scenes/shelf.js';
+import { ThemesScene } from '../stage/scenes/themes.js';
+import { VisualizerScene } from '../stage/scenes/visualizer.js';
+import { WatchScene } from '../stage/scenes/watch.js';
+import { initDeck } from './deck.js';
+
+const root = document.documentElement;
+
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+
+/** The most colourful of a cover's colours, brightened so that it can glow. */
+function glowOf(colors) {
+  const strength = ([r, g, b]) => Math.max(r, g, b) - Math.min(r, g, b);
+  const best = colors.map(channels).sort((a, b) => strength(b) - strength(a))[0];
+  const peak = Math.max(...best, 0.01);
+  return best.map((channel) => 0.12 + (0.88 * channel) / peak);
+}
+
+// Places the layout keeps free, relative to the sticky stage that fills the window.
+function measureFrames(stage) {
+  const places = { hero: '.hero-mark', deck: '.deck-view', album: '.deck-album-cover' };
+  const measure = () => {
+    for (const [name, selector] of Object.entries(places)) {
+      const element = document.querySelector(selector);
+      const origin = element.closest('.stage').getBoundingClientRect();
+      const { left, top, width, height } = element.getBoundingClientRect();
+      if (width) stage.setFrame(name, { x: left - origin.left, y: top - origin.top, width, height });
+    }
+    // On a tall window the devices of the watch section first stand below the headline, then above the texts.
+    const header = document.querySelector('.site-header').offsetHeight;
+    const below = (selector) => { const { offsetTop, offsetHeight } = document.querySelector(selector); return offsetTop + offsetHeight; };
+    stage.setFrame('watch', { top: header, bottom: document.querySelector('.watch-beats').offsetTop, headline: below('.watch-head') });
+    stage.setFrame('visualizer', { headline: below('.visualizer-head') });
+  };
+  measure();
+  const observer = new ResizeObserver(measure);
+  [...Object.values(places), '.watch-beats', '.watch-head', '.visualizer-head'].forEach((selector) => observer.observe(document.querySelector(selector)));
+  document.fonts.ready.then(measure);
+}
+
+function followScroll(stage) {
+  // The covers of the finale close while their place in the page rises from the lower edge of the window.
+  const close = ({ progress }) => { if (progress > 0) stage.setProgress('finale', progress); };
+  ScrollTrigger.create({ trigger: '.contact-mark', start: 'top bottom', end: 'bottom 60%', onUpdate: close, onToggle: close });
+
+  // All other scenes play while the stage of their section stands still.
+  for (const section of document.querySelectorAll('[data-scene]:not([data-scene=finale])')) {
+    const { scene } = section.dataset;
+    const tell = ({ progress, isActive }) => { if (isActive) stage.setProgress(scene, progress); };
+    ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom top', onUpdate: tell, onToggle: tell });
+    // Behind a section without a scene the next one is already set when it comes into view.
+    if (scene !== 'hero' && !section.previousElementSibling?.dataset?.scene) {
+      ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'top top', onToggle: ({ isActive }) => { if (isActive) stage.setProgress(scene, 0); } });
+    }
+  }
+}
+
+/** The place of the mark in the last section moves with the page. */
+function followFinale(stage) {
+  const place = document.querySelector('.contact-mark');
+  const measure = () => {
+    const { left, top, width, height } = place.getBoundingClientRect();
+    stage.setFrame('finale', { x: left, y: top, width, height });
+  };
+  ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: measure, onToggle: measure, onRefresh: measure });
+  measure();
+}
+
+export async function openJourney(looks) {
+  const stage = new Stage(document.querySelector('[data-journey]'));
+  await stage.open();
+  stage.setFinish(isSilver(), true);
+  looks.follow((name) => stage.setLook(name));
+  document.addEventListener('finishchange', ({ detail }) => stage.setFinish(detail.silver));
+  measureFrames(stage);
+
+  const mark = new MarkScene();
+  await stage.add('hero', mark);
+  followScroll(stage);
+  followFinale(stage);
+  if (scrollY < innerHeight * 0.5) {
+    stage.setProgress('hero', 0);
+    // Whoever has waited already sees the still picture of the mark; it does not leave and come back.
+    if (!root.classList.contains('slow')) mark.enter();
+  }
+
+  // The mark leans towards the pointer; touch has no pointer to follow.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    addEventListener('pointermove', ({ clientX, clientY }) => stage.setPointer((clientX / innerWidth) * 2 - 1, 1 - (clientY / innerHeight) * 2), { passive: true });
+  }
+  stage.canvas.addEventListener('stagelost', () => root.classList.remove('webgl'));
+  stage.canvas.addEventListener('stagerestored', () => root.classList.add('webgl'));
+
+  addScenes(stage, looks);
+  return stage;
+}
+
+/** The scenes after the hero arrive one by one, in the order of the page. */
+async function addScenes(stage, looks) {
+  const shelf = await addShelf(stage);
+  stage.scenes.get('hero').setCovers(shelf.covers([3, 4, 5, 6, 7, 8, 9]));
+  addThemes(stage, looks);
+  addVisualizer(stage);
+  addWatch(stage, shelf);
+}
+
+async function addShelf(stage) {
+  const albums = JSON.parse(document.querySelector('[data-albums]').textContent);
+  await document.fonts.ready;
+  let deck = null;
+  const shelf = new ShelfScene(albums, { onIndex: (index) => deck?.show(index) });
+  await stage.add('shelf', shelf);
+  deck = initDeck(shelf, albums, {
+    onAlbum({ colors }) {
+      const glow = glowOf(colors);
+      stage.setCoverColor(glow);
+      root.style.setProperty('--amp-cover', `rgb(${glow.map((channel) => Math.round(channel * 255)).join(' ')})`);
+    },
+  });
+  ScrollTrigger.create({ trigger: '.deck', start: 'top top', end: 'bottom 60%', onLeave: deck.close, onLeaveBack: deck.close });
+  shelf.load(stage.renderer, stage.state.small ? 512 : 768);
+  return shelf;
+}
+
+const near = (selector) => new Promise((resolve) => {
+  ScrollTrigger.create({ trigger: selector, start: 'top 250%', once: true, onEnter: resolve });
+});
+
+async function addThemes(stage, looks) {
+  const themes = [...document.querySelectorAll('[data-theme-card]')].map((card) => ({
+    id: card.dataset.themeCard,
+    name: card.querySelector('.theme-name').textContent,
+    screens: { black: card.querySelector('.only-dark').dataset.texture, silver: card.querySelector('.only-light').dataset.texture },
+  }));
+  // Whoever jumps out of the section leaves its look behind.
+  const reset = () => looks.present(null);
+  ScrollTrigger.create({ trigger: '.themes', start: 'top bottom', end: 'bottom top', onLeave: reset, onLeaveBack: reset });
+  await near('.themes');
+  const scene = new ThemesScene(themes, { onTheme: (id) => looks.present(id) });
+  await stage.add('themes', scene);
+  await scene.load(stage.renderer, isSilver());
+  document.addEventListener('finishchange', ({ detail }) => scene.load(stage.renderer, detail.silver));
+}
+
+async function addVisualizer(stage) {
+  await near('.visualizer');
+  const clips = [...document.querySelectorAll('.visualizer-preset')].map(({ dataset }) => ({ wide: dataset.wide, tall: dataset.tall }));
+  const scene = new VisualizerScene(clips);
+  await stage.add('visualizer', scene);
+  ScrollTrigger.create({ trigger: '.visualizer', start: 'top bottom', end: 'bottom top', onLeave: () => scene.rest(), onLeaveBack: () => scene.rest() });
+
+  const button = document.querySelector('[data-visualizer-pause]');
+  button.addEventListener('click', () => {
+    scene.setPaused(!scene.paused, stage);
+    button.setAttribute('aria-pressed', String(scene.paused));
+    button.setAttribute('aria-label', scene.paused ? button.dataset.labelResume : button.dataset.labelPause);
+    const icon = button.querySelector('use');
+    icon.setAttribute('href', icon.getAttribute('href').replace(/#.*/, scene.paused ? '#play' : '#pause'));
+  });
+}
+
+async function addWatch(stage, shelf) {
+  await near('.watch');
+  const scene = new WatchScene(JSON.parse(document.querySelector('[data-watch]').dataset.watch), shelf.covers([7, 6, 5, 3, 11]));
+  await stage.add('watch', scene);
+  await scene.load(stage.renderer, isSilver());
+  document.addEventListener('finishchange', ({ detail }) => scene.load(stage.renderer, detail.silver));
+}
