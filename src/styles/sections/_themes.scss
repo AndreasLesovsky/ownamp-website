@@ -54,7 +54,7 @@
     .theme-text {
       position: absolute;
       inset: calc(var(--amp-header) + 13svh) var(--amp-edge) auto auto;
-      width: min(100% - 2 * var(--amp-edge), 21rem);
+      width: min(21rem, 50vw - 19svh - var(--amp-edge) - 1.25rem); // the device takes 19svh to each side of the middle
       margin: 0;
       font-size: clamp(1.0625rem, .9rem + .5vw, 1.3125rem);
       color: var(--fg-1);
