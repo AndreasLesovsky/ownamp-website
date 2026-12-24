@@ -20,7 +20,8 @@ $form = (static function (): ContactForm {
     $requested = $posted ? ($_POST['language'] ?? '') : basename(dirname((string) $_SERVER['SCRIPT_NAME']));
     $language = is_string($requested) && isset($texts['languages'][$requested]) ? $requested : (string) array_key_first($texts['languages']);
 
-    $token = new FormToken($root . '/storage');
+    // Local servers name a folder and a mail configuration outside the files for the upload.
+    $token = new FormToken(getenv('OWNAMP_STORAGE') ?: $root . '/storage');
     $subject = is_string($_GET['subject'] ?? null) ? $_GET['subject'] : $texts['default_subject'];
     $form = new ContactForm($texts['languages'][$language], $token, $subject);
     if (!$posted) {
@@ -35,9 +36,9 @@ $form = (static function (): ContactForm {
             $trapped = ($_POST['website'] ?? '') !== '';
             $state = $trapped ? FormToken::REFUSED : $token->redeem($_POST['token'] ?? null);
             if ($state === FormToken::OK) {
-                $file = $root . '/config/mail.php';
+                $file = getenv('OWNAMP_MAIL_CONFIG') ?: $root . '/config/mail.php';
                 if (!is_file($file)) {
-                    throw new RuntimeException('config/mail.php is missing.');
+                    throw new RuntimeException(basename($file) . ' is missing.');
                 }
                 foreach (['Exception', 'PHPMailer', 'SMTP'] as $class) {
                     require_once __DIR__ . '/phpmailer/' . $class . '.php';

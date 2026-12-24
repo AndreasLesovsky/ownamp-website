@@ -1,8 +1,8 @@
 // Development: builds, serves dist/ with PHP's own server and builds again when a source changes.
 import { spawn } from 'node:child_process';
-import { watch } from 'node:fs';
+import { mkdirSync, watch } from 'node:fs';
 import path from 'node:path';
-import { root, src, dist } from './lib/paths.mjs';
+import { root, src, dist, cache } from './lib/paths.mjs';
 
 const address = `127.0.0.1:${process.env.PORT ?? 8080}`;
 
@@ -13,7 +13,10 @@ function build() {
 }
 
 await build();
-const server = spawn(process.env.PHP ?? 'php', ['-S', address, '-t', dist], { stdio: ['ignore', 'ignore', 'inherit'] });
+// The form keeps its key outside dist/, which is what gets uploaded, and sends with config/mail.php if it exists.
+const storage = path.join(cache, 'storage');
+mkdirSync(storage, { recursive: true });
+const server = spawn(process.env.PHP ?? 'php', ['-S', address, '-t', dist], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, OWNAMP_STORAGE: storage, OWNAMP_MAIL_CONFIG: path.join(root, 'config/mail.php') } });
 server.on('error', () => console.error('PHP was not found. Set the PHP environment variable to its path.'));
 console.log(`http://${address}/  (stop with Ctrl+C)`);
 
