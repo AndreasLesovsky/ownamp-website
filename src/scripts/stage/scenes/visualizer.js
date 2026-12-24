@@ -17,6 +17,7 @@ export class VisualizerScene {
   paused = false;
   #clips = [];
   #last = 0;
+  #there = 0; // 0 while somebody rushes past and no clip has been requested
 
   /** `clips`: [{ wide, tall }], addresses of the videos per picture. */
   constructor(clips) { this.clips = clips; }
@@ -75,7 +76,8 @@ export class VisualizerScene {
     const second = change < 1 ? this.#clip(active, stage, rushing) : null;
     if (progress > start + 0.03) this.#clip(active + 1, stage, rushing);
 
-    let loading = false;
+    this.#there = first ? Math.min(1, this.#there + state.dt * 4) : 0;
+    let loading = this.#there < 1;
     this.#clips.forEach((clip) => {
       if (!clip) return;
       const wanted = (clip === first || clip === second) && !this.paused && progress < 0.87;
@@ -102,7 +104,7 @@ export class VisualizerScene {
     // section rises: no text ever crosses the pictures.
     const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.725, 0.815));
     uniforms.uOpen.value = open;
-    uniforms.uPresence.value = smoothstep(progress, 0, 0.055) * (1 - smoothstep(progress, 0.808, 0.866));
+    uniforms.uPresence.value = smoothstep(progress, 0, 0.055) * (1 - smoothstep(progress, 0.808, 0.866)) * this.#there;
     // The mark at the beginning stands in the room below the headline.
     const room = 1 - (stage.frames.visualizer?.headline ?? 0) / state.height;
     const unit = lerp(0.46, 0.27, portrait) * lerp(clamp(aspect / 1.6, 0.7, 1), 1, portrait);

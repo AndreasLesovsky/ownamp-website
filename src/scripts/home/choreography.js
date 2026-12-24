@@ -68,7 +68,7 @@ function deck() {
 
 function themes() {
   const timeline = track($('.themes'));
-  timeline.to('.themes-head', { opacity: 0, y: -80, duration: 0.05 }, 0.1);
+  timeline.to('.themes-head', { opacity: 0, y: -80, duration: 0.04 }, 0.085);
   sequence(timeline, $$('.theme-text'), [[0.16, 0.32], [0.33, 0.48], [0.49, 0.64], [0.65, 0.81]]);
   // The pictures are only there while the stage is not.
   for (const kind of ['.theme-name', '.theme-screens']) sequence(timeline, $$(kind), [[0.15, 0.32], [0.32, 0.48], [0.48, 0.64], [0.64, 0.82]], { rise: 90 });

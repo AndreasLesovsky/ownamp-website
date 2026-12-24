@@ -7,10 +7,11 @@ gsap.registerPlugin(ScrollToPlugin);
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Scrolls to where the element's own scroll-margin-top wants it. Any scrolling by the visitor ends the ride. */
+/** Scrolls to where the styles want the element, as an ordinary jump does. Any scrolling by the visitor ends the ride. */
 export function travelTo(element) {
-  const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
-  const y = Math.min(Math.max(element.getBoundingClientRect().top + scrollY - margin, 0), document.documentElement.scrollHeight - innerHeight);
+  const root = document.documentElement;
+  const space = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(element).scrollMarginTop) || 0);
+  const y = Math.min(Math.max(element.getBoundingClientRect().top + scrollY - space, 0), root.scrollHeight - innerHeight);
   const windows = Math.abs(y - scrollY) / innerHeight;
   gsap.killTweensOf(window);
   if (calm.matches) scrollTo({ top: y, behavior: 'instant' });

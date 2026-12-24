@@ -66,7 +66,7 @@ export class ThemesScene {
     this.stage = stage;
     const { camera } = stage;
     const { portrait, pointer } = state;
-    const enter = smoothstep(progress, 0, 0.14);
+    const enter = smoothstep(progress, 0, 0.075); // a link to the section ends here
     const leave = smoothstep(progress, LAST, 1);
     const active = themeAt(progress);
 
@@ -82,13 +82,14 @@ export class ThemesScene {
     camera.fov = fov;
     camera.position.set(0, lerp(0.12, 0.02, enter), distance);
     camera.rotation.set(0, 0, 0);
-    // The phone's foot stands at this height of the window.
-    const foot = lerp(0.9, 0.665, portrait);
+    // The phone's foot stands at this height of the window. On a tall one it waits below the headline first.
+    const below = (stage.frames.themes?.headline ?? 0) / state.height + 0.035 + tall;
+    const foot = lerp(0.9, lerp(Math.max(below, 0.665), 0.665, smoothstep(progress, 0.105, 0.175)), portrait);
     const natural = 0.5 + (camera.position.y + 0.5) / (2 * tangent * distance);
     camera.setViewOffset(state.width, state.height, 0, -(foot - natural + lerp(0.62, 0, enter) - leave * 0.55) * state.height, state.width, state.height);
     phone.material.uniforms.uPresence.value = smoothstep(progress, 0.005, 0.07);
     // On a wide window it makes room for the headline first.
-    const aside = (1 - smoothstep(progress, 0.09, 0.19)) * (1 - portrait);
+    const aside = (1 - smoothstep(progress, 0.1, 0.195)) * (1 - portrait);
     phone.position.set(aside * tangent * distance * state.aspect * 0.5, 0, 0);
 
     // Until its picture has arrived, a theme shows the one of the other finish.
@@ -96,7 +97,7 @@ export class ThemesScene {
     const { uniforms } = phone.material;
     const picture = finishes.map((finish) => this.#screens[finish][active]).find(Boolean) ?? null;
     if (picture) uniforms.uFirst.value = uniforms.uSecond.value = picture;
-    uniforms.uPower.value = picture ? smoothstep(progress, 0.05, 0.13) : 0;
+    uniforms.uPower.value = picture ? smoothstep(progress, 0.03, 0.075) : 0;
 
     shared.uFloorY.value = -0.503;
     shared.uMirrorReach.value = 0.5;

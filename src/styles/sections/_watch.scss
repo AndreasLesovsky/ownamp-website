@@ -31,7 +31,7 @@
       inset: calc(var(--amp-header) + clamp(1rem, 5svh, 3.5rem)) var(--amp-edge) auto;
 
       // The devices stand on the right.
-      @media (min-aspect-ratio: 1) { max-width: min(64rem, 49vw); }
+      @media (min-aspect-ratio: 1) { max-width: min(64rem, 57vw - 14svh - var(--amp-edge)); }
     }
 
     // All beats stand in one place, above the foot.

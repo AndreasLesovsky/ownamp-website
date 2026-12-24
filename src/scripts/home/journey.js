@@ -31,15 +31,16 @@ function measureFrames(stage) {
       const { left, top, width, height } = element.getBoundingClientRect();
       if (width) stage.setFrame(name, { x: left, y: top - origin.top, width, height });
     }
-    // On a tall window the devices of the watch section first stand below the headline, then above the texts.
+    // On a tall window the devices first stand below the headline, then above the texts.
     const header = document.querySelector('.site-header').offsetHeight;
     const below = (selector) => { const { offsetTop, offsetHeight } = document.querySelector(selector); return offsetTop + offsetHeight; };
     stage.setFrame('watch', { top: header, bottom: document.querySelector('.watch-beats').offsetTop, headline: below('.watch-head') });
     stage.setFrame('visualizer', { headline: below('.visualizer-head') });
+    stage.setFrame('themes', { headline: below('.themes-head') });
   };
   measure();
   const observer = new ResizeObserver(measure);
-  [...Object.values(places), '.watch-beats', '.watch-head', '.visualizer-head'].forEach((selector) => observer.observe(document.querySelector(selector)));
+  [...Object.values(places), '.watch-beats', '.watch-head', '.visualizer-head', '.themes-head'].forEach((selector) => observer.observe(document.querySelector(selector)));
   document.fonts.ready.then(measure);
 }
 

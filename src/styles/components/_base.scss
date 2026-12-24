@@ -26,7 +26,7 @@
 
   p { text-wrap: pretty; }
 
-  h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+  h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 5 5; } // only long words, and no "Play-er"
 
   ::selection { color: #1a1200; background: #ffb629; }
 

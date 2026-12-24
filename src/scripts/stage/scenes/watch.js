@@ -97,7 +97,7 @@ export class WatchScene {
     this.stage = stage;
     const { camera } = stage;
     const { portrait, pointer } = state;
-    const enter = ease(progress, 0, lerp(0.16, 0.14, portrait));
+    const enter = ease(progress, 0, 0.08); // a link to the section ends here
     const go = ease(progress, ...GO);
 
     const fov = 26;
@@ -145,7 +145,7 @@ export class WatchScene {
   #showPhone(progress, state, stage, enter, go) {
     const { uniforms } = this.phone.material;
     uniforms.uPresence.value = ease(enter, 0.1, 0.7) * (1 - ease(go, 0.25, 0.95));
-    uniforms.uPower.value = ease(progress, 0.05, 0.14) * (1 - go);
+    uniforms.uPower.value = ease(progress, 0.03, 0.08) * (1 - go);
     this.phone.visible = uniforms.uPresence.value > 0.004;
     if (!this.phone.visible) return;
     // As soon as a cover has lifted off, the deck turns to the next album.
@@ -159,7 +159,7 @@ export class WatchScene {
     const presence = ease(enter, 0.1, 0.7);
     this.model.setPresence(presence);
     this.face.uniforms.uPresence.value = presence;
-    this.face.uniforms.uPower.value = this.#interfaces.watch ? ease(progress, 0.1, 0.17) : 0;
+    this.face.uniforms.uPower.value = this.#interfaces.watch ? ease(progress, 0.04, 0.09) : 0;
 
     // Before a cover lands, the deck moves on and leaves the place in the middle free for it.
     let position = 0;
