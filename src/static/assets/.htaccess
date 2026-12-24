@@ -1,0 +1,9 @@
+# The name of every file in here carries a hash of its content: a changed file has a new address.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+  # Except the icons that other programs look up by name.
+  <FilesMatch "^icon-\d+\.png$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+ErrorDocument 404 "Not found"
