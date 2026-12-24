@@ -13,7 +13,7 @@ The content of `dist/` is the website. It runs on any web space with Apache 2.4 
 
 1. Upload the **content** of `dist/` into the document root of the domain, hidden files such as `.htaccess` included (Server > Force showing hidden files).
 2. On the server, copy `config/mail.example.php` to `config/mail.php` and enter the mail account. This file exists only on the server, so an update never overwrites it.
-3. The folder `storage/` must be writable for PHP. The form keeps its key and the used form tokens there, no messages.
+3. The folder `storage/` must be writable for PHP. The form keeps its key and the used form tokens there, no messages. If it is not, the page still works, but the form refuses every message and PHP's error log says why.
 4. Send yourself a message through the form, in both languages.
 
 For an update build again and upload `dist/` over the old files. All files in `assets/` carry a hash in their name: upload `assets/` first and the pages last, then no visitor meets a page whose files are still missing. Old files in `assets/` may stay for some days and be deleted later.
@@ -45,6 +45,10 @@ The privacy policy makes promises that belong to the web space. They have to be 
 4. Build, test, upload.
 
 The switch changes the calls to action, the availability texts on all pages and in the guides, the subjects of the contact form, and the structured data. To look at the other state without changing the file:
+
+```powershell
+$env:RELEASE_STATUS = 'released'; npm run build; Remove-Item Env:RELEASE_STATUS
+```
 
 ```sh
 RELEASE_STATUS=released npm run build

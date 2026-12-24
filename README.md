@@ -1,6 +1,6 @@
 # OwnAmp website
 
-The website of [OwnAmp](https://own-amp.app), a local music player for Android and Wear OS: a landing page with a 3D stage, ten guides and the legal pages, in English and German.
+The website of [OwnAmp](https://own-amp.app), a local music player for Android and Wear OS: a landing page with a 3D stage, thirteen guides and the legal pages, in English and German.
 
 Every page is delivered as finished HTML. PHP does one thing, it receives the contact form.
 
