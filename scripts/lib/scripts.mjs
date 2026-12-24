@@ -17,12 +17,19 @@ const shared = {
   define: { 'process.env.NODE_ENV': '"production"' },
 };
 
+const urlOf = (output) => `/${path.relative(draft, path.join(root, output)).replaceAll('\\', '/')}`;
+
+/** Addresses of the entry points by name; `shared` lists the chunks that each of them needs at once. */
 function urls(metafile) {
   const map = {};
-  for (const [output, { entryPoint }] of Object.entries(metafile.outputs)) {
-    if (entryPoint) map[path.posix.basename(entryPoint)] = `/${path.relative(draft, path.join(root, output)).replaceAll('\\', '/')}`;
+  const chunks = {};
+  for (const [output, { entryPoint, imports }] of Object.entries(metafile.outputs)) {
+    if (!entryPoint) continue;
+    const name = path.posix.basename(entryPoint);
+    map[name] = urlOf(output);
+    chunks[name] = imports.filter(({ kind }) => kind === 'import-statement').map((part) => urlOf(part.path));
   }
-  return map;
+  return { map, chunks };
 }
 
 export async function buildScripts() {
@@ -30,5 +37,6 @@ export async function buildScripts() {
     build({ ...shared, entryPoints: ['src/scripts/site.js', 'src/scripts/home.js'], format: 'esm', splitting: true }),
     build({ ...shared, entryPoints: ['src/scripts/theme.js'], format: 'iife' }),
   ]);
-  return { ...urls(modules.metafile), ...urls(blocking.metafile) };
+  const { map, chunks } = urls(modules.metafile);
+  return { ...map, ...urls(blocking.metafile).map, shared: chunks };
 }

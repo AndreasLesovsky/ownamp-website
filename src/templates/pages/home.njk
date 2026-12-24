@@ -21,5 +21,10 @@
 {% include "sections/" + name + ".njk" %}
 {% endfor %}
 {% endblock %}
+{% block modules %}
+{% for file in assets.shared['home.js'] if file not in assets.shared['site.js'] %}
+<link rel="modulepreload" href="{{ file }}">
+{% endfor %}
+{% endblock %}
 {% block scripts %}<script type="module" src="{{ assets['site.js'] }}"></script>
 <script type="module" src="{{ assets['home.js'] }}"></script>{% endblock %}
