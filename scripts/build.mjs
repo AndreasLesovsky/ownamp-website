@@ -1,4 +1,5 @@
 // Builds the complete website into dist/. The content of dist/ is what goes onto the web server.
+import { rmSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -70,7 +71,8 @@ async function build() {
       return { code, title, description, url: render.pathOf(page.id, code), lastmod: updated ?? null, picture: render.previewOf(page.id) };
     }),
   });
-  await Promise.all([writeServer({ texts, legal }), writeLicenses()]);
+  await writeServer({ texts, legal });
+  await writeLicenses();
 
   await publish();
   await report(rendered.length, performance.now() - started);
@@ -103,8 +105,9 @@ async function report(count, time) {
   console.log(`${count} pages in ${(time / 1000).toFixed(1)} s, release status "${site.release.status}"\n${sizes.join('\n')}`);
 }
 
-try {
-  await build();
-} finally {
-  await fs.rm(draft, { recursive: true, force: true });
-}
+// At the very end nothing writes into the draft any more, so it can go.
+process.on('exit', () => rmSync(draft, { recursive: true, force: true, maxRetries: 5 }));
+await build().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
