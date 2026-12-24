@@ -141,11 +141,12 @@ $beside: '(width >= 68.75em), (height < 33em) and (min-aspect-ratio: 1)';
     @media #{$beside} { grid-row: 1 / -1; grid-column: 1; }
   }
 
-  // The headline comes back when the cover has flown home. Its parts fade, because the scroll moves the whole.
+  // The headline is gone before the cover rises through its place, and comes back when it has flown home. Its parts
+  // fade, because the scroll moves the whole.
   .deck-head > *, .deck-hint > *, .deck-caption, .deck-controls .round-key {
     transition: opacity .3s .25s, visibility .3s .25s;
 
-    .album-open & { visibility: hidden; opacity: 0; transition-delay: 0s; }
+    .album-open & { visibility: hidden; opacity: 0; transition: opacity .1s, visibility .1s; }
   }
 
   .album-open .deck-controls .key { z-index: 1; }

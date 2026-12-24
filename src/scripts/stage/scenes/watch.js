@@ -123,7 +123,7 @@ export class WatchScene {
     this.phone.position.set(lerp(phoneX, phoneX - lerp(0.9, 0.5, portrait), go), -go * 0.25, go * -2.6);
     this.phone.rotation.set(0, 0.42 + pointer.x * 0.08 - go * 0.9, 0);
     this.phone.scale.setScalar(lerp(1.24, 1.12, portrait) * fit);
-    const rest = lerp(half * 0.66, Math.min(0.345, half * 0.47), portrait); // its band stays inside a narrow window
+    const rest = lerp(half * 0.66, Math.min(0.345, half * 0.32), portrait); // its band stays inside a narrow window
     const front = lerp(half * 0.3, 0, portrait);
     const arrive = ease(progress, 0.02, 0.18);
     // The watch stands on its band, as in a shop window, until it comes to the front.

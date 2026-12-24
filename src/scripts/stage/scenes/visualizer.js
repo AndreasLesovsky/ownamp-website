@@ -3,7 +3,7 @@
 import { Group, LinearFilter, MathUtils, Mesh, NoColorSpace, PlaneGeometry, VideoTexture } from 'three';
 import { visualMaterial } from '../materials.js';
 import { shared } from '../shaders.js';
-import { loadTexture } from '../textures.js';
+import { loadTexture, upload } from '../textures.js';
 
 const { lerp, smoothstep, clamp } = MathUtils;
 
@@ -17,11 +17,14 @@ export class VisualizerScene {
   reflects = false;
   paused = false;
   #clips = [];
+  #stills = {}; // the first pictures of all clips, per shape of the window
   #last = 0;
   #there = 0; // 0 while somebody rushes past and no clip has been requested
 
-  /** `clips`: [{ wide, tall }], per picture the addresses of the videos and of their first pictures: { video, first }.
-   * `onPlay` hears whether the browser plays them: one that saves energy may refuse. */
+  /**
+   * `clips`: [{ wide, tall }], per picture the addresses of the videos and of their first pictures: { video, first }.
+   * `onPlay` hears whether the browser plays them: one that saves energy may refuse.
+   */
   constructor(clips, { onPlay = () => {} } = {}) { Object.assign(this, { clips, onPlay }); }
 
   async build() {
@@ -34,16 +37,17 @@ export class VisualizerScene {
   #clip(index, stage, rushing) {
     if (index < 0 || index >= this.clips.length) return null;
     const tall = stage.state.aspect < 0.9;
+    const shape = tall ? 'tall' : 'wide';
     const known = this.#clips[index];
     if (known?.tall === tall) return known;
     if (rushing) return null;
     known?.video.pause();
-    const { video: src, first } = this.clips[index][tall ? 'tall' : 'wide'];
-    const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src });
+    const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: this.clips[index][shape].video });
     const texture = Object.assign(new VideoTexture(video), { colorSpace: NoColorSpace, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false });
-    const clip = { video, texture, tall, ready: 0, still: null };
-    // On a slow line the clip comes later than it is needed. Its first picture stands in, so nobody sees the change.
-    loadTexture(first).then((still) => { clip.still = still; stage.wake(); }, () => {});
+    // On a slow line a clip comes later than it is needed. Its first picture stands in, so nobody sees the change. All
+    // of them together weigh a tenth of one clip and come with the first.
+    this.#stills[shape] ??= this.clips.map(({ [shape]: { first } }) => this.#still(first, stage));
+    const clip = { video, texture, tall, ready: 0, still: this.#stills[shape][index] };
     // New pictures wake the stage, so it draws as often as the clip has pictures and no more. A clip starts
     // again with every loop; one request at a time is enough.
     let waiting = false;
@@ -59,6 +63,16 @@ export class VisualizerScene {
     video.addEventListener('playing', () => { stage.wake(); next(); });
     this.#clips[index] = clip;
     return clip;
+  }
+
+  #still(address, stage) {
+    const still = { texture: null };
+    loadTexture(address).then(async (texture) => {
+      await upload(stage.renderer, texture);
+      still.texture = texture;
+      stage.wake();
+    }, () => {});
+    return still;
   }
 
   setPaused(paused, stage) {
@@ -88,7 +102,7 @@ export class VisualizerScene {
       const wanted = (clip === first || clip === second) && !this.paused && progress < 0.87;
       if (wanted && clip.video.paused) clip.video.play().then(() => this.onPlay(true), ({ name }) => { if (name !== 'AbortError') this.onPlay(false); });
       if (!wanted && !clip.video.paused) clip.video.pause();
-      if ((clip.video.readyState >= 2 || clip.still) && clip.ready < 1) {
+      if ((clip.video.readyState >= 2 || clip.still.texture) && clip.ready < 1) {
         clip.ready = Math.min(1, clip.ready + state.dt * 2.5);
         loading = true;
       }
@@ -96,9 +110,9 @@ export class VisualizerScene {
     const show = (clip, picture, fit) => {
       const { videoWidth: w = 0, videoHeight: h = 0 } = clip?.video ?? {};
       const running = clip?.video.readyState >= 2;
-      const { width = w, height = h } = running ? {} : clip?.still?.image ?? {};
+      const { width = w, height = h } = running ? {} : clip?.still.texture?.image ?? {};
       const ratio = width && height ? width / height : aspect;
-      picture.value = running ? clip.texture : clip?.still ?? null;
+      picture.value = running ? clip.texture : clip?.still.texture ?? null;
       fit.value.set(Math.min(1, aspect / ratio), Math.min(1, ratio / aspect));
     };
     show(first, uniforms.uFirst, uniforms.uFirstFit);
