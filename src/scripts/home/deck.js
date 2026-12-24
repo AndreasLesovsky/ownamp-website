@@ -52,6 +52,7 @@ export function initDeck(scene, albums, { onAlbum }) {
     // Only the deck itself has room for an album. Whoever opens one early is taken there.
     if (isOpen && section.getBoundingClientRect().top > 1) travelTo(section);
     scene.open(isOpen);
+    if (!isOpen && sheet.contains(document.activeElement)) open.focus({ preventScroll: true });
     sheet.hidden = !isOpen;
     open.setAttribute('aria-expanded', String(isOpen));
     open.textContent = isOpen ? open.dataset.labelClose : open.dataset.labelOpen;

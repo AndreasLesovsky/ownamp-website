@@ -83,8 +83,8 @@ function visualizer() {
   timeline.to('.visualizer-head', { opacity: 0, y: -80, duration: 0.06 }, 0.12);
   sequence(timeline, $$('.visualizer-preset'), [[0.24, 0.34], [0.34, 0.445], [0.445, 0.55], [0.55, 0.655], [0.655, 0.75]]);
   timeline.fromTo('.visualizer-own', { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { opacity: 0, duration: 0.03 }, 0.69);
-  // The key that stops the pictures is there while they run.
-  timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.2).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.72);
+  // The key that stops the pictures is there as long as they run.
+  timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.03).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.84);
 }
 
 function watch() {

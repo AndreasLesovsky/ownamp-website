@@ -21,7 +21,7 @@
   .page-lead { max-width: 38em; margin: 1.75rem 0 0; font-size: clamp(1.1875rem, 1rem + .6vw, 1.5rem); line-height: 1.45; color: var(--fg-2); }
 
   // Guides
-  .guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); @media (width >= 1100px) { grid-template-columns: minmax(0, 46rem) minmax(16rem, 20rem); justify-content: space-between; } }
+  .guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); @media (width >= 68.75em) { grid-template-columns: minmax(0, 46rem) minmax(16rem, 20rem); justify-content: space-between; } }
   .guide > .page-head { grid-column: 1 / -1; margin-bottom: 0; }
   .guide-answer { max-width: 40em; margin: 1.75rem 0 0; font-size: clamp(1.1875rem, 1rem + .6vw, 1.5rem); line-height: 1.5; color: var(--fg-1); }
   .guide-meta { margin: 1.5rem 0 0; font-size: .9375rem; color: var(--fg-3); }
@@ -33,7 +33,7 @@
     border-radius: .875rem;
     box-shadow: 0 0 0 1px var(--amp-hairline);
 
-    @media (width >= 1100px) { position: sticky; top: calc(var(--amp-header) + 1.5rem); }
+    @media (width >= 68.75em) { position: sticky; top: calc(var(--amp-header) + 1.5rem); }
     p { margin: 0 0 1rem; }
   }
 
@@ -96,7 +96,7 @@
     thead th { font-weight: 640; border-bottom-color: var(--fg-4); }
     tbody th { font-weight: 620; }
 
-    @media (width < 768px) { th, td { min-width: 4.5rem; padding-right: .75rem; } }
+    @media (width < 48em) { th, td { min-width: 4.5rem; padding-right: .75rem; } }
   }
 
   .guide-note { margin: 2rem 0; padding: 1.25rem 1.5rem; background: var(--bg-2); border-radius: .875rem; box-shadow: 0 0 0 1px var(--amp-hairline); p:last-child { margin: 0; } }
@@ -142,7 +142,7 @@
     &:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 3px; }
 
     // A guide that has its group to itself takes the whole width.
-    @media (width >= 768px) {
+    @media (width >= 48em) {
       &:only-child {
         display: grid;
         grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -171,20 +171,20 @@
     // Cut on the right, a picture with its subject in the middle stands further away from the headline. Two of them
     // have a watch at their right edge.
     &:not([data-still='watch'], [data-still='wrist'], [data-still='leave'], [data-still='transfer'], [data-still='disc']) img {
-      @media (width >= 768px) { object-position: 25% 50%; }
-      @media (width >= 1100px) { object-position: 0 50%; }
+      @media (width >= 48em) { object-position: 25% 50%; }
+      @media (width >= 68.75em) { object-position: 0 50%; }
     }
     &:is([data-still='leave'], [data-still='transfer']) img { object-position: 100% 50%; }
-    &[data-still='leave'] img { @media (width >= 768px) { object-position: 80% 50%; } }
+    &[data-still='leave'] img { @media (width >= 48em) { object-position: 80% 50%; } }
 
-    @media (width < 768px) { top: var(--amp-header); width: 100%; height: 72vw; mask: linear-gradient(0deg, transparent, #000 46%); }
+    @media (width < 48em) { top: var(--amp-header); width: 100%; height: 72vw; mask: linear-gradient(0deg, transparent, #000 46%); }
   }
 
   .page-with-still {
     .page-head { max-width: min(46rem, 52vw); min-height: clamp(24rem, 36vw, 34rem); align-content: center; }
     .page-title { font-size: clamp(2.5rem, 4.9vw, 4.75rem); }
 
-    @media (width < 768px) {
+    @media (width < 48em) {
       padding-top: calc(var(--amp-header) + 62vw);
       .page-head { max-width: none; min-height: 0; }
       .page-path { margin-bottom: 1rem; }

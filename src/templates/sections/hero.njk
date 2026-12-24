@@ -1,7 +1,7 @@
 <section class="hero" id="top" aria-labelledby="hero-title" data-scene="hero">
   <div class="stage container">
     <h1 class="hero-title" id="hero-title"{% if lang != 'en' %} lang="en"{% endif %}>{% for line in t.home.hero.title %}<span>{{ line }}</span>{{ ' ' if not loop.last }}{% endfor %}</h1>
-    <p class="hero-mark"><img class="hero-mark-dark" src="{{ assets['mark-dark.avif'] }}" width="1200" height="820" alt="{{ t.home.hero.mark_alt }}" fetchpriority="low"><img class="hero-mark-light" src="{{ assets['mark-light.avif'] }}" width="1200" height="820" alt="{{ t.home.hero.mark_alt }}" loading="lazy"></p>
+    <p class="hero-mark"><img class="hero-mark-dark" src="{{ assets['mark-dark.avif'] }}" width="1200" height="820" alt="{{ t.home.hero.mark_alt }}" loading="lazy"><img class="hero-mark-light" src="{{ assets['mark-light.avif'] }}" width="1200" height="820" alt="{{ t.home.hero.mark_alt }}" loading="lazy"></p>
     <div class="hero-text">
       <p class="hero-lead">{{ t.home.hero.lead }}</p>
       <p class="hero-promise">{{ t.home.hero.promise }}</p>

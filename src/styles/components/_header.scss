@@ -2,11 +2,12 @@
 
 @layer custom {
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed; // when a control in a sticky bar gets the focus, Chrome scrolls the page
+    inset: 0 0 auto;
     z-index: 1010;
     height: var(--amp-header);
-    margin-bottom: calc(-1 * var(--amp-header));
+
+    @media print { position: absolute; }
 
     // The bar turns into a plate once the page has moved below it.
     &::before {
@@ -126,6 +127,7 @@
     &:hover { color: var(--fg-body); }
     &:has(:checked) { color: var(--amp-key-text); background: var(--amp-key); box-shadow: 0 0 0 1px var(--amp-key-rim); }
     &:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
+    @media (forced-colors: active) { border: 1px solid transparent; &:has(:checked) { border-color: Highlight; } }
   }
 
   .navbar-toggler {
@@ -141,15 +143,15 @@
     :root:not(.js) & { display: none; }
   }
 
-  @media (width < 1100px) { .site-header .header-cta { display: none; } }
+  @media (width < 68.75em) { .site-header .header-cta { display: none; } }
 
-  @media (width < 768px) {
+  @media (width < 48em) {
     .header-tools { gap: .25rem; }
     .navbar > .container { gap: .5rem; }
   }
 
-  @media (width < 400px) { .header-tools .language-link { display: none; } }
-  @media (width < 360px) { .navbar-brand { gap: .5rem; font-size: 1.125rem; } }
+  @media (width < 25em) { .header-tools .language-link { display: none; } }
+  @media (width < 22.5em) { .navbar-brand { gap: .5rem; font-size: 1.125rem; } }
 
   .site-menu {
     background: var(--bg-body);

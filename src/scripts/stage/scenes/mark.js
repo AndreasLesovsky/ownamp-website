@@ -179,7 +179,7 @@ export class MarkScene {
 
     shared.uFloorY.value = -0.512 + this.#mark.position.y;
     shared.uMirrorGain.value = lerp(0.34, 0.5, state.finish) * lerp(1, 0.4, fly);
-    shared.uMirrorReach.value = 0.56;
+    shared.uMirrorReach.value = lerp(0.56, 0.26, portrait); // on a tall window the text begins right below
     // One band of light crosses the front cover while it turns; seen from the front it is free of it again.
     shared.uSweep.value = pointer.x * 0.035 + Math.sin(face * Math.PI) * 0.05 - 0.02 * face + speed * 0.004;
     stage.setHorizon(lerp(distance * 1.24, 60, fly), shared.uFloorY.value);

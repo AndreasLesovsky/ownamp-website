@@ -9,7 +9,7 @@
     padding: 0;
     list-style: none;
 
-    @media (width >= 768px) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    @media (width >= 48em) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   }
 
   .tile {
@@ -36,13 +36,13 @@
       min-height: 14rem;
       margin: 1.75rem auto -5rem;
 
-      @media (width < 768px) { flex: none; height: 23rem; }
+      @media (width < 48em) { flex: none; height: 23rem; }
     }
     figure img { width: 100%; height: auto; border-radius: 1.375rem 1.375rem 0 0; box-shadow: 0 0 0 1px light-dark(#0002, #ffffff1f), 0 30px 60px -30px #000; transition: translate .7s var(--amp-ease); }
     &:hover figure img { translate: 0 -1rem; }
   }
 
-  @media (width >= 768px) {
+  @media (width >= 48em) {
     .tile-widgets { grid-column: 1 / 6; grid-row: 1 / 4; }
     .tile-formats, .tile-gapless { grid-column: 6 / -1; }
     .tile-statistics { grid-column: 6 / 10; height: 29rem; }
@@ -59,7 +59,7 @@
     figure { width: min(100%, 27rem); }
 
     // The whole widget, down to its buttons.
-    @media (width < 768px) { figure { width: min(100%, 15.5rem); height: 34.5rem; } }
+    @media (width < 48em) { figure { width: min(100%, 15.5rem); height: 34.5rem; } }
   }
 
   // The editor fills the lower half of its screen, so this window looks at that half.
@@ -155,7 +155,7 @@
     &::before { background: conic-gradient(light-dark(#101114, #ffb629) 0 40%, var(--fg-4) 40%); mask: url('asset:dial.svg') 50% / 100% no-repeat; }
     &::after { right: 5rem; width: 3.5rem; background: var(--amp-knob); border-radius: 50%; box-shadow: 0 8px 14px -6px #000, 0 0 0 1px #6d7177; }
 
-    @media (width < 768px) {
+    @media (width < 48em) {
       padding: 1.25rem 1.25rem 12.5rem;
 
       &::before { top: auto; right: auto; bottom: 1rem; left: 1.25rem; translate: none; }
@@ -176,6 +176,6 @@
     .active::before { background: var(--amp-glow); box-shadow: 0 0 0 2.5px #0d0a04, 0 0 12px 2px color-mix(in oklch, var(--amp-glow) 65%, transparent); }
     strong { flex: 1; font-weight: 600; text-align: left; color: var(--fg-body); }
 
-    @media (width >= 768px) { li { gap: .875rem; text-align: left; } strong { flex: 0 0 9.5em; } }
+    @media (width >= 48em) { li { gap: .875rem; text-align: left; } strong { flex: 0 0 9.5em; } }
   }
 }

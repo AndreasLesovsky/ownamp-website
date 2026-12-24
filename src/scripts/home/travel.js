@@ -27,6 +27,9 @@ export function travelTo(element) {
 // The plugin itself notices only steps of more than 7 pixels; a finger, a trackpad or an arrow key moves less.
 for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(type, () => gsap.killTweensOf(window), { passive: true });
 
+/** Writes a place into the address. Back then leads to where the visitor was; the same link twice counts once. */
+export const note = (hash) => history[location.hash === hash ? 'replaceState' : 'pushState'](null, '', hash);
+
 /** Lets every link to a place on this page travel there. */
 export function initTravel() {
   const follow = (event) => {
@@ -37,7 +40,7 @@ export function initTravel() {
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
     event.preventDefault();
-    history.pushState(null, '', link.hash);
+    note(link.hash);
     travelTo(target);
     // As with an ordinary jump, the keyboard goes on from there.
     target.tabIndex = -1;

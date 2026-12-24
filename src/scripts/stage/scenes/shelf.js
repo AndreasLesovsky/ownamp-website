@@ -31,7 +31,7 @@ export class ShelfScene {
   #listeners = { index: () => {} };
   #lastIndex = -1;
 
-  constructor(albums, { start = 6, onIndex } = {}) {
+  constructor(albums, { start, onIndex } = {}) {
     this.albums = albums;
     this.start = start;
     if (onIndex) this.#listeners.index = onIndex;
@@ -64,18 +64,24 @@ export class ShelfScene {
     this.root.position.z = 0;
   }
 
-  /** Loads the covers one after the other, the visible ones first. One that fails stays a dark record. */
+  /** Loads the covers four at a time, the visible ones first. One that fails stays a dark record. */
   async load(renderer, size) {
     const order = [...this.albums.keys()].sort((a, b) => Math.abs(a - this.start) - Math.abs(b - this.start));
-    for (const index of order) {
-      const texture = await loadTexture(this.albums[index].texture[size]).catch(() => null);
-      if (!texture) continue;
-      await upload(renderer, texture);
-      const { material } = this.#records[index + FILLERS];
-      material.uniforms.uCover.value = texture;
-      this.#records[index + FILLERS].fade = true;
-      this.stage.wake();
-    }
+    let uploads = Promise.resolve(); // the graphics card takes one after the other
+    const take = async () => {
+      while (order.length) {
+        const index = order.shift();
+        const texture = await loadTexture(this.albums[index].texture[size]).catch(() => null);
+        if (!texture) continue;
+        uploads = uploads.then(() => upload(renderer, texture));
+        await uploads;
+        const { material } = this.#records[index + FILLERS];
+        material.uniforms.uCover.value = texture;
+        this.#records[index + FILLERS].fade = true;
+        this.stage.wake();
+      }
+    };
+    await Promise.all([take(), take(), take(), take()]);
   }
 
   /** Uniforms that hold the covers of some albums, for scenes that show the same records. */

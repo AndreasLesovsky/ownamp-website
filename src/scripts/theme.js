@@ -16,7 +16,7 @@
   const small = navigator.connection?.saveData || navigator.deviceMemory <= 2;
   if (calm || small) return;
   root.dataset.scenes = '';
-  if (matchMedia('(height >= 380px)').matches) root.classList.add('motion');
+  if (matchMedia('(height >= 23.75em)').matches) root.classList.add('motion');
   // Without the script that moves them, the texts of the scenes would stay invisible.
   addEventListener('error', ({ target }) => { if (target instanceof HTMLScriptElement) root.classList.remove('motion'); }, true);
 })();

@@ -1,6 +1,7 @@
-{% macro screens(name, alt) %}
-{{ ui.picture('screens/' + name[0] + '-' + lang, alt, '(width < 768px) 90vw, 440px', 'only-dark') }}
-{{ ui.picture('screens/' + name[1] + '-' + lang, alt, '(width < 768px) 90vw, 440px', 'only-light') }}
+{% macro screens(name, alt, narrow='90vw') %}
+{% set sizes = '(width < 48em) ' + narrow + ', 440px' %}
+{{ ui.picture('screens/' + name[0] + '-' + lang, alt, sizes, 'only-dark') }}
+{{ ui.picture('screens/' + name[1] + '-' + lang, alt, sizes, 'only-light') }}
 {% endmacro %}
 {% set items = t.home.everyday.items %}
 <section class="everyday" id="everyday" aria-labelledby="everyday-title">
@@ -13,7 +14,7 @@
       <li class="tile tile-widgets">
         <h3>{{ items.widgets.title }}</h3>
         <p>{{ items.widgets.text }}</p>
-        <figure>{{ screens(['widget-dark', 'widget-light'], items.widgets.alt) }}</figure>
+        <figure>{{ screens(['widget-dark', 'widget-light'], items.widgets.alt, '248px') }}</figure>
       </li>
       <li class="tile tile-formats glass">
         <p class="glass-digits" aria-hidden="true">{% for name in ['FLAC', 'MP3', 'WAV', 'AAC', 'OGG', 'OPUS'] %}<span>{{ name }}</span> {% endfor %}</p>
@@ -49,7 +50,7 @@
         <p>{{ items.car.text }}</p>
         <div class="dash glass" aria-hidden="true">
           {% for slug in ['tangerine-freight', 'velour-static', 'casa-palmera', 'nova-kestrel'] %}
-          {{ ui.picture('covers/' + slug, '', '160px') }}
+          {{ ui.picture('covers/' + slug, '', '120px') }}
           {% endfor %}
         </div>
       </li>

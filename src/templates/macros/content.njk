@@ -4,7 +4,7 @@
 {% macro shot(name, alt, caption=null, kind="phone") %}
 <figure class="shot shot-{{ kind }}">
   {% set file = image(name) %}
-  <img src="{{ file.variants[file.variants.length - 1].url }}" srcset="{{ file | srcset }}" sizes="{{ '(width < 768px) 90vw, 720px' if kind == 'wide' else '(width < 768px) 60vw, 300px' }}" width="{{ file.width }}" height="{{ file.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+  <img src="{{ file.variants[file.variants.length - 1].url }}" srcset="{{ file | srcset }}" sizes="{{ '(width < 48em) 90vw, 720px' if kind == 'wide' else '(width < 48em) 60vw, 300px' }}" width="{{ file.width }}" height="{{ file.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
   {% if caption %}
   <figcaption>{{ caption }}</figcaption>
   {% endif %}

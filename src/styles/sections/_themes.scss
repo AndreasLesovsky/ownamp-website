@@ -59,9 +59,9 @@
       font-size: clamp(1.0625rem, .9rem + .5vw, 1.3125rem);
       color: var(--fg-1);
 
-      @media (768px <= width < 1000px) { top: calc(var(--amp-header) + 6svh); } // above the name
+      @media (48em <= width < 62.5em) { top: calc(var(--amp-header) + 6svh); } // above the name
 
-      @media (width < 768px) {
+      @media (width < 48em) {
         inset: auto var(--amp-edge) clamp(1.25rem, 4svh, 2.5rem);
         width: auto;
       }
@@ -73,7 +73,7 @@
       }
     }
 
-    @media (width < 768px) { .theme-name { inset: auto 0 21svh; font-size: 24vw; } }
+    @media (width < 48em) { .theme-name { inset: auto 0 21svh; font-size: 24vw; } }
   }
 
   // The stage shows device and names itself. The headings stay in the document for screen readers.

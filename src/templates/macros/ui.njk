@@ -13,9 +13,9 @@
 {{ picture(still_file(name) + '-light', alt, sizes, 'only-light') }}
 {%- endmacro %}
 
-{% macro guideCard(guide) %}
+{% macro guideCard(guide, sizes='(width < 48em) 90vw, 30vw') %}
 <li class="guide-card">
-  <div class="guide-card-picture" data-still="{{ guide.still }}">{{ still(guide.still, '', '(width < 768px) 90vw, 30vw') }}</div>
+  <div class="guide-card-picture" data-still="{{ guide.still }}">{{ still(guide.still, '', sizes) }}</div>
   <h3><a class="stretched-link" href="{{ guide.url }}">{{ guide.short }}</a></h3>
   <p>{{ guide.teaser }}</p>
 </li>

@@ -2,7 +2,7 @@
 @use '../mixins' as *;
 
 // Room for the tracks beside the cover of an opened album.
-$beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
+$beside: '(width >= 68.75em), (height < 33em) and (min-aspect-ratio: 1)';
 
 @layer custom {
   .deck {
@@ -22,11 +22,11 @@ $beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
 
     .section-lead { margin: 0; }
 
-    @media (width >= 1100px) { grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; .section-title { grid-row: span 2; } }
-    @media (width < 768px) { .section-lead { font-size: 1.0625rem; } }
+    @media (width >= 68.75em) { grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; .section-title { grid-row: span 2; } }
+    @media (width < 48em) { .section-lead { font-size: 1.0625rem; } }
   }
 
-  .deck-more { margin: 0; @media (width < 768px) and (height < 620px) { display: none; } } // the covers need the room
+  .deck-more { margin: 0; @media (width < 68.75em) and (height < 38.75em) { display: none; } } // the covers need the room
 
   // The area that takes swipes and arrow keys.
   .deck-view {
@@ -102,7 +102,7 @@ $beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
     color: var(--fg-3);
 
     :root:not(.webgl) & { display: none; }
-    @media (height < 700px) { display: none; }
+    @media (height < 43.75em) { display: none; }
   }
 
   // The opened album takes the place of the headline and the row: the cover flies into its box, the tracks

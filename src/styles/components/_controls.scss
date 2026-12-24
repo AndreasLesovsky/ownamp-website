@@ -171,5 +171,6 @@
     &:checked::before { translate: 1.375rem 0; }
     &:checked::after { right: auto; left: .625rem; background: var(--amp-glow); box-shadow: 0 0 10px var(--amp-glow); }
     &:focus-visible { border-radius: 1rem; }
+    @media (forced-colors: active) { width: auto; height: auto; appearance: auto; &::before, &::after { display: none; } }
   }
 }

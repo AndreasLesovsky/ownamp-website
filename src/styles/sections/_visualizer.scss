@@ -71,6 +71,8 @@
       inset: calc(var(--amp-header) + 1.25rem) var(--amp-edge) auto auto;
       display: grid;
       visibility: hidden;
+
+      &:focus-visible { outline-color: #ffb629; } // it lies on the pictures, whatever the finish
     }
   }
 

@@ -30,7 +30,11 @@ menu.addEventListener('show.bs.drawer', () => toggler.setAttribute('aria-expande
 menu.addEventListener('hidden.bs.drawer', () => toggler.setAttribute('aria-expanded', 'false'));
 menu.addEventListener('click', async (event) => {
   const link = event.target.closest('a[href]');
-  if (!link?.hash || link.pathname !== location.pathname) return;
+  if (!link) return;
+  if (!link.hash || link.pathname !== location.pathname) {
+    drawer.hide(); // Back would show the page with its menu open
+    return;
+  }
   event.preventDefault();
   await drawer.hide();
   // Goes through the link itself: the contact form hears of it, and the landing page travels there.

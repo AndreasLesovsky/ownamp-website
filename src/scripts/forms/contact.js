@@ -1,5 +1,5 @@
 // The contact form. Same rules as src/server/app/ContactForm.php; the server has the last word.
-import { travelTo } from '../home/travel.js';
+import { note, travelTo } from '../home/travel.js';
 import { FormControl, FormGroup, Validators, bindControl } from './reactive.js';
 
 const { required, email, minLength, maxLength } = Validators;
@@ -45,14 +45,15 @@ export function initContactForm(form) {
   // Calls to action choose the subject. Their address does the same without this script.
   const choose = (event) => {
     const link = event.target.closest?.('a[data-subject]');
-    if (!link) return;
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     subject.setValue(link.dataset.subject);
     if (event.type === 'click' && !link.closest('dialog')) {
       event.preventDefault();
       // Beside the headline the form is in the window at once. Below it, the headline comes first and no keyboard
       // covers what it says.
-      const wide = matchMedia('(width >= 1100px)').matches;
+      const wide = matchMedia('(width >= 68.75em)').matches;
       const title = document.getElementById('contact-title');
+      note(link.hash);
       travelTo(form.closest('section'));
       (wide ? field('email') : title).focus({ preventScroll: true });
     }

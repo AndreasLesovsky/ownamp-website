@@ -1,3 +1,4 @@
+{% set start = 6 %}{# the album in the middle when the deck opens #}
 <section class="deck" id="coverdeck" aria-labelledby="deck-title" data-scene="deck">
   <div class="stage container">
     <header class="deck-head">
@@ -5,16 +6,16 @@
       <p class="section-lead">{{ t.home.deck.lead }}</p>
       <p class="deck-more"><a class="quiet-link" href="{{ url('classic-album-view') }}">{{ guide_short['classic-album-view'] }}{{ ui.icon('arrow-right') }}</a></p>
     </header>
-    <div class="deck-view" role="group" aria-roledescription="{{ t.home.deck.title }}" aria-label="{{ t.home.deck.region }}" tabindex="0" data-deck data-albums="{{ assets['albums.json'] }}">
+    <div class="deck-view" role="group" aria-roledescription="{{ t.home.deck.title }}" aria-label="{{ t.home.deck.region }}" tabindex="0" data-deck data-albums="{{ assets['albums.json'] }}" data-start="{{ start }}">
       <ul class="deck-shelf">
         {% for album in albums %}
-        <li>{{ ui.picture('covers/' + album.slug, t.home.deck.cover | fill({ album: album.album, artist: album.artist }), '(width < 768px) 40vw, 200px') }}</li>
+        <li>{{ ui.picture('covers/' + album.slug, t.home.deck.cover | fill({ album: album.album, artist: album.artist }), '(width < 48em) 40vw, 200px') }}</li>
         {% endfor %}
       </ul>
     </div>
     <div class="deck-controls">
       <button class="round-key" type="button" data-deck-previous aria-label="{{ t.home.deck.previous }}">{{ ui.icon('skip-back') }}</button>
-      <p class="deck-caption" data-deck-caption><strong>{{ albums[0].album }}</strong><span>{{ albums[0].artist }}</span></p>
+      <p class="deck-caption" data-deck-caption><strong>{{ albums[start].album }}</strong><span>{{ albums[start].artist }}</span></p>
       <button class="round-key" type="button" data-deck-next aria-label="{{ t.home.deck.next }}">{{ ui.icon('skip-forward') }}</button>
       <button class="key key-sm" type="button" aria-expanded="false" aria-controls="deck-album" data-deck-open data-label-open="{{ t.home.deck.open }}" data-label-close="{{ t.home.deck.close }}">{{ t.home.deck.open }}</button>
     </div>

@@ -1,5 +1,5 @@
 // A phone held sideways: the scenes keep only what fits beside each other.
-@mixin sideways { @media (height < 500px) and (min-aspect-ratio: 1) { @content; } }
+@mixin sideways { @media (height < 33em) and (min-aspect-ratio: 1) { @content; } }
 
 // Rules for one finish, whether it was chosen or comes from the system.
 @mixin black {

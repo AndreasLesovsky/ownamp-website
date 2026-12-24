@@ -4,7 +4,7 @@
   $enable-cssgrid: false,
   $enable-smooth-scroll: false,
   $radius: .5rem,
-  $breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 1200px, xl: 1360px),
+  $breakpoints: (xs: 0, sm: 36em, md: 48em, lg: 75em, xl: 85em),
   $container-max-widths: (sm: null, md: null, lg: null, xl: 1600px, 2xl: null),
   $gutters: (0: 0, 5: 1rem, 7: 1.5rem, 9: 2rem),
   $utilities: (
@@ -77,7 +77,7 @@
 @forward 'bootstrap/scss/accordion';
 @forward 'bootstrap/scss/breadcrumb';
 @forward 'bootstrap/scss/nav';
-@forward 'bootstrap/scss/navbar' with ($navbar-breakpoints: (xs: 0, lg: 1100px));
+@forward 'bootstrap/scss/navbar' with ($navbar-breakpoints: (xs: 0, lg: 68.75em));
 @forward 'bootstrap/scss/drawer' with (
   $drawer-tokens: (--drawer-inset: 0px, --drawer-width: "min(26rem, 100%)", --drawer-border-radius: 0),
   $drawer-backdrop-tokens: (--drawer-backdrop-bg: #000, --drawer-backdrop-opacity: 60%, --drawer-backdrop-blur: 0px)

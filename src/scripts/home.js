@@ -85,7 +85,7 @@ function inPlace(change) {
 // A phone held sideways or a page zoomed far in leaves too little height for scenes, and whoever turns motion off in
 // the system wants none. The keyboard of a phone makes the window low, too: nothing may jump while somebody is typing,
 // so the page looks again afterwards.
-const low = matchMedia('(height < 380px)');
+const low = matchMedia('(height < 23.75em)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const plain = () => low.matches || calm.matches;
 const typing = () => document.activeElement?.matches('textarea, input:not([type="radio"], [type="checkbox"], [type="range"])');

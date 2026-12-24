@@ -3,7 +3,7 @@
 
 @layer custom {
   // Principles: what is missing is the feature, so the words carry the section.
-  .principles { background: linear-gradient(180deg, var(--bg-body), light-dark(#d9dbdf, #000) 9rem calc(100% - 9rem), var(--bg-body)); }
+  .principles { background: var(--bg-body) linear-gradient(180deg, var(--bg-body), light-dark(#d9dbdf, #000) 9rem calc(100% - 9rem), var(--bg-body)); }
 
   .principles-title { margin: 0 0 clamp(1.5rem, 4vw, 3rem); font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 560; color: var(--fg-2); }
 
@@ -28,7 +28,7 @@
   .specs > .container, .faq > .container {
     display: grid;
     gap: clamp(2rem, 5vw, 4rem);
-    @media (width >= 1100px) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+    @media (width >= 68.75em) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
   }
 
   .spec-sheet { margin: 0; font-variant-numeric: tabular-nums; }
@@ -39,7 +39,7 @@
     padding-block: .9375rem;
     border-top: 1px solid var(--amp-hairline);
 
-    @media (width >= 768px) { grid-template-columns: 11rem minmax(0, 1fr); }
+    @media (width >= 48em) { grid-template-columns: 11rem minmax(0, 1fr); }
     dt { font-weight: 620; }
     dd { margin: 0; color: var(--fg-2); }
   }
@@ -54,9 +54,9 @@
       p { display: none; }
     }
 
-    @media (width < 1100px) { .guide-card:first-child { grid-column: 1 / -1; img { aspect-ratio: 16 / 7; } } }
-    @media (width < 768px) { .guide-card:nth-child(-n + 3) p { display: none; } .guide-card:nth-child(-n + 3) h3 { margin: .75rem .875rem 1rem; } .guide-card:nth-child(2) h3, .guide-card:nth-child(3) h3 { font-size: 1.0625rem; } }
-    @media (width >= 1100px) { grid-template-columns: repeat(15, minmax(0, 1fr)); .guide-card { grid-column: span 3; } .guide-card:nth-child(-n + 3) { grid-column: span 5; } }
+    @media (width < 68.75em) { .guide-card:first-child { grid-column: 1 / -1; img { aspect-ratio: 16 / 7; } } }
+    @media (width < 48em) { .guide-card:nth-child(-n + 3) p { display: none; } .guide-card:nth-child(-n + 3) h3 { margin: .75rem .875rem 1rem; } .guide-card:nth-child(2) h3, .guide-card:nth-child(3) h3 { font-size: 1.0625rem; } }
+    @media (width >= 68.75em) { grid-template-columns: repeat(15, minmax(0, 1fr)); .guide-card { grid-column: span 3; } .guide-card:nth-child(-n + 3) { grid-column: span 5; } }
   }
 
   // Questions

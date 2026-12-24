@@ -71,11 +71,11 @@ function followFinale(stage) {
   // The scene takes over with the first line of its section, or the one before would show up again behind it. Both
   // triggers report, because ScrollTrigger updates them one after the other.
   const follow = () => { measure(); if (section?.isActive && closing) stage.setProgress('finale', closing.progress); };
-  section = ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: follow, onToggle: follow, onRefresh: measure });
+  section = ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: follow, onToggle: follow, onRefresh: follow });
   // The mark is complete where the call to action ends, at the latest.
   const end = () => Math.min(place.getBoundingClientRect().bottom + scrollY - innerHeight * 0.6, placeOf(place.closest('.contact')));
   closing = ScrollTrigger.create({ trigger: place, start: 'top bottom', end, onUpdate: follow, onToggle: follow });
-  measure();
+  follow(); // whoever comes from another page arrives here without scrolling
 }
 
 /**
@@ -127,9 +127,10 @@ async function addScenes(stage, looks) {
 }
 
 async function addShelf(stage) {
-  const [albums] = await Promise.all([fetch(document.querySelector('[data-albums]').dataset.albums).then((response) => response.json()), document.fonts.ready]);
+  const { dataset } = document.querySelector('[data-albums]');
+  const [albums] = await Promise.all([fetch(dataset.albums).then((response) => response.json()), document.fonts.ready]);
   let deck = null;
-  const shelf = new ShelfScene(albums, { onIndex: (index) => deck?.show(index) });
+  const shelf = new ShelfScene(albums, { start: Number(dataset.start), onIndex: (index) => deck?.show(index) });
   await stage.add('shelf', shelf);
   deck = initDeck(shelf, albums, {
     onAlbum({ colors }) {

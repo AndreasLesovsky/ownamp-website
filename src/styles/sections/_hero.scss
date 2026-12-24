@@ -1,8 +1,8 @@
 @use '../mixins' as *;
 
 // Wide windows set the claim beside the mark, tall ones above it. Low windows drop the link and slim the panel.
-$beside: '(width >= 768px) and (min-aspect-ratio: 1)';
-$low: '(height < 860px)';
+$beside: '(width >= 48em) and (min-aspect-ratio: 1)';
+$low: '(height < 53.75em)';
 
 @layer custom {
   .hero {
@@ -57,8 +57,8 @@ $low: '(height < 860px)';
   .hero .quiet-link { margin-top: .5rem; }
 
   // Phones and low windows show the claim, the mark, one sentence and the panel; the rest follows further down.
-  @media (width < 768px), #{$low} { .hero .quiet-link { display: none; } }
-  @media (width < 768px) and (height < 780px) { .hero-promise { display: none; } }
+  @media (width < 48em), #{$low} { .hero .quiet-link { display: none; } }
+  @media (width < 48em) and (height < 48.75em) { .hero-promise { display: none; } }
 
   // The place of the mark. The 3D stage reads this box; without 3D a still picture fills it. In a tall window
   // it reaches a little beyond the free room: its lower quarter is only the reflection on the floor.
@@ -78,7 +78,7 @@ $low: '(height < 860px)';
     }
 
     // On a small phone there is no room left between claim and sentence, but beside the claim there is.
-    @media (width < 768px) and (height < 620px) {
+    @media (width < 48em) and (height < 38.75em) {
       position: absolute;
       top: calc(var(--amp-header) + 1svh);
       right: -1.5rem;
@@ -111,14 +111,14 @@ $low: '(height < 860px)';
 
     .glass { display: none; }
 
-    @media (width >= 768px) { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; padding: 1.5rem 2rem; }
+    @media (width >= 48em) { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; padding: 1.5rem 2rem; }
 
-    @media (width >= 1200px) {
+    @media (width >= 75em) {
       grid-template-columns: minmax(0, 1fr) 24.5rem auto;
       .glass { display: grid; }
     }
 
-    @media (width >= 768px) and #{$low} { padding: 1rem 1.5rem; }
+    @media (width >= 48em) and #{$low} { padding: 1rem 1.5rem; }
   }
 
   .hero-glass {
@@ -143,8 +143,8 @@ $low: '(height < 860px)';
     padding: 0;
     border: 0;
 
-    @media (width >= 768px) { --knob: 6.5rem; }
-    @media (width >= 768px) and #{$low} { --knob: 5rem; }
+    @media (width >= 48em) { --knob: 6.5rem; }
+    @media (width >= 48em) and #{$low} { --knob: 5rem; }
   }
 
   .knob {
@@ -194,7 +194,7 @@ $low: '(height < 860px)';
     color: var(--fg-3);
     cursor: pointer;
 
-    @media (width < 360px) { white-space: normal; }
+    @media (width < 22.5em) { white-space: normal; }
     &:hover { color: var(--fg-body); }
     &:has(:checked) { font-weight: 660; color: var(--fg-body); }
     &:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -2px; border-radius: .5rem; }
@@ -206,12 +206,16 @@ $low: '(height < 860px)';
     background: var(--fg-3);
     transition: height .3s var(--amp-ease);
 
+    @media (forced-colors: active) { background: CanvasText; }
+
     :checked + & {
       width: 4px;
       height: 1.875rem;
       background: var(--amp-glow);
       border-radius: 2px;
       box-shadow: 0 0 0 1.5px #17120a, 0 0 10px color-mix(in oklch, var(--amp-glow) 50%, transparent);
+
+      @media (forced-colors: active) { background: Highlight; }
     }
   }
 

@@ -89,7 +89,7 @@
 
     .watch-beat { grid-area: 1 / 1; opacity: 0; }
     .watch-foot { margin: 0; }
-    @media (height < 700px) { .watch-foot p { display: none; } }
+    @media (height < 43.75em) { .watch-foot p { display: none; } }
   }
 
   .webgl .watch-still { display: none; }

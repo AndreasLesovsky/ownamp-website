@@ -11,7 +11,7 @@
         tall: { video: assets[preset.id + '-tall.mp4'], first: image('posters/' + preset.id + '-tall').textures[960] }
       } | dump }}">
         <figure>
-          {{ ui.picture('visualizer/' + preset.id, preset.alt, '(width < 768px) 40vw, 240px') }}
+          {{ ui.picture('visualizer/' + preset.id, preset.alt, '(width < 48em) 40vw, 240px') }}
           <figcaption>{{ preset.name }}</figcaption>
         </figure>
       </li>

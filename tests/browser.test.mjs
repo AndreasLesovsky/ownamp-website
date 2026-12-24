@@ -165,6 +165,15 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     });
   });
 
+  test('a call to action on another page leads to the complete finale', () => visit('/guides/', { colorScheme: 'dark' }, async (page) => {
+    await page.locator('.site-header .header-cta').click();
+    await stage(page);
+    await page.waitForTimeout(1500);
+    const { channels } = await sharp(await page.locator('.contact-mark').screenshot()).greyscale().stats();
+    assert.ok(channels[0].max > 200 && channels[0].mean > 20, `the mark is missing: ${JSON.stringify([channels[0].max, channels[0].mean])}`);
+    assert.equal(await page.locator('#contact-subject').inputValue(), 'beta');
+  }));
+
   test('no waiting text lies over a link', () => visit('/', { ...phone, viewport: { width: 390, height: 664 } }, async (page) => {
     await stage(page);
     for (const [id, share, links] of [['watch', 0.1, '.watch-guides a'], ['watch', 0.3, '.watch-guides a'], ['coverdeck', 0.2, '.deck-more a']]) {
@@ -175,6 +184,40 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
       }).map((link) => link.textContent.trim()), links);
       assert.deepEqual(covered, []);
     }
+  }));
+
+  test('the header changes the finish and nothing else', () => visit('/', {}, async (page) => {
+    await stage(page);
+    await go(page, 'coverdeck', 0.3);
+    const place = () => page.evaluate(() => scrollY);
+    const before = await place();
+    for (const finish of ['light', 'dark', 'auto']) {
+      await page.locator(`.site-header .finish-option:has([value="${finish}"])`).click();
+      assert.equal(await place(), before, finish);
+    }
+    for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+Tab');
+    assert.ok(await page.evaluate(() => document.activeElement.matches('.site-header *')));
+    assert.equal(await place(), before, 'with the keyboard');
+  }));
+
+  test('Back returns to the place where a call to action was followed', () => visit('/', {}, async (page) => {
+    await stage(page);
+    await go(page, 'themes', 0.5);
+    const before = await page.evaluate(() => scrollY);
+    await page.locator('.site-header .header-cta').click();
+    await page.waitForFunction((y) => scrollY > y + 5000, before);
+    await page.waitForTimeout(2500);
+    await page.goBack();
+    await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, before);
+  }));
+
+  test('Escape closes an album and leaves the keyboard in the deck', () => visit('/', {}, async (page) => {
+    await stage(page);
+    await go(page, 'coverdeck', 0.2);
+    await page.locator('[data-deck-open]').click();
+    await page.locator('.deck-tracks').focus();
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await page.evaluate(() => [document.activeElement.matches('[data-deck-open]'), document.querySelector('[data-deck-album]').hidden]), [true, true]);
   }));
 
   test('with reduced motion a link jumps', () => visit('/', calm, async (page) => {
