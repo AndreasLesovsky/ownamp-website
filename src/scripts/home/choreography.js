@@ -19,6 +19,7 @@ export function initScenes() {
   return gsap.context(() => {
     hero();
     story();
+    deck();
     themes();
     visualizer();
     watch();
@@ -50,6 +51,14 @@ function story() {
   timeline.fromTo('.story-signature', { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.67).to('.story-signature', { opacity: 0, duration: 0.02 }, 0.77);
 }
 
+function deck() {
+  // On its way up the headline crosses the covers, on their way out the controls do: both are transparent then.
+  gsap.fromTo('.deck-head', { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: '.deck', start: 'top 22%', end: 'top 3%', scrub: true } });
+  track($('.deck'))
+    .to(['.deck-controls', '.deck-hint'], { opacity: 0, duration: 0.06 }, 0.565)
+    .set('.deck-controls', { pointerEvents: 'none' }, 0.625);
+}
+
 function themes() {
   const timeline = track($('.themes'));
   timeline.to('.themes-head', { opacity: 0, y: -80, duration: 0.05 }, 0.1);
@@ -61,10 +70,10 @@ function themes() {
 function visualizer() {
   const timeline = track($('.visualizer'));
   timeline.to('.visualizer-head', { opacity: 0, y: -80, duration: 0.06 }, 0.12);
-  sequence(timeline, $$('.visualizer-preset'), [[0.24, 0.34], [0.34, 0.445], [0.445, 0.55], [0.55, 0.655], [0.655, 0.765]]);
-  timeline.fromTo('.visualizer-own', { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { opacity: 0, duration: 0.03 }, 0.7);
+  sequence(timeline, $$('.visualizer-preset'), [[0.24, 0.34], [0.34, 0.445], [0.445, 0.55], [0.55, 0.655], [0.655, 0.75]]);
+  timeline.fromTo('.visualizer-own', { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { opacity: 0, duration: 0.03 }, 0.69);
   // The key that stops the pictures is there while they run.
-  timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.2).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.74);
+  timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.2).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.72);
 }
 
 function watch() {

@@ -74,7 +74,7 @@ export class VisualizerScene {
     let loading = false;
     this.#clips.forEach((clip) => {
       if (!clip) return;
-      const wanted = (clip === first || clip === second) && !this.paused && progress < 0.93;
+      const wanted = (clip === first || clip === second) && !this.paused && progress < 0.87;
       if (wanted && clip.video.paused) clip.video.play().catch(() => {});
       if (!wanted && !clip.video.paused) clip.video.pause();
       if (clip.video.readyState >= 2 && clip.ready < 1) {
@@ -94,13 +94,14 @@ export class VisualizerScene {
     uniforms.uMix.value = second ? change : 0;
     uniforms.uPower.value = first?.ready ?? 0;
 
-    const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.75, 0.87));
+    // Closed and gone before the headline of the next section rises over it.
+    const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.725, 0.815));
     uniforms.uOpen.value = open;
-    uniforms.uPresence.value = 1 - smoothstep(progress, 0.85, 0.92);
+    uniforms.uPresence.value = 1 - smoothstep(progress, 0.808, 0.866);
     // The mark at the beginning stands in the room below the headline.
     const room = 1 - (stage.frames.visualizer?.headline ?? 0) / state.height;
     const unit = lerp(0.46, 0.27, portrait) * lerp(clamp(aspect / 1.6, 0.7, 1), 1, portrait);
-    uniforms.uUnit.value = Math.min(unit, room * 0.72) * lerp(1, 0.8, smoothstep(progress, 0.78, 0.92));
+    uniforms.uUnit.value = Math.min(unit, room * 0.72) * lerp(1, 0.8, smoothstep(progress, 0.75, 0.866));
     uniforms.uCenter.value.set(0.5, Math.min(lerp(0.34, 0.33, portrait), room * 0.47));
 
     stage.camera.position.set(0, 0, 5);

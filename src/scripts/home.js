@@ -113,10 +113,14 @@ ScrollTrigger.addEventListener('refresh', () => {
 measure();
 remember();
 
-// The controls of the hero are transparent after it has been scrolled away. Whoever returns to them with the
-// keyboard sees them again.
-document.querySelector('.hero').addEventListener('focusin', ({ target }) => {
-  if (scenes && scrollY > innerHeight * 0.05 && target.matches(':focus-visible')) scrollTo({ top: 0 });
+// Some controls are transparent while their section comes or goes. Whoever reaches one with the keyboard is taken
+// to where it can be seen.
+const faint = (element) => element && !element.matches('[data-scene]') && (getComputedStyle(element).opacity < 0.9 || faint(element.parentElement));
+document.querySelector('main').addEventListener('focusin', ({ target }) => {
+  const section = scenes && target.matches(':focus-visible') && target.closest('[data-scene]');
+  if (!section || !faint(target)) return;
+  if (section.matches('.hero')) scrollTo({ top: 0 });
+  else section.scrollIntoView();
 });
 
 // The equalizer is calculated only when somebody comes near it.

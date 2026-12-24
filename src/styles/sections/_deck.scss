@@ -146,7 +146,7 @@ $beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
     .deck-controls .key { z-index: 1; }
   }
 
-  .deck-head, .deck-hint, .deck-caption { transition: opacity .3s, visibility .3s; }
+  .deck-caption, .deck-controls .round-key { transition: opacity .3s, visibility .3s; }
 
   .deck-album-title { margin: 1rem 0 0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem); font-weight: 640; letter-spacing: -.025em; line-height: 1.05; }
   .deck-album-artist { margin: .375rem 0 1.25rem; font-size: 1.125rem; color: var(--fg-2); }
