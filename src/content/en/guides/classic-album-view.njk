@@ -4,10 +4,10 @@ group: core
 order: 1
 short: "The album view of the old iPods"
 teaser: "Choose music by its cover again: the Android players that can do it, and what makes the view feel right."
-title: "Cover Flow on Android: Players With the Old iPod Album View"
-description: "Flick through your albums cover by cover on Android, as on an iPod classic or nano: five players compared, a one-minute test, and the setup in three steps."
+title: "Android Players With the Old iPod Album View (Cover Flow)"
+description: "Flick through your albums cover by cover on Android, as on the old iPods: five players compared, a one-minute test, and the setup in three steps."
 heading: "Looking for the album view of the old iPods on Android?"
-answer: "It exists, and you have a choice. ClassiPod, NostalgicPod, o-Player, SkeuoMusic and OwnAmp show the albums on your phone as a row of covers that you flick through, the way Cover Flow did on the iPod classic and the iPod nano. Three of them bring back the click wheel as well. OwnAmp keeps the covers, gives them weight, and builds a player for today’s phones and watches around them."
+answer: "It exists, and you have a choice. ClassiPod, NostalgicPod, o-Player and SkeuoMusic show the albums on your phone as a row of covers that you flick through, the way Cover Flow did on the iPod classic and the iPod nano. Three of them bring back the click wheel as well. OwnAmp{% if not released %}, still in closed beta,{% endif %} takes over only the covers, gives them momentum, and builds a player for today’s phones and watches around them."
 published: 2026-12-24
 updated: 2026-12-24
 related: [album-covers-missing, dedicated-music-player, wear-os-music-player]
@@ -40,7 +40,7 @@ questions:
     <tr><th scope="row"><a href="{{ url('home#coverdeck') }}">OwnAmp</a></th><td>CoverDeck: the first screen of the app, moved by touch, in portrait, in landscape and on a round watch</td><td>One-time purchase, no ads, no internet permission{% if not released %}. In closed beta, not on Google Play yet.{% endif %}</td></tr>
   </tbody>
 </table>
-<p>If you want the whole device back, wheel included, start with ClassiPod, which costs nothing. If you want the covers without the costume, in a player with an equalizer, playlists, widgets and Android Auto, that is what OwnAmp is for. And if a grid of covers is enough, the player you already have probably has one.</p>
+<p>If you want the whole device back, wheel included, start with ClassiPod or o-Player, which cost nothing. If you only want the covers, look at o-Player with its touch interface, or at OwnAmp, which also has Android Auto and a watch app. And if a grid of covers is enough, the player you already have probably has one.</p>
 
 <h2>How to tell a good cover view</h2>
 <p>Six quick tests will tell you within a minute, in any player.</p>
@@ -59,10 +59,10 @@ questions:
 <ul>
   <li><strong>It has momentum.</strong> A light flick moves one to three albums, a hard one fifteen and more. The row slows down by itself and always comes to rest on an album.</li>
   <li><strong>You feel it.</strong> Every cover that passes the middle gives a short tick, in five strengths or not at all.</li>
-  <li><strong>It opens like a case.</strong> Tap the front cover and it flies to its place above the track list. Going back returns it to the row.</li>
+  <li><strong>The cover flies along.</strong> Tap the front cover and it moves to its place on the album page, above the track list or, in landscape, beside it. Going back returns it to the row.</li>
   <li><strong>It changes with the theme.</strong> The side covers stand at 62 degrees in the theme Nano, at 55 in Retro 2000, at 48 in Hi-Fi and at 38 in Ambient, each with a reflection of its own.</li>
   <li><strong>It leaves the music alone.</strong> Browsing never changes what’s playing, and the app remembers the last album.</li>
-  <li><strong>It works for everyone.</strong> With TalkBack or reduced animations, it moves one album at a time.</li>
+  <li><strong>It works with a screen reader.</strong> With TalkBack or reduced animations, it moves one album at a time.</li>
 </ul>
 {{ c.shots([
   { name: 'screens/retro-dark-deck-' + lang, alt: 'CoverDeck in the Retro 2000 theme: a green tab bar, dark metal and steeply tilted covers', caption: 'Retro 2000' },

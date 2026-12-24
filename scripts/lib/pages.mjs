@@ -73,8 +73,12 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
     // The other languages of this page; where it is not translated, their start page.
     context.language_links = site.languages.filter((entry) => entry.code !== code).map((entry) => ({ ...entry, url: pathOf(page.id, entry.code) ?? pathOf('home', entry.code) }));
     context.guide_short = Object.fromEntries(context.guides.map((entry) => [entry.id, entry.short]));
-    // A guide's body is a template of its own, so it can use the same macros, pictures and links.
-    if (guide) context.body = new nunjucks.runtime.SafeString(env.renderString(`{% import "macros/content.njk" as c with context %}\n${guide.body}`, context));
+    // A guide's texts are templates of their own: they know the release switch, the body also macros and links.
+    if (guide) {
+      const text = (template) => new nunjucks.runtime.SafeString(env.renderString(template, context));
+      context.guide = { ...guide, answer: text(guide.answer), questions: guide.questions?.map(({ q, a }) => ({ q, a: text(a) })) };
+      context.body = text(`{% import "macros/content.njk" as c with context %}\n${guide.body}`);
+    }
     return beautify.html(env.render(page.template, context), beautifyOptions)
       .replace(/\n\s*\n+/g, '\n')
       // These methods print their own space, and nothing at all when there is nothing to say.

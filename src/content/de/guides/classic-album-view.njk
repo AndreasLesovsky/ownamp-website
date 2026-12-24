@@ -3,11 +3,11 @@ slug: musikplayer-mit-albumansicht-android
 group: core
 order: 1
 short: "Die Albumansicht der alten iPods"
-teaser: "Musik wieder am Cover aussuchen: welche Android-Player das können und woran man eine gute Ansicht erkennt."
-title: "Cover Flow auf Android: Player mit der alten iPod-Ansicht"
-description: "Alben auf Android am Cover durchblättern wie auf dem iPod classic oder nano: fünf Player im Vergleich, ein Test für eine Minute, Einrichtung in drei Schritten."
+teaser: "Musik wieder nach dem Cover aussuchen: welche Android-Player das können und woran man eine gute Ansicht erkennt."
+title: "Android-Player mit der alten iPod-Ansicht (Cover Flow)"
+description: "Alben auf Android Cover für Cover durchblättern wie auf dem alten iPod: fünf Player im Vergleich, ein Test für eine Minute, Einrichtung in drei Schritten."
 heading: "Du suchst die Albumansicht der alten iPods auf Android?"
-answer: "Es gibt sie, und du hast die Wahl. ClassiPod, NostalgicPod, o-Player, SkeuoMusic und OwnAmp zeigen die Alben auf deinem Handy als Reihe von Covern, durch die du blätterst, wie es Cover Flow auf dem iPod classic und dem iPod nano gemacht hat. Drei davon bringen auch das Click Wheel zurück. OwnAmp übernimmt nur die Cover, gibt ihnen Gewicht und baut darum einen Player für heutige Smartphones und Uhren."
+answer: "Es gibt sie, und du hast die Wahl. ClassiPod, NostalgicPod, o-Player und SkeuoMusic zeigen die Alben auf deinem Handy als Reihe von Covern, durch die du blätterst, wie es Cover Flow auf dem iPod classic und dem iPod nano gemacht hat. Drei davon bringen auch das Click Wheel zurück. OwnAmp{% if not released %}, noch im geschlossenen Betatest,{% endif %} übernimmt nur die Cover, gibt ihnen Schwung und baut um sie herum einen Player für heutige Smartphones und Uhren."
 published: 2026-12-24
 updated: 2026-12-24
 related: [album-covers-missing, dedicated-music-player, wear-os-music-player]
@@ -21,9 +21,9 @@ questions:
   - q: "Hat OwnAmp etwas mit Apple zu tun?"
     a: "Nein. OwnAmp stammt von einem einzelnen Entwickler aus Österreich. iPod und Cover Flow sind Marken von Apple Inc.; ich nenne die Namen nur, damit klar ist, welche Ansicht gemeint ist."
 ---
-<h2>Was vielen daran fehlt</h2>
+<h2>Was viele daran vermissen</h2>
 <p>OwnAmp begann damit, dass ich meinen alten iPod nano ausgepackt, meine CD-Sammlung angesehen und mich gefragt habe, wie ich dieses Gefühl auf die Geräte von heute bringe. Der Reiz dieser Ansicht ist einfach: Du suchst Musik mit den Augen aus. Du tippst keinen Namen und liest keine Liste. Du wischst, siehst ein Cover, das du vergessen hattest, und hältst an.</p>
-<p>Apple brachte diese Ansicht {{ c.source('https://www.apple.com/newsroom/2006/09/12Apple-Announces-iTunes-7-with-Amazing-New-Features/', '2006 zu iTunes') }} und {{ c.source('https://www.apple.com/newsroom/2007/09/05Apple-Introduces-All-New-iPod-nano/', 'im September 2007 auf den iPod') }}, wo man sie mit dem Click Wheel bewegte. {{ c.source('https://www.macstories.net/stories/macos-mojave-the-macstories-review/2/', '2018 verschwand sie aus macOS') }}, ihrem letzten Zuhause. Die Idee ist älter: Der Künstler Andrew Coulter Enright {{ c.source('https://512pixels.net/2023/10/the-history-of-cover-flow/', 'beschrieb sie im Dezember 2004') }} und dachte dabei an die umklappenden Karten einer Jukebox.</p>
+<p>Apple brachte diese Ansicht {{ c.source('https://www.apple.com/newsroom/2006/09/12Apple-Announces-iTunes-7-with-Amazing-New-Features/', '2006 in iTunes') }} und {{ c.source('https://www.apple.com/newsroom/2007/09/05Apple-Introduces-All-New-iPod-nano/', 'im September 2007 auf den iPod') }}, wo man sie mit dem Click Wheel bewegte. {{ c.source('https://www.macstories.net/stories/macos-mojave-the-macstories-review/2/', '2018 verschwand sie aus macOS') }}, ihrem letzten Zuhause. Die Idee ist älter: Der Künstler Andrew Coulter Enright {{ c.source('https://512pixels.net/2023/10/the-history-of-cover-flow/', 'beschrieb sie im Dezember 2004') }} und dachte dabei an die umklappenden Karten einer Jukebox.</p>
 
 <h2>Fünf Android-Player mit Cover-Ansicht</h2>
 <p>Alle fünf spielen die Dateien auf deinem Handy. Sie unterscheiden sich darin, wie viel vom alten Gerät sie zurückbringen.</p>
@@ -40,7 +40,7 @@ questions:
     <tr><th scope="row"><a href="{{ url('home#coverdeck') }}">OwnAmp</a></th><td>CoverDeck: die Startansicht der App, bedient mit dem Finger, im Hoch- und Querformat und auf der runden Uhr</td><td>Einmaliger Kauf, keine Werbung, keine Internetberechtigung{% if not released %}. Im geschlossenen Betatest, noch nicht bei Google Play.{% endif %}</td></tr>
   </tbody>
 </table>
-<p>Willst du das ganze Gerät zurück, samt Rad, fang mit ClassiPod an, das kostet nichts. Willst du die Cover ohne das Kostüm, in einem Player mit Equalizer, Playlists, Widgets und Android Auto, dann ist OwnAmp dafür gemacht. Und wenn dir ein Raster aus Covern genügt, hat es der Player, den du schon benutzt, vermutlich auch.</p>
+<p>Willst du das ganze Gerät zurück, samt Rad, fang mit ClassiPod oder o-Player an, beide kosten nichts. Geht es dir nur um die Cover, sieh dir o-Player mit seiner Touch-Oberfläche an oder OwnAmp, das auch Android Auto und eine Uhr-App mitbringt. Und wenn dir ein Raster aus Covern genügt, hat das vermutlich schon der Player, den du jetzt benutzt.</p>
 
 <h2>Woran du eine gute Cover-Ansicht erkennst</h2>
 <p>Sechs kleine Tests zeigen es in einer Minute, bei jedem Player.</p>
@@ -59,10 +59,10 @@ questions:
 <ul>
   <li><strong>Sie hat Schwung.</strong> Ein leichter Wisch bringt dich ein bis drei Alben weiter, ein kräftiger fünfzehn und mehr. Die Reihe wird von selbst langsamer und kommt immer auf einem Album zur Ruhe.</li>
   <li><strong>Du spürst sie.</strong> Jedes Cover, das durch die Mitte läuft, gibt ein kurzes Ticken ab, in fünf Stärken oder gar nicht.</li>
-  <li><strong>Sie öffnet sich wie eine Hülle.</strong> Tippst du auf das vordere Cover, fliegt es an seinen Platz über der Titelliste. Beim Zurückgehen kehrt es in die Reihe zurück.</li>
+  <li><strong>Das Cover fliegt mit.</strong> Tippst du auf das vordere Cover, fliegt es an seinen Platz auf der Albumseite: über die Titelliste oder, im Querformat, daneben. Beim Zurückgehen kehrt es in die Reihe zurück.</li>
   <li><strong>Sie ändert sich mit dem Theme.</strong> Die Cover an der Seite stehen in Nano im Winkel von 62 Grad, in Retro 2000 von 55, in Hi-Fi von 48 und in Ambient von 38, jeweils mit eigener Spiegelung.</li>
   <li><strong>Sie lässt die Musik in Ruhe.</strong> Blättern ändert nichts an dem, was gerade läuft, und die App merkt sich das letzte Album.</li>
-  <li><strong>Sie funktioniert für alle.</strong> Mit TalkBack oder mit reduzierten Animationen geht sie Album für Album weiter.</li>
+  <li><strong>Sie lässt sich auch mit einem Screenreader bedienen.</strong> Mit TalkBack oder mit reduzierten Animationen geht sie Album für Album weiter.</li>
 </ul>
 {{ c.shots([
   { name: 'screens/retro-dark-deck-' + lang, alt: 'CoverDeck im Theme Retro 2000: grüne Leiste, dunkles Metall und stark gekippte Cover', caption: 'Retro 2000' },

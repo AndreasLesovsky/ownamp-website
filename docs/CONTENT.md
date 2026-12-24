@@ -29,6 +29,8 @@ The file name is the id and the same in every language. The front matter:
 | `related` | Ids of the guides to read on |
 | `questions` | Questions at the end, `q` and `a` |
 
+`answer` and the `a` of a question may use `{% if released %}` like the body.
+
 The body is HTML in a Nunjucks template. Ready to use: `c.shot()`, `c.shots()`, `c.note()` and `c.source()` from `src/templates/macros/content.njk`, `url('id')` for links to other pages, `lang`, and `released` for sentences that depend on the release switch:
 
 ```njk
