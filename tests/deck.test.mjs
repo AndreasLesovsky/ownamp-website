@@ -74,3 +74,32 @@ test('the centred cover faces the visitor, its neighbours turn by the angle of t
     near(geometry.scale(2), look.scale - look.falloff, 1e-9);
   }
 });
+
+test('the cases on the stage never cut into each other', () => {
+  // Seen from above every case is a rectangle; two of them are apart if an edge of one separates them.
+  const outline = (geometry, distance) => {
+    const x = geometry.x(distance);
+    const turn = geometry.turn(distance) - Math.atan2(x, 7) * Math.min(Math.abs(distance), 1);
+    const size = geometry.scale(distance);
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => {
+      const [u, v] = [(a * size) / 2, (b * size * 0.075) / 2];
+      return [x + u * Math.cos(turn) + v * Math.sin(turn), v * Math.cos(turn) - u * Math.sin(turn)];
+    });
+  };
+  const distanceBetween = (one, other) => Math.max(...[one, other].flatMap((shape) => shape.map(([x, y], i) => {
+    const [nextX, nextY] = shape[(i + 1) % 4];
+    const length = Math.hypot(nextX - x, nextY - y);
+    const along = (points) => points.map(([px, py]) => (px * (nextY - y) - py * (nextX - x)) / length);
+    const [a, b] = [along(one), along(other)];
+    return Math.max(Math.min(...a) - Math.max(...b), Math.min(...b) - Math.max(...a));
+  })));
+  for (const [name, look] of Object.entries(looks)) {
+    const geometry = new DeckGeometry(look, { gap: 0.075, depth: 0.075 });
+    for (let position = 0; position <= 1; position += 0.02) {
+      for (let i = -5; i < 6; i++) {
+        const apart = distanceBetween(outline(geometry, i - position), outline(geometry, i + 1 - position));
+        assert.ok(apart > 0.05, `${name}: ${apart.toFixed(3)} between ${i} and ${i + 1} at ${position.toFixed(2)}`);
+      }
+    }
+  }
+});

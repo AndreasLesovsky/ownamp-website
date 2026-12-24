@@ -18,6 +18,7 @@ const DEPTH = -8; // where the shelf stands, behind the mark of the hero
 const FILLERS = 17; // cases on each side that only belong to the shelf
 const PITCH = 0.094; // distance between two cases on the shelf
 const DISC = 0.845 / 2; // a disc in a case, 120 of 142 mm
+const CASE = { gap: 0.075, depth: 0.075 }; // room between two cases that pass the middle, and their thickness
 
 export class ShelfScene {
   root = new Group();
@@ -162,7 +163,7 @@ export class ShelfScene {
 
   #arrange({ open, presence, deck, state, distance, opened }) {
     if (this.#geometry?.key !== state.look.angle + state.look.spacing) {
-      this.#geometry = new DeckGeometry({ ...state.look });
+      this.#geometry = new DeckGeometry({ ...state.look }, CASE);
       this.#geometry.key = state.look.angle + state.look.spacing;
     }
     const geometry = this.#geometry;

@@ -18,9 +18,15 @@ export const looks = {
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 export class DeckGeometry {
-  constructor(look) {
+  /**
+   * `gap`: smallest distance between the two covers nearest the centre, at every moment of a movement.
+   * `depth`: thickness of the covers where they stand as solid cases in one room. The covers of the app are flat, and
+   * each has a camera of its own.
+   */
+  constructor(look, { gap = MIN_COVER_GAP, depth = 0 } = {}) {
     this.look = look;
-    this.centerGap = Math.max(look.centerGap, this.#widestCenterPair() + MIN_COVER_GAP);
+    this.depth = depth;
+    this.centerGap = Math.max(look.centerGap, this.#widestCenterPair() + gap);
   }
 
   /** Horizontal offset of a cover from the centre. */
@@ -49,6 +55,7 @@ export class DeckGeometry {
   #innerHalfWidth(distance) {
     const half = this.scale(distance) / 2;
     const angle = Math.abs(this.turn(distance));
+    if (this.depth) return half * (Math.cos(angle) + this.depth * Math.sin(angle));
     const depth = half * Math.sin(angle);
     return (half * Math.cos(angle) * this.look.camera) / (this.look.camera + depth);
   }
