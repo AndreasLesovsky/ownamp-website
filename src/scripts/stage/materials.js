@@ -37,15 +37,15 @@ vec3 metal(float soft) {
 
 /** Solid platinum for shapes with ordinary vertices: the front cover of the mark. */
 export const platinumMaterial = ({ tone = 1, pillow = [0.1, 0.46] } = {}) => material({
-  uniforms: { uPillow: { value: new Vector2(...pillow) }, uTone: { value: tone } },
+  uniforms: { uPillow: { value: new Vector2(...pillow) }, uTone: { value: tone }, uPresence: { value: 1 } },
   vertex: /* glsl */ `
     ${placeGlsl}
     varying vec3 vLocal, vNormalLocal; varying mat3 vTurn;
     void main() { vLocal = position; vNormalLocal = normal; vTurn = mat3(modelMatrix); gl_Position = place(modelMatrix * vec4(position, 1.0)); }`,
   fragment: /* glsl */ `
     ${groundGlsl} ${studioGlsl} ${showGlsl} ${metalGlsl}
-    uniform float uTone;
-    void main() { show(developed(metal(0.004) * uTone * ${platinumGlsl}), 1.0); }`,
+    uniform float uTone, uPresence;
+    void main() { show(developed(metal(0.004) * uTone * ${platinumGlsl}), uPresence); }`,
 });
 
 /**
@@ -140,7 +140,7 @@ export function markRecord(record) {
 
 /** Compact disc: light split by the pits of the track, 1.6 micrometres apart (after J. Stam, GPU Gems, ch. 8). */
 export const discMaterial = () => material({
-  uniforms: { uGlow: { value: 1 } },
+  uniforms: { uPresence: { value: 1 } },
   vertex: /* glsl */ `
     ${placeGlsl}
     varying vec3 vRadial, vUp; varying float vRadius;
@@ -152,7 +152,7 @@ export const discMaterial = () => material({
     }`,
   fragment: /* glsl */ `
     ${groundGlsl} ${studioGlsl} ${showGlsl}
-    uniform float uGlow;
+    uniform float uPresence;
     varying vec3 vRadial, vUp; varying float vRadius;
     vec3 spectrum(float um) { vec3 x = (um - vec3(0.61, 0.54, 0.45)) / vec3(0.075, 0.07, 0.06); return max(vec3(0.0), 1.0 - x * x); }
     vec3 rainbow(vec3 v, vec3 radial, vec3 lamp) {
@@ -171,11 +171,11 @@ export const discMaterial = () => material({
       vec3 light = studio(reflect(v, up), 0.03);
       vec3 c = light * mix(0.13, 0.085, data) * mix(1.0, 2.6, uFinish);
       vec3 split = rainbow(v, radial, vec3(-6.0, 3.2, vWorld.z + 5.0)) + rainbow(v, radial, vec3(7.0, 4.5, vWorld.z + 4.0)) + rainbow(v, radial, vec3(1.0, -5.0, vWorld.z + 6.0));
-      c += data * uGlow * split * split * mix(0.95, 0.7, uFinish);
+      c += data * split * split * mix(0.95, 0.7, uFinish);
       // Hub and rim are clear plastic with a bright ring where the silver begins.
       c += 0.35 * (smoothstep(0.366, 0.374, vRadius) - smoothstep(0.378, 0.386, vRadius));
       c += 0.2 * smoothstep(0.978, 0.99, vRadius);
-      show(developed(c));
+      show(developed(c), uPresence);
     }`,
 });
 

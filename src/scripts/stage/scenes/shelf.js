@@ -211,8 +211,9 @@ export class ShelfScene {
 
       // The light reaches the shelf from its middle.
       // The records that only fill the shelf leave when it has opened.
-      const lit = clamp(presence * 2.2 - steps * 0.055, 0, 1) * (1 - aside) * (own ? 1 : 1 - smoothstep(open, 0.62, 0.95));
-      mesh.visible = lit > 0 && Math.abs(x) < 6.5 && (own || o < 0.98) && !(steps < 0.5 && leave > 0.98);
+      // At the end all of them fade while they leave.
+      const lit = clamp(presence * 2.2 - steps * 0.055, 0, 1) * (1 - aside) * (own ? 1 : 1 - smoothstep(open, 0.62, 0.95)) * (1 - smoothstep(leave, 0.4, 1));
+      mesh.visible = lit > 0.004 && Math.abs(x) < 6.5 && (own || o < 0.98);
       if (!mesh.visible) continue;
       mesh.position.set(x, -0.5 + size / 2 + y, DEPTH + z);
       mesh.rotation.y = turn;
@@ -239,9 +240,14 @@ export class ShelfScene {
     const reveal = smoothstep(story, 0.0, 0.17);
     const fly = smoothstep(story, 0.19, 0.35);
     const { portrait } = state;
-    const near = camera.position.z - lerp(2.6, 3.3, portrait);
-    disc.position.set(lerp(lerp(0.4, 0, portrait), 0, fly), lerp(lerp(0.12, 0.3, portrait), -0.02, fly), lerp(near, DEPTH, fly * fly));
-    // From the edge to the open face, on through a slow turn, and edge first into the case.
-    disc.rotation.set(lerp(0.0, -0.3, reveal) * (1 - fly), lerp(90, 24, reveal) * RADIANS + fly * 66 * RADIANS, story * 9);
+    const reach = lerp(2.6, 3.3, portrait);
+    const near = camera.position.z - reach;
+    const aside = lerp(0.4, 0, portrait);
+    for (const { material } of disc.children) material.uniforms.uPresence.value = smoothstep(story, 0, 0.035);
+    disc.position.set(lerp(aside, 0, fly), lerp(lerp(0.12, 0.3, portrait), -0.02, fly), lerp(near, DEPTH, fly * fly));
+    // A line of light at first: the edge lies exactly in the line of sight. Then the face opens, turns slowly, and
+    // goes edge first into the case.
+    const line = Math.PI / 2 - Math.atan(aside / reach);
+    disc.rotation.set(lerp(0.0, -0.3, reveal) * (1 - fly), lerp(line, 24 * RADIANS, reveal) + fly * 66 * RADIANS, story * 9);
   }
 }

@@ -20,6 +20,7 @@ const lights = {
 };
 
 const MAX_PIXELS = { phone: 1.7e6, desk: 3.4e6 };
+const FADE_SECONDS = 1;
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
@@ -45,6 +46,8 @@ export class Stage {
   #visible = new Set(); // sections in the window that show the stage; all others cover it
   #resting = false;
   #resized = true;
+  #light = null; // the light on wall and floor as it was drawn last
+  #fade = { scene: null, from: null, left: 0 };
 
   constructor(canvas) {
     this.canvas = canvas;
@@ -229,6 +232,7 @@ export class Stage {
     if (scene) {
       for (const other of this.scenes.values()) other.root.visible = other === scene;
       alive = scene.update(this.#progress.get(this.#active)?.value ?? 0, state, this, this.#active) === true;
+      alive = this.#blendLight(dt) || alive;
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
     }
@@ -245,6 +249,27 @@ export class Stage {
       renderer.render(this.#world, camera);
     }
     return alive;
+  }
+
+  /**
+   * Every scene lights the room in its own way. When the next one takes over, its light comes up while the old one
+   * goes, so the background never switches. Returns whether that is still going on.
+   */
+  #blendLight(dt) {
+    const { uSpot, uPool, uHorizon, uShade } = shared;
+    let light = [...uSpot.value.toArray(), ...uPool.value.toArray(), uHorizon.value, uShade.value];
+    const fade = this.#fade;
+    if (fade.scene !== this.#active) Object.assign(fade, { scene: this.#active, from: this.#light ?? light, left: this.#light ? 1 : 0 });
+    if (fade.left > 0) {
+      fade.left = Math.max(0, fade.left - dt / FADE_SECONDS);
+      const old = MathUtils.smootherstep(fade.left, 0, 1);
+      light = light.map((value, i) => MathUtils.lerp(value, fade.from[i], old));
+      uSpot.value.fromArray(light, 0);
+      uPool.value.fromArray(light, 4);
+      [uHorizon.value, uShade.value] = light.slice(8);
+    }
+    this.#light = light;
+    return fade.left > 0;
   }
 
   /** One scene may serve several sections: it lists them in `sections`. */

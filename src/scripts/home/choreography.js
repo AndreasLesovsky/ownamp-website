@@ -11,8 +11,11 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
+// The texts follow the page as softly as the stage does, a moment behind.
+const scrub = 0.4;
+
 /** A timeline of length 1 that runs from a section's arrival at the top until it has left the window. */
-const track = (section) => gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true } }).set({}, {}, 1);
+const track = (section) => gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub } }).set({}, {}, 1);
 
 /** Moves the texts of the scenes; returns the context, so that they can be put back. */
 export function initScenes() {
@@ -40,8 +43,12 @@ function sequence(timeline, elements, times, { rise = 60 } = {}) {
   elements.forEach((element, i) => {
     const [start, end] = times[i];
     const length = Math.min(0.05, (end - start) / 3);
-    timeline.fromTo(element, { opacity: 0, y: rise }, { opacity: 1, y: 0, duration: length, ease: 'power2.out' }, start);
-    if (end < 1) timeline.to(element, { opacity: 0, y: -rise, duration: length, ease: 'power2.in' }, end - length);
+    timeline.fromTo(element, { opacity: 0 }, { opacity: 1, duration: length, ease: 'sine.inOut' }, start)
+      .fromTo(element, { y: rise }, { y: 0, duration: length, ease: 'power2.out' }, start);
+    if (end < 1) {
+      timeline.to(element, { opacity: 0, duration: length, ease: 'sine.inOut' }, end - length)
+        .to(element, { y: -rise, duration: length, ease: 'power2.in' }, end - length);
+    }
   });
 }
 
@@ -53,7 +60,7 @@ function story() {
 
 function deck() {
   // On its way up the headline crosses the covers, on their way out the controls do: both are transparent then.
-  gsap.fromTo('.deck-head', { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: '.deck', start: 'top 22%', end: 'top 3%', scrub: true } });
+  gsap.fromTo('.deck-head', { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: '.deck', start: 'top 22%', end: 'top 3%', scrub } });
   track($('.deck'))
     .to(['.deck-controls', '.deck-hint'], { opacity: 0, duration: 0.06 }, 0.565)
     .set('.deck-controls', { pointerEvents: 'none' }, 0.625);
@@ -78,7 +85,8 @@ function visualizer() {
 
 function watch() {
   const timeline = track($('.watch'));
-  timeline.to('.watch-head', { opacity: 0, y: -80, duration: 0.06 }, 0.13);
+  // On a tall window the devices rise into the place of the headline, so it goes first.
+  timeline.to('.watch-head', { opacity: 0, y: -80, duration: 0.05 }, 0.095);
   timeline.fromTo('.watch .stage', { '--texts': 0 }, { '--texts': 1, duration: 0.05 }, 0.16);
   sequence(timeline, $$('.watch-beat'), [[0.2, 0.38], [0.39, 0.57], [0.58, 0.82]]);
 }

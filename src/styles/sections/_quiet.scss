@@ -3,7 +3,7 @@
 
 @layer custom {
   // Principles: what is missing is the feature, so the words carry the section.
-  .principles { background: light-dark(#d9dbdf, #000); }
+  .principles { background: linear-gradient(180deg, var(--bg-body), light-dark(#d9dbdf, #000) 9rem calc(100% - 9rem), var(--bg-body)); }
 
   .principles-title { margin: 0 0 clamp(1.5rem, 4vw, 3rem); font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 560; color: var(--fg-2); }
 

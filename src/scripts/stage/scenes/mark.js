@@ -143,7 +143,7 @@ export class MarkScene {
     const speed = Math.abs(this.#motion.velocity);
 
     const face = smoothstep(progress, 0.02, 0.44);
-    const fly = smoothstep(progress, 0.3, 0.97) ** 1.6;
+    const fly = clamp((progress - 0.28) / 0.7, 0, 1) ** 1.4;
     const free = 1 - face;
 
     // The layout keeps a box of 1200 x 820 free for the mark; its front cover is .428 of the box wide and its
@@ -158,8 +158,11 @@ export class MarkScene {
     this.#mark.rotation.set(-pointer.y * 0.06 * free, (-0.52 + pointer.x * 0.2) * free, 0);
     this.arrange(this.#motion.position, lerp(0.42, 0.62, face), distance, Math.min(speed / 4, 1));
 
-    const z = lerp(distance, -0.9, fly);
+    // The flight ends where the edges of the symbol have left the window. The distance shrinks by the same factor on
+    // every stretch of the way: the symbol grows evenly, instead of bursting at the end.
     camera.fov = lerp(20, 30, fly);
+    const end = 0.15 / (Math.tan(15 * RADIANS) * Math.hypot(1, state.aspect)) - 0.05;
+    const z = distance * (end / distance) ** fly;
     camera.position.set(0, lerp(0.5, 0, face), z);
     camera.lookAt(0, 0, z - 10);
     // The look-at point of the pose lies on the mark, so the lens tilts down a little.

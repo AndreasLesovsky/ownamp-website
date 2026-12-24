@@ -53,5 +53,18 @@
     background: var(--bg-body);
   }
 
+  // Where such a section meets a scene, its edge is a soft shade instead of a line.
+  .motion :is(.sound, .everyday)::before, .motion :is(.sound, .faq)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: min(30svh, 20rem);
+    background: var(--bg-body);
+    mask: linear-gradient(0deg, #000, #000c 18%, #0007 42%, #0003 66%, #0001 84%, #0000);
+    pointer-events: none;
+  }
+
+  .motion :is(.sound, .faq)::after { inset: 100% 0 auto; mask: linear-gradient(180deg, #000, #000c 18%, #0007 42%, #0003 66%, #0001 84%, #0000); }
+
   .section-head { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
 }

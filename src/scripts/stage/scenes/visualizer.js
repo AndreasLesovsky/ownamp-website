@@ -16,6 +16,7 @@ export class VisualizerScene {
   reflects = false;
   paused = false;
   #clips = [];
+  #last = 0;
 
   /** `clips`: [{ wide, tall }], addresses of the videos per picture. */
   constructor(clips) { this.clips = clips; }
@@ -26,12 +27,13 @@ export class VisualizerScene {
     this.root.add(this.quad);
   }
 
-  /** A clip is requested when its picture is next, not before. */
-  #clip(index, stage) {
+  /** A clip is requested when its picture is next, and not by somebody who only rushes past. */
+  #clip(index, stage, rushing) {
     if (index < 0 || index >= this.clips.length) return null;
     const tall = stage.state.aspect < 0.9;
     const known = this.#clips[index];
     if (known?.tall === tall) return known;
+    if (rushing) return null;
     known?.video.pause();
     const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: this.clips[index][tall ? 'tall' : 'wide'] });
     const texture = Object.assign(new VideoTexture(video), { colorSpace: NoColorSpace, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false });
@@ -67,9 +69,11 @@ export class VisualizerScene {
     const start = PICTURE_STARTS[active];
     const change = active ? smoothstep(progress, start - CHANGE, start + CHANGE) : 1;
 
-    const first = this.#clip(change < 1 ? active - 1 : active, stage);
-    const second = change < 1 ? this.#clip(active, stage) : null;
-    if (progress > start + 0.03) this.#clip(active + 1, stage);
+    const rushing = Math.abs(progress - this.#last) > 0.7 * state.dt;
+    this.#last = progress;
+    const first = this.#clip(change < 1 ? active - 1 : active, stage, rushing);
+    const second = change < 1 ? this.#clip(active, stage, rushing) : null;
+    if (progress > start + 0.03) this.#clip(active + 1, stage, rushing);
 
     let loading = false;
     this.#clips.forEach((clip) => {

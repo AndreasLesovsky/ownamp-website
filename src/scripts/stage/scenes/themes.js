@@ -85,7 +85,8 @@ export class ThemesScene {
     // The phone's foot stands at this height of the window.
     const foot = lerp(0.9, 0.665, portrait);
     const natural = 0.5 + (camera.position.y + 0.5) / (2 * tangent * distance);
-    camera.setViewOffset(state.width, state.height, 0, -(foot - natural + lerp(0.5, 0, enter) - leave * 0.55) * state.height, state.width, state.height);
+    camera.setViewOffset(state.width, state.height, 0, -(foot - natural + lerp(0.62, 0, enter) - leave * 0.55) * state.height, state.width, state.height);
+    phone.material.uniforms.uPresence.value = smoothstep(progress, 0.005, 0.07);
     // On a wide window it makes room for the headline first.
     const aside = (1 - smoothstep(progress, 0.09, 0.19)) * (1 - portrait);
     phone.position.set(aside * tangent * distance * state.aspect * 0.5, 0, 0);
