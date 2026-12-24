@@ -75,6 +75,7 @@
     background: var(--amp-glow);
     border-radius: 50%;
     box-shadow: 0 0 0 2.5px #0d0a04, 0 0 12px 2px color-mix(in oklch, var(--amp-glow) 65%, transparent);
+    transition: background .8s, box-shadow .8s;
   }
 
   .faceplate {
