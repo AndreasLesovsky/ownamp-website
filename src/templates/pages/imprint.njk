@@ -1,0 +1,10 @@
+{% extends "layouts/plain.njk" %}
+{% block crumb %}{{ t.legal["imprint"].short }}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-title">{{ t.legal["imprint"].heading }}</h1>
+</header>
+<div class="legal">
+  {% include lang + "/legal/imprint.njk" %}
+</div>
+{% endblock %}

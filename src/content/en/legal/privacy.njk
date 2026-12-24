@@ -1,0 +1,116 @@
+{# Privacy policy of the website. It is true only while the site keeps to it: no cookies, no request to another host,
+   nothing stored in the browser but the finish, nothing about the sender of the form stored on the server. #}
+{# A mailbox at Google is one more recipient, with a link to the USA. With an address at the site's own host these passages change by themselves. #}
+{% set mailboxAtGoogle = '@gmail.com' in legal.email %}
+<p>Last updated: <time datetime="{{ legal.updated }}">{{ legal.updated | longdate(lang) }}</time></p>
+<p>This policy applies to the website own-amp.app. The app has <a href="{{ url('app-privacy') }}">its own privacy policy</a>.</p>
+
+<h2>In short</h2>
+<ul>
+  <li>This website sets no cookies, does not track visitors and shows no third-party advertising.</li>
+  <li>All files come from its own server. Other providers only learn of your visit when you click a link to them.</li>
+  <li>The server keeps a log with a shortened IP address and deletes it after {{ legal.logDays }}&nbsp;days.</li>
+  <li>If you write to me or join the beta test, I use your details only for that.</li>
+</ul>
+
+<h2>1. Who is responsible</h2>
+<address class="address">
+  {{ legal.name }}<br>
+  {{ legal.street }}<br>
+  {{ legal.city }}, {{ legal.country[lang] }}<br>
+  E-mail: <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>
+</address>
+<p>I run this website on my own and am the controller under the General Data Protection Regulation (GDPR). If you have a question about privacy, please write to this address.</p>
+
+<h2>2. When you open the website</h2>
+<p>With every request your browser sends your IP address and some technical details to the server. Without them the server cannot deliver the page. The server’s log then contains:</p>
+<ul>
+  <li>date and time,</li>
+  <li>the address requested, the result (status code) and the amount of data,</li>
+  <li>the page you came from and the name of your browser, if your browser sends them,</li>
+  <li>your IP address in shortened form. For IPv4 the last number is replaced by a random value, for IPv6 the last 88 of 128&nbsp;bits are masked.</li>
+</ul>
+<dl>
+  <dt>Purpose</dt>
+  <dd>To deliver the website, find errors and detect attacks.</dd>
+  <dt>Legal basis</dt>
+  <dd>Art.&nbsp;6(1)(f) GDPR. My legitimate interest is a secure and working website.</dd>
+  <dt>Recipient</dt>
+  <dd>{{ legal.host }}, Germany. Hetzner runs the server as my processor (Art.&nbsp;28 GDPR). The server is in Nuremberg, and the data stays in the EU.</dd>
+  <dt>Storage period</dt>
+  <dd>The log is deleted after {{ legal.logDays }}&nbsp;days. Where Hetzner keeps logs with the full IP address, Hetzner deletes them after 7&nbsp;days.</dd>
+</dl>
+
+<h2>3. No cookies, no tracking</h2>
+<p>This website sets no cookies. It contains no analytics, no third-party advertising, and no fonts, maps or videos from other servers. That is why there is no cookie banner.</p>
+<p>One single setting can be stored in your browser, and that is up to you: if you switch between light and dark, your browser remembers your choice. Only the chosen value is stored, light or dark, no identifier. It stays in your browser until you choose “{{ t.site.finish.auto }}” or delete the website data in your browser. It is not sent to me. This needs no consent, because you switched the function on yourself (section&nbsp;165(3) of the Austrian Telecommunications Act 2021).</p>
+
+<h2 id="contact">4. When you write to me</h2>
+<p>Through the <a href="{{ url('home#contact') }}">contact form</a> I receive the subject, your e-mail address, your message, the time and the language of the page, and your name if you enter it. What the beta test adds is described in <a href="#beta-test">section&nbsp;5</a>. If you send me an e-mail directly, the same applies to it.</p>
+<p>To keep out spam, the form carries a signed time stamp, and the server stores nothing about you for this.</p>
+<dl>
+  <dt>Purpose</dt>
+  <dd>To answer your enquiry.</dd>
+  <dt>Legal basis</dt>
+  <dd>If it is about buying, using or testing the app, Art.&nbsp;6(1)(b) GDPR (contract or steps before it). Otherwise Art.&nbsp;6(1)(f) GDPR. My legitimate interest is to answer enquiries.</dd>
+  <dt>Recipient</dt>
+  {% if mailboxAtGoogle %}
+  <dd>The form sends your message, encrypted, as an e-mail to my mailbox. It is not stored on this website. Hetzner (address as above) sends it and keeps a log of that for no more than seven days. My mailbox is at Google: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google is itself responsible for its processing, see <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>, and may also process data in the USA. What <a href="#beta-test">section&nbsp;5</a> says about the USA applies here too.</dd>
+  {% else %}
+  <dd>The form sends your message, encrypted, as an e-mail to my mailbox at Hetzner (address as above). It is not stored on this website. Hetzner keeps a log of e-mails sent and received for no more than seven days.</dd>
+  {% endif %}
+  <dt>Storage period</dt>
+  <dd>I delete enquiries no later than six months after the last message. I keep them longer only if the law requires it (records that matter for tax: seven years, section&nbsp;132 of the Austrian Federal Fiscal Code) or while I need them in a dispute.</dd>
+  <dt>Voluntary</dt>
+  <dd>You do not have to send me anything. Without an e-mail address, though, I cannot reply. Please do not send me passwords or payment details.</dd>
+</dl>
+
+<h2 id="beta-test">5. When you join the beta test</h2>
+<p>I test the app with volunteers through Google Play. If you want to take part, I need:</p>
+<ul>
+  <li>an e-mail address at which I can reach you,</li>
+  <li>the e-mail address of the Google account you use with Google Play, if it is a different one,</li>
+  <li>your feedback on the app.</li>
+</ul>
+<p>You can add your name, your devices and a message, but you do not have to.</p>
+<p>Google also gives me technical details about the test version, such as device model, Android version and crashes, and the feedback you send me through Google Play.</p>
+<dl>
+  <dt>Purpose</dt>
+  <dd>To give you access to the test, find errors and describe the result of the test to Google if Google asks for it. I name nobody in that description.</dd>
+  <dt>Legal basis</dt>
+  <dd>Art.&nbsp;6(1)(b) GDPR, your participation in the test.</dd>
+  <dt>Recipient</dt>
+  <dd>I add the address of your Google account to the tester list on Google Play. The recipient is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google is itself responsible for its processing, see <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>. Other testers do not see your address.</dd>
+  <dt>USA</dt>
+  <dd>Google may also process data in the USA. The European Commission has adopted an adequacy decision for this (EU-US Data Privacy Framework), and Google LLC is certified under it. Google also uses standard contractual clauses. Google describes both on its <a href="https://policies.google.com/privacy/frameworks?hl=en">page about data transfers</a>.</dd>
+  <dt>Storage period</dt>
+  <dd>I delete your addresses when you leave the test, and no later than three months after it ends. After that I keep feedback only without your name and address.</dd>
+  <dt>Voluntary</dt>
+  <dd>Without the address of your Google account I cannot give you access. You can leave at any time, on Google Play or with an e-mail to me. You can take part if you are 18 or older.</dd>
+</dl>
+
+<h2>6. Links to other websites</h2>
+<p>Links, for example to Google Play, lead to other providers. Their privacy policies apply there.</p>
+
+<h2>7. What I do not do</h2>
+<p>I pass your data only to the recipients named here. {% if mailboxAtGoogle %}It can leave the EU only through Google, as described in <a href="#contact">section&nbsp;4</a> and <a href="#beta-test">section&nbsp;5</a>.{% else %}It can leave the EU only in the beta test, as described in <a href="#beta-test">section&nbsp;5</a>.{% endif %} I do not sell data, send no newsletter, create no profiles and make no automated decisions.</p>
+
+<h2>8. Your rights</h2>
+<p>You can ask me for:</p>
+<ul>
+  <li>access to your data (Art.&nbsp;15 GDPR),</li>
+  <li>correction of wrong data (Art.&nbsp;16),</li>
+  <li>erasure (Art.&nbsp;17),</li>
+  <li>restriction of processing (Art.&nbsp;18),</li>
+  <li>your data in a common format, where the legal basis is a contract (Art.&nbsp;20).</li>
+</ul>
+<p>An e-mail is enough. I will reply within one month.</p>
+
+<h2>9. Your right to object</h2>
+<p><strong>Where I process data because of a legitimate interest (Art.&nbsp;6(1)(f) GDPR), you can object at any time on grounds relating to your particular situation (Art.&nbsp;21 GDPR). This concerns the server log and general enquiries. An e-mail is enough.</strong></p>
+
+<h2>10. Complaint to the authority</h2>
+<p>If you think I do not handle your data correctly, you can complain to the Austrian Data Protection Authority (<span lang="de">Österreichische Datenschutzbehörde</span>), Barichgasse 40-42, 1030 Vienna, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://dsb.gv.at/">dsb.gv.at</a>. If you live or work in another EU country, you can also turn to the authority there.</p>
+
+<h2>11. Changes</h2>
+<p>When something about the website changes, I update this policy. The date is at the top.</p>

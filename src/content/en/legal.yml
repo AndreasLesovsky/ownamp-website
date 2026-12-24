@@ -1,0 +1,16 @@
+# Titles of the legal pages; their text is in the folder legal/.
+imprint:
+  title: "Imprint – OwnAmp"
+  heading: "Imprint"
+  short: "Imprint"
+  description: "Who runs own-amp.app and develops the music player OwnAmp, with address and contact."
+privacy:
+  title: "Privacy policy of the website"
+  heading: "Privacy policy of the website"
+  short: "Privacy"
+  description: "Which data own-amp.app processes when you visit it or write to me: no cookies, no tracking, no other servers."
+app-privacy:
+  title: "Privacy policy of the OwnAmp app"
+  heading: "Privacy policy of the OwnAmp app"
+  short: "Privacy in the app"
+  description: "OwnAmp collects no data and has no internet permission. What stays on your phone and watch, and what the permissions are for."

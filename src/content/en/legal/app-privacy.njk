@@ -1,0 +1,186 @@
+{# Privacy policy of the app, for Google Play and for the app itself. Checked against phone app 1.7.2 and watch app 1.3.0.
+   Before every release compare again: permissions, stored data, what phone and watch exchange, who may read the session. #}
+<p>For Android phones and Wear OS watches</p>
+<p>Last updated: <time datetime="{{ legal.updated }}">{{ legal.updated | longdate(lang) }}</time>, from phone app {{ site.app.version }} and watch app {{ site.app.watchVersion }}</p>
+
+<h2>In short</h2>
+<ul>
+  <li>OwnAmp plays the music that is on your device. The app collects no data about you and sends me nothing. What it stores is only on your devices.</li>
+  <li>It has no permission to use the internet, neither on the phone nor on the watch.</li>
+  <li>The app has no account, no advertising and no analytics.</li>
+  <li>The only connection the app itself uses is the one to your own watch, and only if you use the app on both devices.</li>
+  <li>Google Play handles the purchase. That creates data at Google, and I can see some of it. See <a href="#google-play">section&nbsp;9</a>.</li>
+</ul>
+
+<h2>1. Who is responsible</h2>
+<p>OwnAmp is developed by:</p>
+<address class="address">
+  {{ legal.name }}<br>
+  {{ legal.street }}<br>
+  {{ legal.city }}, {{ legal.country[lang] }}<br>
+  E-mail for privacy questions: <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>
+</address>
+
+<h2>2. No access to the internet</h2>
+<p>Android lets an app use the internet only if it has the permission to do so. OwnAmp does not have it. The app therefore fetches no covers or track details from the internet and sends no crash reports itself. What Android may report to Google is described in <a href="#google-play">section&nbsp;9</a>.</p>
+
+<h2>3. What is stored on your device</h2>
+<p>This data exists only on your phone and, if you use the app there, on your watch. I have no access to it.</p>
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Data</th>
+      <th scope="col">What exactly and what for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Your music files</th>
+      <td>To play them. On the phone the app reads only the folders you choose, on the watch the music you sent and, if you allow it, the watch’s music folder. It changes a file only when you edit title, artist or album under “Edit tags” and save.</td>
+    </tr>
+    <tr>
+      <th scope="row">Library</th>
+      <td>Tracks, artists, albums, covers, folders, technical details and measured peak levels: to show and search your music and for the sound settings.</td>
+    </tr>
+    <tr>
+      <th scope="row">Playlists, favourites, queue, last position</th>
+      <td>So that your lists are kept and you can go on where you left off.</td>
+    </tr>
+    <tr>
+      <th scope="row">Statistics</th>
+      <td>Which track was played when, and the listening time and plays per day: for the statistics and for lists such as “Recently played”.</td>
+    </tr>
+    <tr>
+      <th scope="row">Settings</th>
+      <td>So that the app stays the way you set it up. They include the names of your headphones and speakers: that is how the app remembers whether to go on playing when they reconnect.</td>
+    </tr>
+    <tr>
+      <th scope="row">Music for the watch</th>
+      <td>On the phone: the name of your watch, what is still to be sent and what the watch last reported. On the watch: a list of the music you sent. This lets a transfer go on later and shows you what is on the watch. See <a href="#watch">section&nbsp;6</a>.</td>
+    </tr>
+    <tr>
+      <th scope="row">Visualizer presets</th>
+      <td>Presets you import, with their pictures: to show them.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Permissions and access</h2>
+<h3>Phone</h3>
+<dl>
+  <dt>Music folders</dt>
+  <dd>You choose them in Android’s folder picker. The app sees no other folders. You can remove a folder again in the app’s settings. You import visualizer presets the same way, from a folder or a ZIP file.</dd>
+  <dt>Microphone (optional)</dt>
+  <dd>Only for speech input in the search, see <a href="#speech-input">section&nbsp;5</a>.</dd>
+  <dt>Notifications (optional)</dt>
+  <dd>Show the progress while the app reads music or sends it to the watch.</dd>
+  <dt>Playback and work in the background, vibration</dt>
+  <dd>So that the music goes on with the screen off, reading and sending go on when you leave the app, and controls can be felt. Android does not ask you about these.</dd>
+</dl>
+<h3>Watch</h3>
+<dl>
+  <dt>Music and audio (optional)</dt>
+  <dd>For music in the watch’s music folder. Music you send from the phone does not need this permission.</dd>
+  <dt>Photos and videos (optional)</dt>
+  <dd>This is what Android calls access to pictures. The app uses it only to read covers that lie beside the music as picture files in the watch’s music folder. Without this permission the covers there come from the music files only.</dd>
+  <dt>Playback in the background, vibration, run at startup</dt>
+  <dd>For playback with the display off, for controls you can feel, and so that the watch analyses new music while it charges, also after a restart. This does not start the app when you switch the watch on. Android does not ask you about these.</dd>
+</dl>
+
+<h2 id="speech-input">5. Speech input</h2>
+<p>When you tap the microphone in the search on the phone, your device’s speech recognition listens and gives the app the recognised text. OwnAmp uses only speech recognition on the device and never falls back to recognition on the internet. If your device has none, you can still search with the keyboard. The app stores no recordings.</p>
+<p>The speech recognition itself is a service of Google or of the device’s manufacturer. Their privacy policy applies to it.</p>
+
+<h2 id="watch">6. Sending music to the watch</h2>
+<p>If you use OwnAmp on the phone and on the watch, the two apps exchange this data:</p>
+<dl>
+  <dt>From the phone to the watch</dt>
+  <dd>When you choose “Send to the watch”: the music files you chose and their covers, folder and file names, file sizes and checksums, and the names and order of playlists.</dd>
+  <dt>From the watch to the phone</dt>
+  <dd>While and after sending and when you open the statistics or “Music for the watch” on the phone: which of the music you sent is on the watch and what is still missing, the space used and free, and how long and how often you listened to music on the watch each day. The listening time is added to the statistics on the phone.</dd>
+</dl>
+<p>For this the app uses the connection that Android keeps between a phone and its watch. It is called the Wearable Data Layer and is part of Google Play services. OwnAmp transfers only while the watch is connected to the phone directly, in practice over Bluetooth. When that connection ends, the app stops and goes on later, once the watch is directly connected again.</p>
+<p>Google says that this connection can also route data through Google’s servers when Bluetooth is not available, and that the data is end-to-end encrypted when it does. OwnAmp prevents this as far as an app can. For the instant in which a connection changes I cannot rule it out. There is more in <a href="https://developer.android.com/training/wearables/data/overview">Google’s description of the connection</a> and in <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>.</p>
+<p>You always choose which music goes to the watch. The app sends no other music.</p>
+
+<h2>7. What other apps and devices can see</h2>
+<p>So that you can control the music outside the app as well, OwnAmp passes title, artist, album and cover to Android. They can be seen by:</p>
+<ul>
+  <li>the lock screen, notifications and widgets, and the tile on the watch,</li>
+  <li>connected Bluetooth devices, for example the car radio,</li>
+  <li>Android Auto,</li>
+  <li>the Google app, for example when you start music by voice,</li>
+  <li>apps to which you have given access to notifications in Android.</li>
+</ul>
+<p>Android itself, Android Auto, the Google app and the apps with access to notifications can also browse and search your library: albums, artists, playlists, favourites and the tracks played last or most often. Through Android, a car radio that has this function can do so too. OwnAmp refuses this access to other apps.</p>
+<p>What these apps and devices do with the details is up to their providers.</p>
+
+<h2>8. No cloud backup</h2>
+<p>OwnAmp excludes all its data from cloud backup and from the transfer to a new device. On a new phone the app starts empty. This does not affect your music files.</p>
+
+<h2 id="google-play">9. Google Play</h2>
+<p>Google runs Google Play and is itself responsible for it. <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a> applies to your account, payment, installation and updates. As the developer I can see:</p>
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Data</th>
+      <th scope="col">What Google shows me</th>
+      <th scope="col">What for and legal basis</th>
+      <th scope="col">How long</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Sales</th>
+      <td>Order number, time, product, price, tax, device model and country, depending on the country also region, town and postcode. These reports contain no name, no e-mail address and no payment details.</td>
+      <td>Accounting and refunds: Art.&nbsp;6(1)(b) and (c) GDPR</td>
+      <td>Seven years (section&nbsp;132 of the Austrian Federal Fiscal Code)</td>
+    </tr>
+    <tr>
+      <th scope="row">Crashes and performance</th>
+      <td>Device model, Android version, app version, place in the program. Only from devices on which sharing usage and diagnostics data with Google is switched on.</td>
+      <td>Fixing errors: Art.&nbsp;6(1)(f) GDPR, my interest in an app without errors</td>
+      <td>As long as Google shows them</td>
+    </tr>
+    <tr>
+      <th scope="row">Reviews</th>
+      <td>What you write about the app on Google Play.</td>
+      <td>Replying and improving: Art.&nbsp;6(1)(f) GDPR, my interest in feedback</td>
+      <td>As long as they are on Google Play</td>
+    </tr>
+    <tr>
+      <th scope="row">Installations</th>
+      <td>Their number, as totals only.</td>
+      <td>Overview, no personal data</td>
+      <td>Not applicable</td>
+    </tr>
+  </tbody>
+</table>
+<p>You can switch off the sharing of diagnostics data in your device’s Google settings under “Usage &amp; diagnostics”.</p>
+
+<h2>10. When you write to me</h2>
+<p>The <a href="{{ url('privacy#contact') }}">privacy policy of the website, section&nbsp;4</a>, applies.</p>
+
+<h2>11. Security</h2>
+<p>The app’s data lies in the protected storage that Android sets up for each app. The connection to the watch is encrypted.</p>
+
+<h2>12. Keeping and deleting</h2>
+<p>Everything on your device stays until you delete it:</p>
+<ul>
+  <li>single playlists, favourites, music folders and imported presets: in the app,</li>
+  <li>everything, including the statistics: in Android’s settings under Apps &gt; OwnAmp &gt; Storage, or by uninstalling the app,</li>
+  <li>music you sent to the watch: in the app on the watch, or by uninstalling the app there.</li>
+</ul>
+<p>Your music files on the phone and in the watch’s music folder are not deleted by this. There is nothing from the app to delete on my side, because I receive nothing.</p>
+
+<h2>13. Children</h2>
+<p>The app collects no data, and none from children either.</p>
+
+<h2>14. Your rights</h2>
+<p>For data that I receive through Google Play or by e-mail, you have the right of access, correction, erasure, restriction and data portability (Art.&nbsp;15 to 20 GDPR). An e-mail to me is enough.</p>
+<p>You can complain to the Austrian Data Protection Authority (<span lang="de">Österreichische Datenschutzbehörde</span>), Barichgasse 40-42, 1030 Vienna, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://dsb.gv.at/">dsb.gv.at</a>, or to the authority in your EU country.</p>
+<h3>Your right to object</h3>
+<p><strong>Where I process data because of a legitimate interest, you can object at any time on grounds relating to your particular situation (Art.&nbsp;21 GDPR).</strong></p>
+
+<h2>15. Changes</h2>
+<p>When something about the app changes that concerns your data, I update this policy before the new version is released.</p>

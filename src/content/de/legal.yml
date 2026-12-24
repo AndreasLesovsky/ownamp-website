@@ -1,0 +1,16 @@
+# Titel der rechtlichen Seiten; der Text liegt im Ordner legal/.
+imprint:
+  title: "Impressum – OwnAmp"
+  heading: "Impressum"
+  short: "Impressum"
+  description: "Wer own-amp.app betreibt und den Musikplayer OwnAmp entwickelt, mit Anschrift und Kontakt."
+privacy:
+  title: "Datenschutzerklärung der Website"
+  heading: "Datenschutz\u00aderklärung der Website"
+  short: "Datenschutz"
+  description: "Welche Daten own-amp.app verarbeitet, wenn du die Seite besuchst oder mir schreibst: keine Cookies, kein Tracking, keine fremden Server."
+app-privacy:
+  title: "Datenschutzerklärung der App OwnAmp"
+  heading: "Datenschutz\u00aderklärung der App OwnAmp"
+  short: "Datenschutz in der App"
+  description: "OwnAmp sammelt keine Daten und hat keine Internetberechtigung. Was auf Smartphone und Uhr bleibt und wozu die Berechtigungen dienen."

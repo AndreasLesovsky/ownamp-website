@@ -1,0 +1,59 @@
+{# Imprint (ECG section 5, MedienG section 25). Phone, trade and VAT ID appear as soon as config/legal.json has them.
+   legal.trade is free text and has to name the trade, the location of the licence, the trade authority and the chamber. #}
+<p>Information required by {% if legal.trade %}section&nbsp;5 of the Austrian E-Commerce Act (ECG), section&nbsp;63 of the Austrian Trade Act (GewO) and section&nbsp;25 of the Austrian Media Act (MedienG){% else %}section&nbsp;5 of the Austrian E-Commerce Act (ECG) and section&nbsp;25 of the Austrian Media Act (MedienG){% endif %}</p>
+
+<h2>Who runs this website</h2>
+<address class="address">
+  {{ legal.name }}<br>
+  {{ legal.street }}<br>
+  {{ legal.city }}<br>
+  {{ legal.country[lang] }}
+</address>
+<p>I develop the OwnAmp app on my own and run this website.</p>
+
+<h2>Contact</h2>
+<dl>
+  <dt>E-mail</dt>
+  <dd><a href="mailto:{{ legal.email }}">{{ legal.email }}</a></dd>
+  {% if legal.phone %}
+  <dt>Phone</dt>
+  <dd><a href="tel:{{ legal.phone | replace(r/\(0\)|[^+\d]/g, '') }}">{{ legal.phone }}</a></dd>
+  {% endif %}
+  <dt>Form</dt>
+  <dd><a href="{{ url('home#contact') }}">Contact form on the home page</a></dd>
+</dl>
+
+<h2>Business</h2>
+<dl>
+  <dt>Line of business</dt>
+  <dd>Development and sale of software (apps)</dd>
+  {% if legal.trade %}
+  <dt>Trade</dt>
+  <dd>{{ legal.trade }}</dd>
+  <dt>Applicable rules</dt>
+  <dd>Austrian Trade Act 1994 (<span lang="de">Gewerbeordnung</span>), available in German in the <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10007517">Legal Information System of the Republic of Austria</a></dd>
+  {% endif %}
+  {% if legal.vat %}
+  <dt>VAT ID</dt>
+  <dd>{{ legal.vat }}</dd>
+  {% endif %}
+</dl>
+
+<h2>Disclosure under the Media Act</h2>
+<dl>
+  <dt>Media owner (<span lang="de">Medieninhaber</span>)</dt>
+  <dd>{{ legal.name }}, {{ legal.city }}</dd>
+  <dt>Line of business</dt>
+  <dd>Development and sale of software (apps)</dd>
+  <dt>Editorial policy (<span lang="de">grundlegende Richtung</span>)</dt>
+  <dd>Information about the OwnAmp app, how to use it, and listening to your own music files on Android and Wear OS</dd>
+</dl>
+
+<h2>Copyright</h2>
+<p>© {{ year }} {{ legal.name }}. The app, its logo and the texts, pictures and animations on this website are protected by copyright. If you want to use any of it, please ask me first.</p>
+<p>The albums, artists and covers shown on this website were invented for it.</p>
+<p>The app and this website also contain free software and free fonts by other authors. The app shows all licences in its settings under “Licenses”. Those of the website are in the <a href="/licenses.txt">list of licences</a>.</p>
+
+<h2>Trademarks of other companies</h2>
+<p>Android, Android Auto, Google Play and Wear OS are trademarks of Google LLC. Bluetooth is a trademark of Bluetooth SIG, Inc. Other product and company names on this website may be trademarks of their owners.</p>
+<p>I use these names only to describe what the app works with, what it can be compared with and how it came about. None of these companies has commissioned the app or this website, and none endorses them.</p>
