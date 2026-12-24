@@ -32,6 +32,7 @@ export class MarkScene {
   #mark = new Group();
   #plates = [];
   #covers = []; // the seven plates of the finale
+  #heart = null; // the front one again, once it is platinum: the play symbol is cut through it
   #motion = null;
 
   async build(stage) {
@@ -48,7 +49,9 @@ export class MarkScene {
       mesh.frustumCulled = false;
       this.#covers.push(mesh);
     }
-    this.root.add(this.#mark, ...this.#covers);
+    this.#heart = new Mesh(front.geometry, platinumMaterial());
+    this.#heart.frustumCulled = false;
+    this.root.add(this.#mark, ...this.#covers, this.#heart);
     const { still } = stage.state;
     this.#motion = new DeckMotion(COUNT, { friction: 1.4, damping: 0.8, stiffness: 200 }, { index: still ? CENTER : 0, reduced: still });
   }
@@ -84,10 +87,11 @@ export class MarkScene {
     const finale = section === 'finale';
     this.#mark.visible = !finale;
     for (const mesh of this.#covers) mesh.visible = finale;
+    this.#heart.visible = false;
     return finale ? this.#fold(progress, state, stage) : this.#hero(progress, state, stage);
   }
 
-  /** progress 0: an open deck, 0.75: the closed mark. */
+  /** progress 0: an open deck, 0.7: seven platinum covers, 0.95: the mark. */
   #fold(progress, state, stage) {
     const { camera } = stage;
     const { portrait, pointer } = state;
@@ -121,8 +125,13 @@ export class MarkScene {
       uniforms.uDim.value = geometry.dim(d) * (1 - metal);
       uniforms.uRadius.value = lerp(CASE_RADIUS, MARK_RADIUS, fold);
       uniforms.uBevel.value = lerp(0.008, 0.016, fold);
-      uniforms.uSize.value.z = lerp(0.05, 0.085, fold);
-      uniforms.uPlay.value = steps ? 0 : smoothstep(progress, 0.62, 0.8);
+      uniforms.uSize.value.z = lerp(0.05, steps ? 0.085 : 0.1, fold);
+      if (steps || metal < 1) return;
+      mesh.visible = false;
+      this.#heart.visible = true;
+      this.#heart.position.copy(mesh.position);
+      this.#heart.rotation.copy(mesh.rotation);
+      this.#heart.material.uniforms.uPlay.value = smoothstep(progress, 0.7, 0.95);
     });
     shared.uFloorY.value = y0 - 0.512;
     shared.uMirrorReach.value = 0.5;

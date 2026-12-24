@@ -8,6 +8,7 @@ import { ThemesScene } from '../stage/scenes/themes.js';
 import { VisualizerScene } from '../stage/scenes/visualizer.js';
 import { WatchScene } from '../stage/scenes/watch.js';
 import { initDeck } from './deck.js';
+import { placeOf } from './travel.js';
 
 const root = document.documentElement;
 
@@ -65,10 +66,15 @@ function followFinale(stage) {
     const { left, top, width, height } = place.getBoundingClientRect();
     stage.setFrame('finale', { x: left, y: top, width, height });
   };
-  const closing = ScrollTrigger.create({ trigger: place, start: 'top bottom', end: 'bottom 60%' });
-  // The scene takes over with the first line of its section, or the one before would show up again behind it.
-  const follow = ({ isActive }) => { measure(); if (isActive) stage.setProgress('finale', closing.progress); };
-  ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: follow, onToggle: follow, onRefresh: measure });
+  let section = null;
+  let closing = null;
+  // The scene takes over with the first line of its section, or the one before would show up again behind it. Both
+  // triggers report, because ScrollTrigger updates them one after the other.
+  const follow = () => { measure(); if (section?.isActive && closing) stage.setProgress('finale', closing.progress); };
+  section = ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: follow, onToggle: follow, onRefresh: measure });
+  // The mark is complete where the call to action ends, at the latest.
+  const end = () => Math.min(place.getBoundingClientRect().bottom + scrollY - innerHeight * 0.6, placeOf(place.closest('.contact')));
+  closing = ScrollTrigger.create({ trigger: place, start: 'top bottom', end, onUpdate: follow, onToggle: follow });
   measure();
 }
 

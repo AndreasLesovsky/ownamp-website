@@ -53,7 +53,7 @@ export function initContactForm(form) {
       // covers what it says.
       const wide = matchMedia('(width >= 1100px)').matches;
       const title = document.getElementById('contact-title');
-      travelTo(wide ? form.closest('section') : title.parentElement);
+      travelTo(form.closest('section'));
       (wide ? field('email') : title).focus({ preventScroll: true });
     }
   };

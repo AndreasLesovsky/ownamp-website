@@ -1,7 +1,7 @@
 // Materials of the stage. Each is one small shader; none of three's lit materials is used.
 import { DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three';
 import { groundGlsl, placeGlsl, shared, showGlsl, studioGlsl } from './shaders.js';
-import { CASE_RADIUS, MARK_RADIUS, PLAY, plateGlsl } from './geometry.js';
+import { CASE_RADIUS, MARK_RADIUS, PLAY_CENTRE, plateGlsl } from './geometry.js';
 
 const material = ({ uniforms = {}, vertex, fragment, ...options }) =>
   new ShaderMaterial({ uniforms: { ...shared, ...uniforms }, vertexShader: vertex, fragmentShader: fragment, side: DoubleSide, ...options });
@@ -35,13 +35,20 @@ vec3 metal(float soft) {
 }
 `;
 
-/** Solid platinum for shapes with ordinary vertices: the front cover of the mark. */
+/** Solid platinum for shapes with ordinary vertices: the front cover of the mark, whose cut opens with uPlay. */
 export const platinumMaterial = ({ tone = 1, pillow = [0.1, 0.46] } = {}) => material({
-  uniforms: { uPillow: { value: new Vector2(...pillow) }, uTone: { value: tone }, uPresence: { value: 1 } },
+  uniforms: { uPillow: { value: new Vector2(...pillow) }, uTone: { value: tone }, uPresence: { value: 1 }, uPlay: { value: 1 } },
   vertex: /* glsl */ `
     ${placeGlsl}
+    attribute float cut;
+    uniform float uPlay;
     varying vec3 vLocal, vNormalLocal; varying mat3 vTurn;
-    void main() { vLocal = position; vNormalLocal = normal; vTurn = mat3(modelMatrix); gl_Position = place(modelMatrix * vec4(position, 1.0)); }`,
+    void main() {
+      vec2 centre = vec2(${PLAY_CENTRE[0].toFixed(4)}, ${PLAY_CENTRE[1].toFixed(4)});
+      vec3 p = vec3(mix(position.xy, centre + (position.xy - centre) * uPlay, cut), position.z);
+      vLocal = p; vNormalLocal = normal; vTurn = mat3(modelMatrix);
+      gl_Position = place(modelMatrix * vec4(p, 1.0));
+    }`,
   fragment: /* glsl */ `
     ${groundGlsl} ${studioGlsl} ${showGlsl} ${metalGlsl}
     uniform float uTone, uPresence;
@@ -49,8 +56,8 @@ export const platinumMaterial = ({ tone = 1, pillow = [0.1, 0.46] } = {}) => mat
 });
 
 /**
- * A plate that is a record: cover in front, spine at the sides. uMetal turns it into platinum, uRadius
- * into a cover of the mark, uPlay cuts the play symbol, so a deck of covers can fold into the mark.
+ * A plate that is a record: cover in front, spine at the sides. uMetal turns it into platinum and uRadius into a
+ * cover of the mark, so a deck of covers can fold into the mark.
  */
 export const recordMaterial = ({ spine = 0 } = {}) => material({
   uniforms: {
@@ -63,7 +70,6 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
     uSpine: { value: spine },
     uReady: { value: 0 }, // fades the picture in when it has arrived
     uMetal: { value: 0 },
-    uPlay: { value: 0 },
     uDim: { value: 0 },
     uPresence: { value: 1 },
     uGloss: { value: 1 },
@@ -80,16 +86,10 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
   fragment: /* glsl */ `
     ${groundGlsl} ${studioGlsl} ${showGlsl} ${metalGlsl}
     uniform sampler2D uCover, uSpines;
-    uniform float uSpine, uReady, uMetal, uPlay, uDim, uPresence, uGloss, uRadius, uBevel;
+    uniform float uSpine, uReady, uMetal, uDim, uPresence, uGloss, uRadius, uBevel;
     uniform vec3 uSize;
     uniform vec2 uFrame;
     varying vec2 vFace;
-
-    float edge(vec2 p, vec2 a, vec2 b) { vec2 e = b - a; return (e.x * (p.y - a.y) - e.y * (p.x - a.x)) / length(e); }
-    // Distance to the play symbol, positive inside.
-    float play(vec2 p) {
-      return min(min(edge(p, vec2(${PLAY[2]}), vec2(${PLAY[1]})), edge(p, vec2(${PLAY[1]}), vec2(${PLAY[0]}))), edge(p, vec2(${PLAY[0]}), vec2(${PLAY[2]})));
-    }
 
     void main() {
       vec3 n = normalize(vNormalLocal);
@@ -103,15 +103,8 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
       front = max(front, thin);
       float side = smoothstep(0.6, 0.95, abs(n.x)) * (1.0 - thin);
 
-      float cut = 0.0;
-      if (uPlay > 0.0) {
-        float d = play(p / max(uPlay, 0.001)) * uPlay;
-        if (d > 0.0) discard;
-        cut = smoothstep(-0.014, 0.0, d);
-      }
-
       vec3 light = metal(0.004);
-      vec3 platinum = developed(light * ${platinumGlsl} * (1.0 - 0.75 * cut * step(0.0, p.y)) + cut * step(p.y, 0.0) * 0.7);
+      vec3 platinum = developed(light * ${platinumGlsl});
 
       // The case around the picture: black acrylic in the black finish, clear and bright in the silver one.
       vec3 acrylic = mix(vec3(0.035), vec3(0.62), uFinish);

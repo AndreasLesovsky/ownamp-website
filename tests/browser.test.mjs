@@ -130,7 +130,8 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
   test('a link in the menu travels to its section, and the visitor can stop it', () => visit('/', {}, async (page) => {
     await stage(page);
     const place = () => page.evaluate(() => scrollY);
-    const target = await page.evaluate(() => { const section = document.getElementById('watch'); return section.offsetTop - parseFloat(getComputedStyle(section).scrollMarginTop); });
+    // The ride ends where an ordinary jump would.
+    const target = await page.evaluate(() => { document.getElementById('watch').scrollIntoView(); const y = scrollY; scrollTo(0, 0); return y; });
     await page.locator('.navbar-nav a[href$="#watch"]').click();
     await page.waitForTimeout(1000);
     const halfway = await place();

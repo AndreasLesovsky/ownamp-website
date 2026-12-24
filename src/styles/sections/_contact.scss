@@ -3,6 +3,7 @@
   .contact {
     position: relative;
     padding-block: var(--amp-space);
+    scroll-margin-top: calc(-1 * var(--amp-space)); // its headline comes to rest below the header
 
     > .container {
       display: grid;
@@ -11,7 +12,7 @@
       @media (width >= 1100px) { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); grid-template-rows: auto minmax(0, 1fr); }
     }
 
-    @media (width < 1100px) { padding-top: 2rem; }
+    @media (width < 1100px) { padding-top: 2rem; scroll-margin-top: -3.5rem; } // here the mark does
   }
 
   // The place of the mark that the last covers fold into; the stage reads this box.
@@ -25,7 +26,7 @@
     @media (width < 1100px) { order: -1; margin-inline: calc(-1 * var(--amp-edge)); }
   }
 
-  .contact-head { scroll-margin-top: calc(var(--amp-header) + 1.5rem); .section-title:focus { outline: none; } }
+  .contact-head .section-title:focus { outline: none; }
 
   .contact-form { @media (width >= 1100px) { grid-row: 1 / 3; grid-column: 2; } }
 

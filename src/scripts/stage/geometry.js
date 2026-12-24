@@ -7,6 +7,7 @@ export const CASE_RADIUS = 0.018;
 
 /** The play symbol of the mark, in cover edges from the cover's centre. */
 export const PLAY = [[-0.1472, 0.2394], [0.266, 0], [-0.1472, -0.2394]];
+export const PLAY_CENTRE = [-0.0095, 0];
 
 /**
  * Outline of a convex polygon with round corners, counter-clockwise. Every point knows the centre of its arc and
@@ -31,19 +32,22 @@ function roundOutline(corners, segments) {
 /**
  * The front cover of the mark: a thick plate with the play symbol cut through it. The outer edge is one round
  * radius, the cut has one flat chamfer, both with exact normals: an extruded shape would show every facet.
+ * `cut` is 1 at every point of the cut; the material can close it towards PLAY_CENTRE.
  */
 export function markFrontGeometry({ depth = 0.1, radius = 0.016, chamfer = 0.013, playRadius = 0.02 } = {}) {
   const position = [];
   const normal = [];
+  const cut = [];
   const index = [];
   // `reach` is the radius of the round corners: the outline grows and shrinks with it.
   const at = (point, home, reach) => [0, 1].map((axis) => point.corner[axis] + point.inset[axis] * home + point.direction[axis] * reach);
-  const strip = (outline, home, rows) => {
+  const strip = (outline, home, rows, inside = 0) => {
     const start = position.length / 3;
     for (const [reach, z, across, along] of rows) {
       for (const point of outline) {
         position.push(...at(point, home, reach), z);
         normal.push(point.direction[0] * across, point.direction[1] * across, along);
+        cut.push(inside);
       }
     }
     const n = outline.length;
@@ -65,24 +69,26 @@ export function markFrontGeometry({ depth = 0.1, radius = 0.016, chamfer = 0.013
 
   // Into the cut: the chamfer, then the wall. The material lies outside, so the normals point inwards.
   const slope = Math.SQRT1_2;
-  strip(play, playRadius, [[playRadius + chamfer, half, -slope, slope], [playRadius, half - chamfer, -slope, slope]]);
-  strip(play, playRadius, [[playRadius, half - chamfer, -1, 0], [playRadius, chamfer - half, -1, 0]]);
-  strip(play, playRadius, [[playRadius, chamfer - half, -slope, -slope], [playRadius + chamfer, -half, -slope, -slope]]);
+  strip(play, playRadius, [[playRadius + chamfer, half, -slope, slope], [playRadius, half - chamfer, -slope, slope]], 1);
+  strip(play, playRadius, [[playRadius, half - chamfer, -1, 0], [playRadius, chamfer - half, -1, 0]], 1);
+  strip(play, playRadius, [[playRadius, chamfer - half, -slope, -slope], [playRadius + chamfer, -half, -slope, -slope]], 1);
 
   for (const side of [1, -1]) {
     const start = position.length / 3;
     const rim = plate.map((point) => new Vector2(...at(point, MARK_RADIUS, MARK_RADIUS - radius)));
     const hole = play.map((point) => new Vector2(...at(point, playRadius, playRadius + chamfer))).reverse();
-    for (const { x, y } of [...rim, ...hole]) {
+    [...rim, ...hole].forEach(({ x, y }, i) => {
       position.push(x, y, side * half);
       normal.push(0, 0, side);
-    }
+      cut.push(i < rim.length ? 0 : 1);
+    });
     for (const face of ShapeUtils.triangulateShape(rim, [hole])) index.push(...face.map((i) => start + i));
   }
 
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(new Float32Array(position), 3));
   geometry.setAttribute('normal', new BufferAttribute(new Float32Array(normal), 3));
+  geometry.setAttribute('cut', new BufferAttribute(new Float32Array(cut), 1));
   geometry.setIndex(index);
   return geometry;
 }
