@@ -94,10 +94,14 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
     void main() {
       vec3 n = normalize(vNormalLocal);
       vec2 p = vFace - 0.5;
-      // Where the round edge is thinner than a pixel or two it belongs to the picture, or it would look dashed.
-      float pixels = uBevel / max(length(vec2(dFdx(vFace.x), dFdy(vFace.x))), 1e-5);
-      float front = max(smoothstep(0.6, 0.95, n.z), (1.0 - smoothstep(1.0, 2.5, pixels)) * smoothstep(0.02, 0.1, n.z));
-      float side = smoothstep(0.6, 0.95, abs(n.x));
+      float front = smoothstep(0.6, 0.95, n.z);
+      // Where the round edge or a side is thinner than a pixel or two it belongs to the picture, or it would look
+      // like a dashed line around it.
+      float edgePixels = uBevel / max(length(vec2(dFdx(vFace.x), dFdy(vFace.x))), 1e-5);
+      float sidePixels = uSize.z / max(length(vec2(dFdx(vLocal.z), dFdy(vLocal.z))), 1e-5);
+      float thin = max((1.0 - smoothstep(1.0, 2.5, edgePixels)) * smoothstep(0.02, 0.1, n.z), (1.0 - smoothstep(1.0, 2.5, sidePixels)) * step(-0.5, n.z));
+      front = max(front, thin);
+      float side = smoothstep(0.6, 0.95, abs(n.x)) * (1.0 - thin);
 
       float cut = 0.0;
       if (uPlay > 0.0) {
@@ -118,12 +122,13 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
         float border = 0.5 - max(rim.x, rim.y);
         vec3 picture = mix(vec3(0.075, 0.077, 0.083), texture2D(uCover, vFace).rgb, uReady);
         vec3 r = reflect(viewDir(), normalize(vTurn * n));
-        float facing = pow(1.0 - abs(dot(viewDir(), normalize(vTurn * n))), 3.0);
+        float facing = pow(1.0 - abs(dot(viewDir(), normalize(vTurn * n))), 3.0) * (1.0 - thin * (1.0 - smoothstep(0.6, 0.95, n.z)));
         picture = picture * (1.0 - uDim) + developed(studio(r, 0.05)) * (0.02 + 0.22 * facing) * uGloss;
         // Broad highlight of the glass, as the app draws it over the artwork.
         picture += 0.055 * uGloss * (1.0 - smoothstep(0.0, 0.62, vFace.x + (1.0 - vFace.y))) * (1.0 - uDim);
         picture = mix(picture, vec3(0.045), step(border, uFrame.x + uFrame.y) * step(0.0001, uFrame.y));
-        picture = mix(picture, platinum, step(border, uFrame.x));
+        // Only where there is a frame: at its very edge a pixel may lie just outside of the cover.
+        picture = mix(picture, platinum, step(border, uFrame.x) * step(0.0001, uFrame.x));
         color = mix(color, picture, front);
         vec4 label = texture2D(uSpines, vec2((uSpine + 0.5 - vLocal.z / uSize.z * 0.9 * sign(n.x)) / 16.0, vFace.y));
         color = mix(color, label.rgb * (1.0 - 0.6 * uDim) + developed(light) * 0.07, side);
