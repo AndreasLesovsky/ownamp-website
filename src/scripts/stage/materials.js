@@ -284,6 +284,7 @@ export const visualMaterial = () => material({
     uMix: { value: 0 },
     uOpen: { value: 0 },
     uPower: { value: 0 },
+    uPresence: { value: 1 },
     uUnit: { value: 0.4 }, // edge of the front cover as a share of the window's height
     uCenter: { value: new Vector2(0.5, 0.42) },
   },
@@ -294,7 +295,7 @@ export const visualMaterial = () => material({
     ${groundGlsl}
     uniform sampler2D uFirst, uSecond;
     uniform vec2 uFirstFit, uSecondFit, uCenter;
-    uniform float uMix, uOpen, uPower, uUnit;
+    uniform float uMix, uOpen, uPower, uUnit, uPresence;
 
     float box_(vec2 p, vec2 half_, float r) { vec2 d = abs(p) - half_ + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
 
@@ -321,7 +322,8 @@ export const visualMaterial = () => material({
       }
       float pixel = 1.0 / uView.y;
       float inside = 1.0 - smoothstep(-pixel, pixel, nearest);
-      vec3 color = ground(gl_FragCoord.xy);
+      vec3 back = ground(gl_FragCoord.xy);
+      vec3 color = back;
       if (inside > 0.0) {
         float change = clamp(uMix * 1.7 - column * 0.1, 0.0, 1.0);
         change = change * change * (3.0 - 2.0 * change);
@@ -336,7 +338,7 @@ export const visualMaterial = () => material({
       float edge_ = smoothstep(uUnit * 0.02, 0.0, abs(nearest + uUnit * 0.004)) * (1.0 - smoothstep(0.7, 1.0, open));
       float sky = smoothstep(uCenter.y - uUnit * 0.02, uCenter.y + uUnit * 0.02, uv.y);
       color = mix(color, mix(vec3(0.42, 0.44, 0.47), vec3(0.95, 0.96, 0.98), sky) * mix(1.0, 0.62, uFinish), edge_ * 0.9);
-      gl_FragColor = vec4(color, 1.0);
+      gl_FragColor = vec4(mix(back, color, uPresence), 1.0);
     }`,
 });
 

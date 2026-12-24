@@ -1,5 +1,5 @@
 // The visualizer fills the window through the seven openings of the mark, changes its picture column by
-// column, and closes into the mark again.
+// column, closes into the mark again and leaves the stage to the next section.
 import { Group, LinearFilter, MathUtils, Mesh, NoColorSpace, PlaneGeometry, VideoTexture } from 'three';
 import { visualMaterial } from '../materials.js';
 import { shared } from '../shaders.js';
@@ -7,7 +7,7 @@ import { shared } from '../shaders.js';
 const { lerp, smoothstep, clamp } = MathUtils;
 
 /** When each picture takes over; choreography.js shows the names at the same places. */
-export const PICTURE_STARTS = [0, 0.36, 0.48, 0.6, 0.72];
+export const PICTURE_STARTS = [0, 0.34, 0.445, 0.55, 0.655];
 const CHANGE = 0.035;
 
 export class VisualizerScene {
@@ -67,7 +67,7 @@ export class VisualizerScene {
     let loading = false;
     this.#clips.forEach((clip) => {
       if (!clip) return;
-      const wanted = (clip === first || clip === second) && !this.paused && progress < 0.995;
+      const wanted = (clip === first || clip === second) && !this.paused && progress < 0.93;
       if (wanted && clip.video.paused) clip.video.play().catch(() => {});
       if (!wanted && !clip.video.paused) clip.video.pause();
       if (clip.video.readyState >= 2 && clip.ready < 1) {
@@ -87,12 +87,13 @@ export class VisualizerScene {
     uniforms.uMix.value = second ? change : 0;
     uniforms.uPower.value = first?.ready ?? 0;
 
-    const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.8, 0.95));
+    const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.75, 0.87));
     uniforms.uOpen.value = open;
+    uniforms.uPresence.value = 1 - smoothstep(progress, 0.85, 0.92);
     // The mark at the beginning stands in the room below the headline.
     const room = 1 - (stage.frames.visualizer?.headline ?? 0) / state.height;
     const unit = lerp(0.46, 0.27, portrait) * lerp(clamp(aspect / 1.6, 0.7, 1), 1, portrait);
-    uniforms.uUnit.value = Math.min(unit, room * 0.72) * lerp(1, 0.86, smoothstep(progress, 0.85, 1));
+    uniforms.uUnit.value = Math.min(unit, room * 0.72) * lerp(1, 0.8, smoothstep(progress, 0.78, 0.92));
     uniforms.uCenter.value.set(0.5, Math.min(lerp(0.34, 0.33, portrait), room * 0.47));
 
     stage.camera.position.set(0, 0, 5);

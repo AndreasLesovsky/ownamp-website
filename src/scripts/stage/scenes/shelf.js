@@ -166,7 +166,7 @@ export class ShelfScene {
     }
     const geometry = this.#geometry;
     const position = this.motion.position;
-    const leave = smoothstep(deck, 0.62, 0.95);
+    const leave = smoothstep(deck, 0.5, 0.8);
     let alive = false;
 
     for (const record of this.#records) {

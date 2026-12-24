@@ -61,9 +61,9 @@ function themes() {
 function visualizer() {
   const timeline = track($('.visualizer'));
   timeline.to('.visualizer-head', { autoAlpha: 0, y: -80, duration: 0.06 }, 0.12);
-  sequence(timeline, $$('.visualizer-preset'), [[0.24, 0.36], [0.36, 0.48], [0.48, 0.6], [0.6, 0.72], [0.72, 0.82]]);
-  timeline.fromTo('.visualizer-own', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { autoAlpha: 0, duration: 0.03 }, 0.74);
-  timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.2).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.78);
+  sequence(timeline, $$('.visualizer-preset'), [[0.24, 0.34], [0.34, 0.445], [0.445, 0.55], [0.55, 0.655], [0.655, 0.765]]);
+  timeline.fromTo('.visualizer-own', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { autoAlpha: 0, duration: 0.03 }, 0.7);
+  timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.2).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.74);
 }
 
 function watch() {

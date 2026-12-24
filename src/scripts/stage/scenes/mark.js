@@ -138,7 +138,8 @@ export class MarkScene {
   #hero(progress, state, stage) {
     const { camera } = stage;
     const { portrait, pointer } = state;
-    const turning = this.#motion.moving ? this.#motion.step(state.dt) : false;
+    // Whoever scrolls on during the entrance finds the play cover in front all the same.
+    const turning = this.#motion.moving ? this.#motion.step(state.dt * (1 + 30 * progress)) : false;
     const speed = Math.abs(this.#motion.velocity);
 
     const face = smoothstep(progress, 0.02, 0.44);
