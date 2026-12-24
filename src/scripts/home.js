@@ -82,14 +82,17 @@ function inPlace(change) {
   place?.scrollIntoView({ behavior: 'instant' });
 }
 
-// A phone held sideways or a page zoomed far in leaves too little height for scenes. The keyboard of a phone makes
-// the window low, too: nothing may jump while somebody is typing, so the page looks again afterwards.
+// A phone held sideways or a page zoomed far in leaves too little height for scenes, and whoever turns motion off in
+// the system wants none. The keyboard of a phone makes the window low, too: nothing may jump while somebody is typing,
+// so the page looks again afterwards.
 const low = matchMedia('(height < 380px)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const plain = () => low.matches || calm.matches;
 const typing = () => document.activeElement?.matches('textarea, input:not([type="radio"], [type="checkbox"], [type="range"])');
 function adapt() {
-  if ('scenes' in root.dataset && low.matches === (scenes !== null) && !typing()) inPlace(low.matches ? stop : start);
+  if ('scenes' in root.dataset && plain() === (scenes !== null) && !typing()) inPlace(plain() ? stop : start);
 }
-low.addEventListener('change', adapt);
+for (const query of [low, calm]) query.addEventListener('change', adapt);
 document.addEventListener('focusout', () => setTimeout(adapt, 600));
 
 // The scenes are as long as the window is high. After a turn or a resize the same address would be another place,

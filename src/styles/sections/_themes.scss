@@ -27,7 +27,7 @@
       margin: 0;
 
       // The device waits on the right.
-      @media (min-aspect-ratio: 1) { max-width: min(60rem, 60vw); }
+      @media (min-aspect-ratio: 1) { max-width: min(60rem, 60vw, 75vw - 17svh - 2 * var(--amp-edge)); }
     }
 
     .theme-list { display: contents; }
@@ -58,6 +58,8 @@
       margin: 0;
       font-size: clamp(1.0625rem, .9rem + .5vw, 1.3125rem);
       color: var(--fg-1);
+
+      @media (768px <= width < 1000px) { top: calc(var(--amp-header) + 6svh); } // above the name
 
       @media (width < 768px) {
         inset: auto var(--amp-edge) clamp(1.25rem, 4svh, 2.5rem);

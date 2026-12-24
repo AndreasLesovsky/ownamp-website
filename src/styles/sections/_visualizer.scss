@@ -74,5 +74,5 @@
     }
   }
 
-  .webgl .visualizer-preset img, .motion:not(.webgl) .visualizer-pause { display: none; }
+  .webgl .visualizer-preset img, .motion:not(.webgl) .visualizer-pause, .stills .visualizer-pause { display: none; }
 }

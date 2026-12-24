@@ -194,6 +194,14 @@ export class DeckDisplay {
 
   get texture() { return this.target.texture; }
 
+  /** Compiles the shaders ahead: the first drawing must not hold up the scrolling. */
+  async prepare(renderer) {
+    renderer.setRenderTarget(this.target); // a program depends on where it draws
+    const compiled = renderer.compileAsync(this.#scene, this.#camera);
+    renderer.setRenderTarget(null);
+    await compiled;
+  }
+
   /** The screenshots of the interface; the watch has only a black one. */
   setInterface(black, silver = black) {
     this.#interface.material.uniforms.uBlack.value = black;

@@ -24,6 +24,9 @@ export function travelTo(element) {
   else gsap.to(window, { scrollTo: { y, autoKill: true }, duration: Math.min(0.7 + 0.32 * Math.sqrt(windows), 2.6), ease: 'power2.inOut' });
 }
 
+// The plugin itself notices only steps of more than 7 pixels; a finger, a trackpad or an arrow key moves less.
+for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(type, () => gsap.killTweensOf(window), { passive: true });
+
 /** Lets every link to a place on this page travel there. */
 export function initTravel() {
   const follow = (event) => {

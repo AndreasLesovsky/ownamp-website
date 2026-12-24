@@ -138,14 +138,43 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     assert.ok(halfway > 200 && halfway < target - 200, `${halfway} on the way to ${target}`);
     await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, target);
     assert.deepEqual(await page.evaluate(() => [location.hash, document.activeElement.id]), ['#watch', 'watch']);
-    await page.locator('.navbar-nav a[href$="#coverdeck"]').click();
-    await page.waitForTimeout(400);
+    // The wheel stops a ride, and so does a key, however busy the machine is.
     await page.mouse.move(600, 500);
-    await page.mouse.wheel(0, 200);
-    await page.waitForTimeout(200);
-    const stopped = await place();
-    await page.waitForTimeout(500);
-    assert.ok(Math.abs(await place() - stopped) < 2, 'the ride went on');
+    for (const interrupt of [() => page.mouse.wheel(0, 200), () => page.keyboard.press('ArrowDown')]) {
+      await page.evaluate(() => document.querySelector('.navbar-nav a[href$="#coverdeck"]').click());
+      await page.waitForTimeout(400);
+      await interrupt();
+      await page.evaluate(async () => { for (let calm = 0, y = -1; calm < 20; calm = y === scrollY ? calm + 1 : 0) { y = scrollY; await new Promise(requestAnimationFrame); } });
+      const deck = await page.evaluate(() => document.getElementById('coverdeck').offsetTop);
+      assert.ok(await place() > deck + 2000, `the ride went on to ${await place()}`);
+    }
+  }));
+
+  test('the mark is complete when the stage comes late', () => {
+    const late = (page) => page.route('**/journey.*.js', async (route) => { await new Promise((resolve) => { setTimeout(resolve, 3500); }); await route.continue(); });
+    return visit('/', { prepare: late }, async (page) => {
+      const picture = async () => sharp(await page.locator('.hero-mark').screenshot()).resize(120, 80, { fit: 'fill' }).greyscale().raw().toBuffer();
+      await page.waitForSelector('html.slow', { state: 'attached' });
+      await page.waitForTimeout(500);
+      const still = await picture();
+      await stage(page);
+      await page.waitForTimeout(1200);
+      const drawn = await picture();
+      const difference = still.reduce((sum, value, i) => sum + Math.abs(value - drawn[i]), 0) / still.length;
+      assert.ok(difference < 14, `the drawn mark differs from its still picture by ${difference.toFixed(1)}`);
+    });
+  });
+
+  test('no waiting text lies over a link', () => visit('/', { ...phone, viewport: { width: 390, height: 664 } }, async (page) => {
+    await stage(page);
+    for (const [id, share, links] of [['watch', 0.1, '.watch-guides a'], ['watch', 0.3, '.watch-guides a'], ['coverdeck', 0.2, '.deck-more a']]) {
+      await go(page, id, share);
+      const covered = await page.evaluate((selector) => [...document.querySelectorAll(selector)].filter((link) => {
+        const { left, top, width, height } = link.getBoundingClientRect();
+        return ![0.1, 0.5, 0.9].every((part) => link.contains(document.elementFromPoint(left + width * part, top + height / 2)));
+      }).map((link) => link.textContent.trim()), links);
+      assert.deepEqual(covered, []);
+    }
   }));
 
   test('with reduced motion a link jumps', () => visit('/', calm, async (page) => {

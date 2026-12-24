@@ -31,7 +31,7 @@
       inset: calc(var(--amp-header) + clamp(1rem, 5svh, 3.5rem)) var(--amp-edge) auto;
 
       // The devices stand on the right.
-      @media (min-aspect-ratio: 1) { max-width: min(64rem, 57vw - 14svh - var(--amp-edge)); }
+      @media (min-aspect-ratio: 1) { max-width: min(64rem, 57vw - 14svh - var(--amp-edge), 66vw - 28svh - var(--amp-edge)); }
     }
 
     // All beats stand in one place, above the foot.
@@ -65,7 +65,8 @@
       @include sideways { grid-template-columns: minmax(0, 42vw); }
     }
 
-    .watch-foot { grid-row: 3; @media (min-aspect-ratio: 1) { max-width: calc(57vw - 14svh - var(--amp-edge) - 1.25rem); } }
+    // Above the texts that wait for their turn: transparent as they are, they would take the clicks.
+    .watch-foot { position: relative; z-index: 1; grid-row: 3; @media (min-aspect-ratio: 1) { max-width: calc(57vw - 14svh - var(--amp-edge) - 1.25rem); } }
 
     @include sideways { .watch-foot { display: none; } }
 

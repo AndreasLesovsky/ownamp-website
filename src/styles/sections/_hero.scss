@@ -97,7 +97,7 @@ $low: '(height < 860px)';
     }
 
     // While the 3D stage is on its way the place stays empty, for 2.5 seconds at most.
-    .motion:not(.slow) & img, .webgl & img { display: none; }
+    :root.motion:not(.slow) & img, :root.webgl & img { display: none; }
   }
 
   .hero-mark-dark { display: none; @include black { display: block; } }

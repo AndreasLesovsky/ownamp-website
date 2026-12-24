@@ -47,7 +47,7 @@ export class WatchScene {
     this.files = this.travellers.reduce((sum, { tracks }) => sum + tracks, 0);
   }
 
-  async build() {
+  async build(stage) {
     this.phone = new Mesh(plateGeometry(10, 3), phoneMaterial());
     this.phone.frustumCulled = false;
     this.face = watchFaceMaterial();
@@ -69,6 +69,7 @@ export class WatchScene {
       this.#flying.push(mesh);
     }
     this.root.add(this.phone, this.watch, ...this.#flying);
+    for (const deck of [this.phoneDeck, this.watchDeck]) await deck.prepare(stage.renderer);
   }
 
   async load(renderer, silver) {

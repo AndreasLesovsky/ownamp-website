@@ -35,7 +35,7 @@ export class MarkScene {
   #heart = null; // the front one again, once it is platinum: the play symbol is cut through it
   #motion = null;
 
-  async build(stage) {
+  async build() {
     const front = new Mesh(markFrontGeometry(), platinumMaterial());
     const shape = plateGeometry();
     for (let i = 0; i < COUNT; i++) {
@@ -52,8 +52,7 @@ export class MarkScene {
     this.#heart = new Mesh(front.geometry, platinumMaterial());
     this.#heart.frustumCulled = false;
     this.root.add(this.#mark, ...this.#covers, this.#heart);
-    const { still } = stage.state;
-    this.#motion = new DeckMotion(COUNT, { friction: 1.4, damping: 0.8, stiffness: 200 }, { index: still ? CENTER : 0, reduced: still });
+    this.#motion = new DeckMotion(COUNT, { friction: 1.4, damping: 0.8, stiffness: 200 }, { index: CENTER });
   }
 
   /** The entrance: a flick that ends on the play cover. */

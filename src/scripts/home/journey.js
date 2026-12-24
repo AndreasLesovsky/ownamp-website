@@ -169,7 +169,7 @@ async function addThemes(stage, looks) {
 async function addVisualizer(stage) {
   await near('.visualizer');
   const clips = [...document.querySelectorAll('[data-clip]')].map(({ dataset }) => JSON.parse(dataset.clip));
-  const scene = new VisualizerScene(clips);
+  const scene = new VisualizerScene(clips, { onPlay: (playing) => root.classList.toggle('stills', !playing) });
   await stage.add('visualizer', scene);
   ScrollTrigger.create({ trigger: '.visualizer', start: 'top bottom', end: 'bottom top', onLeave: () => scene.rest(), onLeaveBack: () => scene.rest() });
 

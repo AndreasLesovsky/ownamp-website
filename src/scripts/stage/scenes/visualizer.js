@@ -20,8 +20,9 @@ export class VisualizerScene {
   #last = 0;
   #there = 0; // 0 while somebody rushes past and no clip has been requested
 
-  /** `clips`: [{ wide, tall }], per picture the addresses of the videos and of their first pictures: { video, first }. */
-  constructor(clips) { this.clips = clips; }
+  /** `clips`: [{ wide, tall }], per picture the addresses of the videos and of their first pictures: { video, first }.
+   * `onPlay` hears whether the browser plays them: one that saves energy may refuse. */
+  constructor(clips, { onPlay = () => {} } = {}) { Object.assign(this, { clips, onPlay }); }
 
   async build() {
     this.quad = new Mesh(new PlaneGeometry(2, 2), visualMaterial());
@@ -85,7 +86,7 @@ export class VisualizerScene {
     this.#clips.forEach((clip) => {
       if (!clip) return;
       const wanted = (clip === first || clip === second) && !this.paused && progress < 0.87;
-      if (wanted && clip.video.paused) clip.video.play().catch(() => {});
+      if (wanted && clip.video.paused) clip.video.play().then(() => this.onPlay(true), ({ name }) => { if (name !== 'AbortError') this.onPlay(false); });
       if (!wanted && !clip.video.paused) clip.video.pause();
       if ((clip.video.readyState >= 2 || clip.still) && clip.ready < 1) {
         clip.ready = Math.min(1, clip.ready + state.dt * 2.5);

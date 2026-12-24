@@ -90,7 +90,7 @@ export class ThemesScene {
     camera.setViewOffset(state.width, state.height, 0, -(foot - natural + lerp(0.62, 0, enter) - leave * 0.55) * state.height, state.width, state.height);
     phone.material.uniforms.uPresence.value = smoothstep(progress, 0.005, 0.07);
     // On a wide window it makes room for the headline first.
-    const aside = (1 - smoothstep(progress, 0.1, 0.195)) * (1 - portrait);
+    const aside = (1 - smoothstep(progress, 0.1, 0.195)) * Number(state.aspect >= 1);
     phone.position.set(aside * tangent * distance * state.aspect * 0.5, 0, 0);
 
     // Until its picture has arrived, a theme shows the one of the other finish, and then changes as softly as the room.
