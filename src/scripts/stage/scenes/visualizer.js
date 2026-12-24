@@ -8,7 +8,7 @@ import { loadTexture } from '../textures.js';
 const { lerp, smoothstep, clamp } = MathUtils;
 
 /** When each picture takes over; choreography.js shows the names at the same places. */
-export const PICTURE_STARTS = [0, 0.34, 0.445, 0.55, 0.655];
+const PICTURE_STARTS = [0, 0.34, 0.445, 0.55, 0.655];
 const CHANGE = 0.035;
 
 export class VisualizerScene {

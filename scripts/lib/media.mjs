@@ -13,7 +13,9 @@ const cacheFolder = path.join(cache, 'media');
 // format of social networks.
 const rules = [
   { match: /^covers\//, widths: [160, 320, 640], quality: 58, texture: [512, 768] },
-  { match: /^screens\//, widths: [270, 405, 540, 810, 1080], quality: 56, texture: [720] },
+  { match: /^screens\/nano-light-deck-/, widths: [], texture: [720] }, // only on the phone of the stage
+  { match: /^screens\/(nano-dark-deck|\w+-(dark|light)-player)-\w\w\./, widths: [270, 405, 540, 810, 1080], quality: 56, texture: [720] },
+  { match: /^screens\//, widths: [270, 405, 540, 810, 1080], quality: 56 },
   { match: /^watch\/interface/, widths: [], texture: [900] },
   { match: /^watch\//, widths: [240, 498], quality: 62 },
   { match: /^posters\//, widths: [], texture: [960] },

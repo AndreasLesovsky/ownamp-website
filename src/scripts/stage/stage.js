@@ -31,7 +31,7 @@ export class Stage {
   camera = new PerspectiveCamera(20, 1, 0.05, 120);
   // Everything a scene may read. Values that change by a switch glide to their goal.
   state = {
-    time: 0, dt: 0, width: 1, height: 1, aspect: 1, portrait: 0, small: false,
+    dt: 0, width: 1, height: 1, aspect: 1, portrait: 0, small: false,
     pointer: new Vector2(), look: { ...looks.hifi }, lookName: 'hifi', finish: 0,
   };
   // Places the layout keeps free for an object, in CSS pixels of the window: { x, y, width, height }.
@@ -269,7 +269,6 @@ export class Stage {
     const { section } = this.#shown;
     const scene = this.#sceneOf(section);
     state.dt = dt;
-    state.time += dt;
     shared.uShade.value = 0;
     camera.clearViewOffset();
 

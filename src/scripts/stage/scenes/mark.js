@@ -57,7 +57,6 @@ export class MarkScene {
 
   /** The entrance: a flick that ends on the play cover. */
   enter() {
-    if (this.#motion.reduced) return;
     this.#motion.position = -4;
     this.#motion.goTo(CENTER, 27);
   }

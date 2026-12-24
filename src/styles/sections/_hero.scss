@@ -221,7 +221,7 @@ $low: '(height < 53.75em)';
 
   @include sideways {
     .hero-title { font-size: min(11.5vw, 16.5svh); }
-    .hero-promise, .hero-panel .selector { display: none; }
+    .hero-promise, .hero-panel :is(.selector, .glass) { display: none; }
     .hero-mark { top: 15svh; width: min(56vw, 104svh); }
     .hero-panel { display: block; padding: 0; background: none; box-shadow: none; }
   }

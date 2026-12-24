@@ -61,7 +61,6 @@ export class ShelfScene {
     rim.rotation.x = Math.PI / 2;
     this.#disc.add(face, rim);
     this.root.add(this.#disc);
-    this.root.position.z = 0;
   }
 
   /** Loads the covers four at a time, the visible ones first. One that fails stays a dark record. */

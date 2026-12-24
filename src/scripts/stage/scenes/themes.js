@@ -11,11 +11,11 @@ const RADIANS = Math.PI / 180;
 const TURN = Math.PI * 2;
 
 /** When each theme takes over, in progress of the section; choreography.js shows the texts at the same places. */
-export const THEME_STARTS = [0, 0.32, 0.48, 0.64];
+const THEME_STARTS = [0, 0.32, 0.48, 0.64];
 const LAST = 0.82;
 const HALF_TURN = 0.045;
 
-export const themeAt = (progress) => THEME_STARTS.reduce((found, start, i) => (progress >= start ? i : found), 0);
+const themeAt = (progress) => THEME_STARTS.reduce((found, start, i) => (progress >= start ? i : found), 0);
 
 export class ThemesScene {
   root = new Group();
