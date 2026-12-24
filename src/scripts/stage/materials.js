@@ -386,22 +386,3 @@ export const watchFaceMaterial = () => material({
       show(vec3(0.004) + screen + developed(studio(reflect(view, up), 0.004)) * (0.02 + 0.45 * rim), uPresence);
     }`,
 });
-
-/** Matt band of the watch. */
-export const strapMaterial = () => material({
-  uniforms: {},
-  vertex: /* glsl */ `
-    ${placeGlsl}
-    varying vec3 vNormalWorld; varying vec2 vUv;
-    void main() { vUv = uv; vNormalWorld = mat3(modelMatrix) * normal; gl_Position = place(modelMatrix * vec4(position, 1.0)); }`,
-  fragment: /* glsl */ `
-    ${groundGlsl} ${studioGlsl} ${showGlsl}
-    varying vec3 vNormalWorld; varying vec2 vUv;
-    void main() {
-      vec3 n = normalize(gl_FrontFacing ? vNormalWorld : -vNormalWorld);
-      vec3 view = viewDir();
-      float light = 0.35 + 0.65 * max(0.0, dot(n, normalize(vec3(-0.3, 0.8, 0.6))));
-      vec3 c = mix(vec3(0.014, 0.0145, 0.016), vec3(0.05, 0.052, 0.056), uFinish) * light + vec3(min(studio(reflect(view, n), 0.12).g, 1.4)) * 0.008;
-      show(developed(c * 1.6), 1.0);
-    }`,
-});

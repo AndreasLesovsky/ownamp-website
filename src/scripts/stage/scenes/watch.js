@@ -26,7 +26,7 @@ const LAST = lands(COUNT - 1);
 // The phone goes, the watch comes to the front, the bezel turns back through the albums.
 const GO = [LAST + 0.008, LAST + 0.125];
 const TURN = [LAST + 0.11, LAST + 0.31];
-const CLICK = 15 * RADIANS; // the bezel moves one album per step, as on the watch
+const CLICK = 30 * RADIANS; // the bezel turns by an hour per album, so its lamp comes to rest on a full one
 
 const ease = (value, from, to) => smoothstep(value, from, to);
 
