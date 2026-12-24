@@ -38,7 +38,7 @@ $low: '(height < 860px)';
     }
 
     // Three lines and everything below them have to fit into the window.
-    @media #{$beside} { font-size: min(11.5vw, 18.6svh, (100svh - 31.5rem) / 2.54); }
+    @media #{$beside} { font-size: min(11.5vw, 18.6svh, (100svh - 33.5rem) / 2.54); }
     @media #{$beside} and #{$low} { font-size: clamp(4rem, (100svh - 26rem) / 2.54, min(11.5vw, 18.6svh)); }
   }
 

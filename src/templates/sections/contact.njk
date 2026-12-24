@@ -41,8 +41,10 @@
       {% endif %}
       <div class="form-field field-message">
         <label class="form-label" for="contact-message">{{ c.fields.message.label }}</label>
-        <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="4000" aria-describedby="contact-message-help contact-message-error"<?= $form->invalid('message') ?>><?= $form->value('message') ?></textarea>
+        <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="4000" aria-describedby="{% if not released %}contact-message-help {% endif %}contact-message-error"<?= $form->invalid('message') ?>><?= $form->value('message') ?></textarea>
+        {% if not released %}
         <p class="form-text" id="contact-message-help" data-only-beta>{{ c.fields.message.help_beta }}</p>
+        {% endif %}
         <p class="invalid-feedback" id="contact-message-error"><?= $form->error('message') ?></p>
       </div>
       <p class="contact-trap" aria-hidden="true"><label>{{ c.trap }}<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
