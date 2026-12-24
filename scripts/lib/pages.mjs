@@ -34,15 +34,19 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
     return entry;
   };
 
+  // A still in which a device shows texts of the app exists once per language.
+  const stillOf = (name, code) => (images[`stage/${name}-${code}-dark`] ? `${name}-${code}` : name);
+
   // Preview in social networks and in search results.
-  const previewOf = (id) => images[`stage/${stills[id]}-dark`]?.preview ?? assets['og.jpg'];
+  const previewOf = (id, code) => images[`stage/${stillOf(stills[id], code)}-dark`]?.preview ?? assets['og.jpg'];
 
   env.addFilter('absolute', (url) => (isExternal(url) ? url : new URL(url, site.origin).href));
   env.addFilter('srcset', (entry) => entry.variants.map(({ url, width }) => `${url} ${width}w`).join(', '));
   env.addFilter('json', (value) => new nunjucks.runtime.SafeString(JSON.stringify(value, null, 2).replaceAll('<', '\\u003c')));
   env.addFilter('assign', (value, extra) => ({ ...value, ...extra }));
   env.addFilter('isodate', (value) => new Date(value).toISOString().slice(0, 10));
-  env.addFilter('longdate', (value, code) => new Intl.DateTimeFormat(code, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(value)));
+  // Day and month stay on one line.
+  env.addFilter('longdate', (value, code) => new Intl.DateTimeFormat(code, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(value)).replace(' ', '\u00a0'));
   env.addFilter('fill', (text, values) => String(text).replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all));
   // Anchor ids from headings: "Gapless, explained" -> gapless-explained
   env.addFilter('anchor', (text) => String(text).toLowerCase().replace(/<[^>]+>/g, '').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
@@ -65,7 +69,8 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
       hasPage: (id) => Boolean(pageOf(id)?.slugs[code] !== undefined),
       path: pathOf(page.id, code),
       still: stills[page.id] ?? null,
-      preview: previewOf(page.id),
+      still_file: (name) => `stage/${stillOf(name, code)}`,
+      preview: previewOf(page.id, code),
       guides: pages.filter((entry) => entry.type === 'guide' && entry.versions[code]).map((entry) => ({ id: entry.id, url: pathOf(entry.id, code), still: stills[entry.id], ...entry.versions[code] })),
       alternates: site.languages.filter((entry) => page.slugs[entry.code] !== undefined).map((entry) => ({ ...entry, url: pathOf(page.id, entry.code) })),
       year: new Date().getFullYear(),

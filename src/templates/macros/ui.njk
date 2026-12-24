@@ -9,8 +9,8 @@
 
 {# A still from the 3D stage, in the finish of the page. #}
 {% macro still(name, alt, sizes) %}
-{{ picture('stage/' + name + '-dark', alt, sizes, 'only-dark') }}
-{{ picture('stage/' + name + '-light', alt, sizes, 'only-light') }}
+{{ picture(still_file(name) + '-dark', alt, sizes, 'only-dark') }}
+{{ picture(still_file(name) + '-light', alt, sizes, 'only-light') }}
 {%- endmacro %}
 
 {% macro guideCard(guide) %}

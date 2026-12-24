@@ -60,7 +60,11 @@ function story() {
 
 function deck() {
   // On its way up the headline crosses the covers, on their way out the controls do: both are transparent then.
-  gsap.fromTo('.deck-head', { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: '.deck', start: 'top 22%', end: 'top 3%', scrub } });
+  const head = $('.deck-head');
+  const view = $('.deck-view');
+  // So far below its place the headline is clear of the covers, which begin a little inside their area.
+  const clear = () => Math.max(view.offsetTop + view.offsetHeight * 0.08 - head.offsetTop - head.offsetHeight, 40);
+  gsap.fromTo(head, { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: '.deck', start: () => `top ${clear()}px`, end: 'top top', scrub: 0.2 } });
   track($('.deck'))
     .to(['.deck-controls', '.deck-hint'], { opacity: 0, duration: 0.06 }, 0.565)
     .set('.deck-controls', { pointerEvents: 'none' }, 0.625);

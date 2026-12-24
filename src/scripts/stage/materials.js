@@ -193,8 +193,8 @@ float lightAt(vec2 p) {
 export const PHONE = { width: 0.476, height: 1, depth: 0.046, border: 0.0125, screen: { width: 0.451, z: 0.023 } };
 
 /**
- * A phone: metal around, black glass in front, a dark back with the mark. The screen shows one of two
- * pictures; uMix wipes from the first to the second.
+ * A phone: metal around, black glass in front, a dark back with the mark. The screen shows a mixture of two
+ * pictures.
  */
 export const phoneMaterial = () => material({
   uniforms: {
@@ -244,9 +244,7 @@ export const phoneMaterial = () => material({
         vec2 uv = vPoint / (half_ * 2.0) + 0.5;
         // The status bar keeps clear of the round corners, as on a real phone.
         if (uv.y > 0.972) uv.x = (uv.x - 0.5) * 1.13 + 0.5;
-        vec3 first = texture2D(uFirst, uv).rgb;
-        vec3 second = texture2D(uSecond, uv).rgb;
-        vec3 screen = mix(first, second, smoothstep(0.0, 0.12, uMix * 1.12 - (1.0 - uv.y))) * uPower * lightAt(vPoint);
+        vec3 screen = mix(texture2D(uFirst, uv).rgb, texture2D(uSecond, uv).rgb, uMix) * uPower * lightAt(vPoint);
         float eye = length(vPoint - vec2(0.0, half_.y - 0.024));
         screen = mix(vec3(0.004), screen, smoothstep(0.0085, 0.0095, eye));
         vec3 glass = mix(screen, vec3(0.008), smoothstep(-0.0008, 0.0008, d));
@@ -314,7 +312,7 @@ export const visualMaterial = () => material({
     ${groundGlsl}
     uniform sampler2D uFirst, uSecond;
     uniform vec2 uFirstFit, uSecondFit, uCenter;
-    uniform float uMix, uOpen, uPower, uUnit, uPresence;
+    uniform float uMix, uOpen, uPower, uUnit, uPresence, uThere;
 
     float box_(vec2 p, vec2 half_, float r) { vec2 d = abs(p) - half_ + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
 
@@ -353,11 +351,12 @@ export const visualMaterial = () => material({
         picture *= 1.0 - 0.5 * open * (1.0 - smoothstep(0.0, 0.5, uv.y));
         color = mix(color, picture, inside);
       }
-      // Polished edge around the openings.
-      float edge_ = smoothstep(uUnit * 0.02, 0.0, abs(nearest + uUnit * 0.004)) * (1.0 - smoothstep(0.7, 1.0, open));
-      float sky = smoothstep(uCenter.y - uUnit * 0.02, uCenter.y + uUnit * 0.02, uv.y);
-      color = mix(color, mix(vec3(0.42, 0.44, 0.47), vec3(0.95, 0.96, 0.98), sky) * mix(1.0, 0.62, uFinish), edge_ * 0.9);
-      gl_FragColor = vec4(mix(back, color, uPresence), 1.0);
+      // Polished edge around the openings: one clean line, lit from above.
+      float line = max(uUnit * 0.0028, pixel);
+      float edge_ = (1.0 - smoothstep(line - pixel * 0.5, line + pixel, abs(nearest))) * (1.0 - smoothstep(0.7, 1.0, open));
+      float sky = smoothstep(uCenter.y - uUnit * 0.5, uCenter.y + uUnit * 0.5, uv.y);
+      color = mix(color, mix(vec3(0.5, 0.52, 0.55), vec3(0.95, 0.96, 0.98), sky) * mix(1.0, 0.62, uFinish), edge_);
+      gl_FragColor = vec4(mix(back, color, uPresence * uThere), 1.0);
     }`,
 });
 

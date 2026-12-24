@@ -15,6 +15,7 @@ export const shared = {
   uFloorY: { value: -0.5 },
   uEye: { value: null },
   uFinish: { value: 0 }, // 0 black, 1 silver
+  uThere: { value: 1 }, // how much of the scene is there, while one takes over from another
   uSweep: { value: 0 }, // turns the soft boxes around the stage
   uAccent: { value: null }, // colour of the look
   uAccentGain: { value: 0 },
@@ -114,7 +115,7 @@ vec4 place(vec4 world) {
 
 /** Fragment helpers: view direction (from the mirrored eye for reflections) and the final colour. */
 export const showGlsl = /* glsl */ `
-uniform float uMirror, uFloorY, uMirrorGain, uMirrorReach;
+uniform float uMirror, uFloorY, uMirrorGain, uMirrorReach, uThere;
 uniform vec3 uEye;
 varying vec3 vWorld;
 
@@ -129,6 +130,7 @@ vec3 developed(vec3 light) { return linearToOutputTexel(vec4(toneMapping(light),
 // Prints a colour as the visitor sees it; a reflection sinks into the floor with its height above it.
 // \`presence\` 0 is an object that has not come out of the dark (or the bright) of the room yet.
 void show(vec3 color, float presence) {
+  presence *= uThere;
   if (uMirror > 0.5) {
     float height = (vWorld.y - uFloorY) / uMirrorReach;
     if (height < 0.0) discard;

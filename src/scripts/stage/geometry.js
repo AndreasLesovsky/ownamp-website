@@ -4,6 +4,8 @@ import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from 'three';
 /** Corner radius of a cover in the mark (1.8 of 22, see app_icon.py of the app) and of a record case. */
 export const MARK_RADIUS = 1.8 / 22;
 export const CASE_RADIUS = 0.018;
+/** Room between two cases of the deck that pass the middle, and their thickness. */
+export const CASE = { gap: 0.075, depth: 0.075 };
 
 /** The play symbol of the mark, in cover edges from the cover's centre. */
 export const PLAY = [[-0.1472, 0.2394], [0.266, 0], [-0.1472, -0.2394]];

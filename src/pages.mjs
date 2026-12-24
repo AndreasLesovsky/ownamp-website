@@ -14,8 +14,8 @@ export const pages = [
 // Folder of the guides per language; a guide's own slug comes from its front matter.
 export const guideFolders = { en: 'guides', de: 'ratgeber' };
 
-// The still from the 3D stage that belongs to a page: src/media/stage/<name>-<dark|light>.webp, made by
-// scripts/stills.mjs. What it shows is described in guides.yml under `pictures`.
+// The still from the 3D stage that belongs to a page: src/media/stage/<name>-<dark|light>.webp, with the language
+// in between where a device shows texts of the app. Made by scripts/stills.mjs. What it shows is described in guides.yml under `pictures`.
 export const stills = {
   guides: 'shelf',
   'not-found': 'disc',

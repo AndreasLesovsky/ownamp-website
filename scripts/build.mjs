@@ -68,7 +68,7 @@ async function build() {
     icons, texts,
     entries: rendered.filter(({ page }) => page.index !== false).map(({ page, code }) => {
       const { title, description, updated } = page.versions?.[code] ?? page.meta(texts[code]);
-      return { code, title, description, url: render.pathOf(page.id, code), lastmod: updated ?? null, picture: render.previewOf(page.id) };
+      return { code, title, description, url: render.pathOf(page.id, code), lastmod: updated ?? null, picture: render.previewOf(page.id, code) };
     }),
   });
   await writeServer({ texts, legal });

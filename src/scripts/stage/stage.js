@@ -20,7 +20,9 @@ const lights = {
 };
 
 const MAX_PIXELS = { phone: 1.7e6, desk: 3.4e6 };
-const FADE_SECONDS = 1;
+const ROOM_SECONDS = 1; // one room gives way to the next
+const LEAVE_SECONDS = 0.16; // a scene that is cut short fades
+const ENTER_SECONDS = 0.3;
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
@@ -38,8 +40,10 @@ export class Stage {
   #groundScene = new Scene();
   #goal = { pointer: new Vector2(), look: { ...looks.hifi }, finish: 0, light: { ...lights.hifi }, mirror: 1 };
   #mirror = 1; // the reflections, 0 on a processor that cannot draw everything twice
+  #order = []; // the sections with a scene, from top to bottom
   #progress = new Map();
-  #active = null;
+  #active = null; // the section in the window
+  #shown = { section: null, there: 1 }; // the one whose scene is drawn, and how much of it is there
   #frameId = 0;
   #last = 0;
   #lost = false;
@@ -84,7 +88,10 @@ export class Stage {
       for (const { isIntersecting, target } of entries) this.#visible[isIntersecting ? 'add' : 'delete'](target);
       this.wake();
     });
-    document.querySelectorAll('[data-scene]').forEach((section) => windows.observe(section));
+    for (const section of document.querySelectorAll('[data-scene]')) {
+      this.#order.push(section.dataset.scene);
+      windows.observe(section);
+    }
     document.addEventListener('visibilitychange', () => this.wake());
     this.canvas.addEventListener('webglcontextlost', () => { this.#lost = true; this.canvas.dispatchEvent(new CustomEvent('stagelost')); });
     this.canvas.addEventListener('webglcontextrestored', () => {
@@ -108,17 +115,20 @@ export class Stage {
 
   /** `name` is the section in the window, `value` how much of it has been scrolled. */
   setProgress(name, value) {
-    const entry = this.#progress.get(name) ?? { value: null, goal: value };
+    const entry = this.#progress.get(name) ?? { value, goal: value };
     entry.goal = value;
-    entry.value ??= value;
     this.#progress.set(name, entry);
     if (this.#active !== name) {
-      // Sections meet without a gap: the old one ends where the new one begins.
-      if (this.#active !== null) entry.value = value;
+      // Sections meet without a gap: the old one goes on to its border.
+      if (this.#active !== null) this.#progress.get(this.#active).goal = this.#follows(name, this.#active) ? 1 : 0;
+      if (this.#shown.section !== name) entry.value = value;
       this.#active = name;
     }
     this.wake();
   }
+
+  /** Whether a section comes later in the page than another. */
+  #follows(name, other) { return this.#order.indexOf(name) > this.#order.indexOf(other); }
 
   setFrame(name, box) {
     this.frames[name] = box;
@@ -192,8 +202,9 @@ export class Stage {
     const dt = Math.min(elapsed / 1000 || 1 / 60, 0.05);
 
     const moving = this.#follow(dt);
-    const alive = this.draw(dt);
-    if (moving || alive) this.wake();
+    const changing = this.#handOver(elapsed / 1000 || dt, dt);
+    const alive = this.#draw(dt);
+    if (moving || changing || alive) this.wake();
     else {
       this.#last = 0;
       this.governor.pause();
@@ -222,10 +233,41 @@ export class Stage {
     return moving;
   }
 
-  /** Draws the active scene; returns whether it wants to go on moving. */
-  draw(dt) {
+  /**
+   * At its border a scene has left the stage, and the next one has not entered yet. Whoever scrolls faster than the
+   * stage can follow sees the old one fade first, instead of being cut off, and then the new one appear. Returns whether
+   * that is still going on. `seconds` is the time since the last picture: behind a section without a scene nothing is
+   * drawn, and the old one is long gone.
+   */
+  #handOver(seconds, dt) {
+    const shown = this.#shown;
+    const old = this.#sceneOf(shown.section);
+    const next = this.#sceneOf(this.#active);
+    if (shown.section !== this.#active) {
+      const first = shown.section === null;
+      const entry = this.#progress.get(first ? this.#active : shown.section);
+      // The shelf goes on from the story to the deck; it only has to arrive at the border.
+      const joined = old === next && Math.abs(this.#order.indexOf(shown.section) - this.#order.indexOf(this.#active)) === 1;
+      if (joined) entry.value = damp(entry.value, entry.goal, 24, dt);
+      else if (!first) shown.there = Math.max(0, shown.there - seconds / LEAVE_SECONDS);
+      if (first || !old || shown.there === 0 || Math.abs(entry.value - entry.goal) < 0.004) {
+        if (joined) this.#progress.get(this.#active).value = 1 - entry.goal;
+        else shown.there = first ? 1 : 0;
+        shown.section = this.#active;
+        old?.rest?.();
+      }
+    } else if (old) shown.there = Math.min(1, shown.there + dt / ENTER_SECONDS);
+    // A scene that is still being built appears as softly.
+    if (!next) shown.there = 0;
+    shared.uThere.value = MathUtils.smoothstep(shown.there, 0, 1);
+    return next !== null && (shown.there < 1 || shown.section !== this.#active);
+  }
+
+  /** Draws the scene; returns whether it wants to go on moving. */
+  #draw(dt) {
     const { renderer, camera, state } = this;
-    const scene = this.scenes.get(this.#sceneName());
+    const { section } = this.#shown;
+    const scene = this.#sceneOf(section);
     state.dt = dt;
     state.time += dt;
     shared.uShade.value = 0;
@@ -234,7 +276,7 @@ export class Stage {
     let alive = false;
     if (scene) {
       for (const other of this.scenes.values()) other.root.visible = other === scene;
-      alive = scene.update(this.#progress.get(this.#active)?.value ?? 0, state, this, this.#active) === true;
+      alive = scene.update(this.#progress.get(section).value, state, this, section) === true;
       alive = this.#blendRooms(dt) || alive;
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
@@ -262,8 +304,8 @@ export class Stage {
   #blendRooms(dt) {
     const room = this.#room;
     const { uSpot, uPool, uHorizon, uShade, uPast, uPastSpot, uPastPool, uPastFloor } = shared;
-    if (room.section !== this.#active) {
-      room.section = this.#active;
+    if (room.section !== this.#shown.section) {
+      room.section = this.#shown.section;
       if (room.seen) {
         // Whoever scrolls on during a change leaves a mixture of two rooms behind.
         room.past = room.left > 0 ? room.seen.map((value, i) => MathUtils.lerp(value, room.past[i], uPast.value)) : room.seen;
@@ -271,7 +313,7 @@ export class Stage {
       }
     }
     room.seen = [...uSpot.value.toArray(), ...uPool.value.toArray(), uHorizon.value, uShade.value];
-    room.left = Math.max(0, room.left - dt / FADE_SECONDS);
+    room.left = Math.max(0, room.left - dt / ROOM_SECONDS);
     uPast.value = MathUtils.smootherstep(room.left, 0, 1);
     if (room.left > 0) {
       uPastSpot.value.fromArray(room.past, 0);
@@ -282,9 +324,8 @@ export class Stage {
   }
 
   /** One scene may serve several sections: it lists them in `sections`. */
-  #sceneName() {
-    if (this.scenes.has(this.#active)) return this.#active;
-    for (const [name, scene] of this.scenes) if (scene.sections?.includes(this.#active)) return name;
+  #sceneOf(section) {
+    for (const scene of this.scenes.values()) if (scene.sections.includes(section)) return scene;
     return null;
   }
 

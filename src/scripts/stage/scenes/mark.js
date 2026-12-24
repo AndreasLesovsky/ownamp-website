@@ -7,7 +7,7 @@
 import { Group, MathUtils, Mesh } from 'three';
 import { DeckGeometry } from '../../deck/geometry.js';
 import { DeckMotion } from '../../deck/physics.js';
-import { CASE_RADIUS, MARK_RADIUS, markFrontGeometry, plateGeometry } from '../geometry.js';
+import { CASE, CASE_RADIUS, MARK_RADIUS, markFrontGeometry, plateGeometry } from '../geometry.js';
 import { markRecord, platinumMaterial, recordMaterial } from '../materials.js';
 import { shared } from '../shaders.js';
 
@@ -98,10 +98,12 @@ export class MarkScene {
     const box = stage.frames.finale;
     const fold = smoothstep(progress, 0.3, 0.72);
     const metal = smoothstep(progress, 0.42, 0.7);
-    const geometry = new DeckGeometry(state.look);
+    const geometry = new DeckGeometry(state.look, CASE);
 
     const tangent = Math.tan(10 * RADIANS);
-    const unit = Math.min(box.width / lerp(2.4, 2.1, portrait), box.height / 1.5);
+    // The open row is wider than the mark, so its covers are smaller. On a tall window it runs out of the picture.
+    const wide = lerp(lerp(2 * geometry.x(3) + 0.8, 2.7, portrait), lerp(2.4, 2.1, portrait), fold);
+    const unit = Math.min(box.width / wide, box.height / 1.5);
     const distance = state.height / (2 * tangent * unit);
     camera.fov = 20;
     camera.position.set(0, 0.16, distance);
@@ -113,8 +115,7 @@ export class MarkScene {
       const steps = Math.abs(d);
       const sign = Math.sign(d);
       const closed = -sign * (90 + Math.atan((x0 + PLACES[steps] * sign) * sign / distance) / RADIANS - 1.2) * RADIANS;
-      const deckX = geometry.x(d) * 0.86;
-      mesh.position.set(x0 + lerp(deckX, sign * PLACES[steps], fold), y0, -0.02 * steps);
+      mesh.position.set(x0 + lerp(geometry.x(d), sign * PLACES[steps], fold), y0, -0.02 * steps);
       mesh.rotation.set(0, steps ? lerp(geometry.turn(d), closed, fold) : pointer.x * 0.12, 0);
       mesh.scale.setScalar(lerp(geometry.scale(d), SIZES[steps], fold));
       const { uniforms } = mesh.material;

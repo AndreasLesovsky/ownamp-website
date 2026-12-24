@@ -6,7 +6,7 @@
 import { CylinderGeometry, Group, MathUtils, Mesh, RingGeometry } from 'three';
 import { DeckGeometry } from '../../deck/geometry.js';
 import { DeckMotion } from '../../deck/physics.js';
-import { plateGeometry } from '../geometry.js';
+import { CASE, plateGeometry } from '../geometry.js';
 import { discMaterial, platinumMaterial, recordMaterial } from '../materials.js';
 import { drawSpines, loadTexture, upload } from '../textures.js';
 import { shared } from '../shaders.js';
@@ -15,10 +15,9 @@ const { lerp, smoothstep, clamp, damp } = MathUtils;
 const RADIANS = Math.PI / 180;
 
 const DEPTH = -8; // where the shelf stands, behind the mark of the hero
-const FILLERS = 17; // cases on each side that only belong to the shelf
+const FILLERS = 24; // cases on each side that only belong to the shelf, enough for a very wide window
 const PITCH = 0.094; // distance between two cases on the shelf
 const DISC = 0.845 / 2; // a disc in a case, 120 of 142 mm
-const CASE = { gap: 0.075, depth: 0.075 }; // room between two cases that pass the middle, and their thickness
 
 export class ShelfScene {
   root = new Group();
@@ -211,17 +210,17 @@ export class ShelfScene {
 
       // The light reaches the shelf from its middle.
       // The records that only fill the shelf leave when it has opened.
-      // At the end all of them fade while they leave.
-      const lit = clamp(presence * 2.2 - steps * 0.055, 0, 1) * (1 - aside) * (own ? 1 : 1 - smoothstep(open, 0.62, 0.95)) * (1 - smoothstep(leave, 0.4, 1));
+      // The ends of the open row dissolve into the room. At the end of the section all of them fade while they leave.
+      const far = clamp((steps - 6) / 2, 0, 1) * o;
+      const lit = clamp(presence * 2.2 - steps * 0.055, 0, 1) * (1 - aside) * (1 - far) * (own ? 1 : 1 - smoothstep(open, 0.62, 0.95)) * (1 - smoothstep(leave, 0.4, 1));
       mesh.visible = lit > 0.004 && Math.abs(x) < 6.5 && (own || o < 0.98);
       if (!mesh.visible) continue;
       mesh.position.set(x, -0.5 + size / 2 + y, DEPTH + z);
       mesh.rotation.y = turn;
       mesh.scale.setScalar(size);
 
-      const far = clamp((steps - 6) / 2, 0, 1) * o;
       uniforms.uPresence.value = lit;
-      uniforms.uDim.value = clamp(geometry.dim(d) * o + far + leave * 0.5, 0, 1);
+      uniforms.uDim.value = clamp(geometry.dim(d) * o + leave * 0.5, 0, 1);
       uniforms.uGloss.value = 1 - 0.5 * uniforms.uDim.value;
       // The chrome rim of Hi-Fi and the dark mat of Retro 2000.
       uniforms.uFrame.value.set(state.lookName === 'hifi' ? 0.011 * o : state.lookName === 'retro' ? 0.004 * o : 0, state.lookName === 'retro' ? 0.014 * o : 0);

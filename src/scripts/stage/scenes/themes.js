@@ -6,7 +6,7 @@ import { nameMaterial, phoneMaterial } from '../materials.js';
 import { drawName, loadTexture, upload } from '../textures.js';
 import { shared } from '../shaders.js';
 
-const { lerp, smoothstep } = MathUtils;
+const { damp, lerp, smoothstep } = MathUtils;
 const RADIANS = Math.PI / 180;
 const TURN = Math.PI * 2;
 
@@ -22,6 +22,7 @@ export class ThemesScene {
   sections = ['themes'];
   #names = [];
   #screens = { black: [], silver: [] };
+  #mix = null; // from the black interface to the silver one
   #loading = {};
 
   /** `themes`: [{ id, name, screens: { black, silver } }], addresses of the pictures. `onTheme` hears which one is shown. */
@@ -92,12 +93,19 @@ export class ThemesScene {
     const aside = (1 - smoothstep(progress, 0.1, 0.195)) * (1 - portrait);
     phone.position.set(aside * tangent * distance * state.aspect * 0.5, 0, 0);
 
-    // Until its picture has arrived, a theme shows the one of the other finish.
-    const finishes = state.finish > 0.5 ? ['silver', 'black'] : ['black', 'silver'];
+    // Until its picture has arrived, a theme shows the one of the other finish, and then changes as softly as the room.
     const { uniforms } = phone.material;
-    const picture = finishes.map((finish) => this.#screens[finish][active]).find(Boolean) ?? null;
-    if (picture) uniforms.uFirst.value = uniforms.uSecond.value = picture;
-    uniforms.uPower.value = picture ? smoothstep(progress, 0.03, 0.075) : 0;
+    const black = this.#screens.black[active];
+    const silver = this.#screens.silver[active];
+    const wanted = black && silver ? state.finish : Number(Boolean(silver));
+    const jump = this.#mix === null || active !== this.active || Math.abs(wanted - this.#mix) < 1e-3;
+    this.#mix = jump ? wanted : damp(this.#mix, wanted, 9, state.dt);
+    if (black || silver) {
+      uniforms.uFirst.value = black ?? silver;
+      uniforms.uSecond.value = silver ?? black;
+    }
+    uniforms.uMix.value = this.#mix;
+    uniforms.uPower.value = black || silver ? smoothstep(progress, 0.03, 0.075) : 0;
 
     shared.uFloorY.value = -0.503;
     shared.uMirrorReach.value = 0.5;
@@ -127,6 +135,6 @@ export class ThemesScene {
 
     this.active = active;
     this.onTheme(progress > 0.13 && progress < LAST ? this.themes[active].id : null);
-    return false;
+    return this.#mix !== wanted;
   }
 }

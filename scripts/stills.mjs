@@ -4,11 +4,13 @@
 //
 //   node scripts/stills.mjs            all of them
 //   node scripts/stills.mjs watch deck only these
+//   node scripts/stills.mjs posters    first pictures of the visualizer's clips, before the build when one is new
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
+import site from '../site.config.mjs';
 import { src, dist, cache } from './lib/paths.mjs';
 
 const port = 8078;
@@ -32,6 +34,9 @@ const pictures = {
   leave: ['watch', 0.6, 'hifi'],
 };
 
+/** In these a device shows texts of the app, so there is one for every language. */
+const worded = ['nano', 'retro', 'hifi', 'ambient', 'transfer', 'leave'];
+
 /** The two pictures in src/files that show the hero. */
 const hero = {
   // For visitors without 3D: exactly the place that the layout keeps for the mark.
@@ -51,9 +56,14 @@ const server = spawn(process.env.PHP ?? 'php', ['-S', `127.0.0.1:${port}`, '-t',
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
 
 /** A page that shows nothing but the stage. */
-async function openStage(finish, viewport, scale) {
+async function openStage(finish, viewport, scale, language = site.languages[0]) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: scale, colorScheme: finish });
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
+  // The phones stand alone: a headline beside the picture would leave only pieces of the name behind them.
+  await page.addInitScript(() => {
+    const clear = () => document.querySelectorAll('.theme-name:not(:empty)').forEach((name) => { name.textContent = ''; });
+    new MutationObserver(clear).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto(`http://127.0.0.1:${port}/${language.path}`, { waitUntil: 'load' });
   await page.waitForSelector('html.webgl', { state: 'attached', timeout: 20000 });
   await page.addStyleTag({ content: '.site-header, main > section { visibility: hidden !important; } main > section * { visibility: hidden !important; }' });
   return page;
@@ -76,12 +86,38 @@ async function photograph(page, [section, progress, look]) {
   return page.screenshot();
 }
 
+/** The first picture of every clip: it stands in until the clip has arrived. */
+async function posters() {
+  const clips = path.join(src, 'files/visualizer');
+  const folder = path.join(src, 'media/posters');
+  await fs.mkdir(folder, { recursive: true });
+  const page = await browser.newPage();
+  for (const file of await fs.readdir(clips)) {
+    const address = `data:video/mp4;base64,${await fs.readFile(path.join(clips, file), 'base64')}`;
+    const picture = await page.evaluate(async (src) => {
+      const video = Object.assign(document.createElement('video'), { muted: true, src });
+      document.body.replaceChildren(video);
+      await new Promise((resolve, reject) => { video.requestVideoFrameCallback(resolve); video.onerror = reject; });
+      const canvas = Object.assign(document.createElement('canvas'), { width: video.videoWidth, height: video.videoHeight });
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      return canvas.toDataURL('image/png').split(',')[1];
+    }, address);
+    await sharp(Buffer.from(picture, 'base64')).webp({ quality: 90 }).toFile(path.join(folder, `${path.parse(file).name}.webp`));
+  }
+  await page.close();
+}
+
 try {
+  if (wanted('posters')) await posters();
   await Promise.all(['dark', 'light'].map(async (finish) => {
-    const names = Object.keys(pictures).filter(wanted);
-    if (names.length) {
-      const page = await openStage(finish, wide, 1.2);
-      for (const name of names) await sharp(await photograph(page, pictures[name])).webp({ quality: 86 }).toFile(path.join(target, `${name}-${finish}.webp`));
+    for (const [i, language] of site.languages.entries()) {
+      const names = Object.keys(pictures).filter((name) => wanted(name) && (i === 0 || worded.includes(name)));
+      if (!names.length) continue;
+      const page = await openStage(finish, wide, 1.2, language);
+      for (const name of names) {
+        const file = [name, worded.includes(name) && language.code, finish].filter(Boolean).join('-');
+        await sharp(await photograph(page, pictures[name])).webp({ quality: 86 }).toFile(path.join(target, `${file}.webp`));
+      }
       await page.close();
     }
   }));

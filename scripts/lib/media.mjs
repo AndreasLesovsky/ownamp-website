@@ -16,7 +16,7 @@ const rules = [
   { match: /^screens\//, widths: [270, 405, 540, 810, 1080], quality: 56, texture: [720] },
   { match: /^watch\/interface/, widths: [], texture: [900] },
   { match: /^watch\//, widths: [240, 498], quality: 62 },
-  { match: /^posters\//, widths: [640, 960, 1440, 1920], quality: 52 },
+  { match: /^posters\//, widths: [], texture: [960] },
   { match: /^visualizer\//, widths: [320, 540, 720], quality: 54 },
   { match: /^stage\//, widths: [480, 800, 1280, 1920], quality: 50, preview: /-dark\./ },
   { match: /./, widths: [480, 960, 1440], quality: 55 },

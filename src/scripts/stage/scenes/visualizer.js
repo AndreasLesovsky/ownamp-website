@@ -3,6 +3,7 @@
 import { Group, LinearFilter, MathUtils, Mesh, NoColorSpace, PlaneGeometry, VideoTexture } from 'three';
 import { visualMaterial } from '../materials.js';
 import { shared } from '../shaders.js';
+import { loadTexture } from '../textures.js';
 
 const { lerp, smoothstep, clamp } = MathUtils;
 
@@ -19,7 +20,7 @@ export class VisualizerScene {
   #last = 0;
   #there = 0; // 0 while somebody rushes past and no clip has been requested
 
-  /** `clips`: [{ wide, tall }], addresses of the videos per picture. */
+  /** `clips`: [{ wide, tall }], per picture the addresses of the videos and of their first pictures: { video, first }. */
   constructor(clips) { this.clips = clips; }
 
   async build() {
@@ -36,9 +37,12 @@ export class VisualizerScene {
     if (known?.tall === tall) return known;
     if (rushing) return null;
     known?.video.pause();
-    const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: this.clips[index][tall ? 'tall' : 'wide'] });
+    const { video: src, first } = this.clips[index][tall ? 'tall' : 'wide'];
+    const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src });
     const texture = Object.assign(new VideoTexture(video), { colorSpace: NoColorSpace, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false });
-    const clip = { video, texture, tall, ready: 0 };
+    const clip = { video, texture, tall, ready: 0, still: null };
+    // On a slow line the clip comes later than it is needed. Its first picture stands in, so nobody sees the change.
+    loadTexture(first).then((still) => { clip.still = still; stage.wake(); }, () => {});
     // New pictures wake the stage, so it draws as often as the clip has pictures and no more. A clip starts
     // again with every loop; one request at a time is enough.
     let waiting = false;
@@ -83,20 +87,21 @@ export class VisualizerScene {
       const wanted = (clip === first || clip === second) && !this.paused && progress < 0.87;
       if (wanted && clip.video.paused) clip.video.play().catch(() => {});
       if (!wanted && !clip.video.paused) clip.video.pause();
-      if (clip.video.readyState >= 2 && clip.ready < 1) {
+      if ((clip.video.readyState >= 2 || clip.still) && clip.ready < 1) {
         clip.ready = Math.min(1, clip.ready + state.dt * 2.5);
         loading = true;
       }
     });
-    const fit = (clip, target) => {
+    const show = (clip, picture, fit) => {
       const { videoWidth: w = 0, videoHeight: h = 0 } = clip?.video ?? {};
-      const ratio = w && h ? w / h : aspect;
-      target.set(Math.min(1, aspect / ratio), Math.min(1, ratio / aspect));
+      const running = clip?.video.readyState >= 2;
+      const { width = w, height = h } = running ? {} : clip?.still?.image ?? {};
+      const ratio = width && height ? width / height : aspect;
+      picture.value = running ? clip.texture : clip?.still ?? null;
+      fit.value.set(Math.min(1, aspect / ratio), Math.min(1, ratio / aspect));
     };
-    uniforms.uFirst.value = first?.texture ?? null;
-    uniforms.uSecond.value = (second ?? first)?.texture ?? null;
-    fit(first, uniforms.uFirstFit.value);
-    fit(second ?? first, uniforms.uSecondFit.value);
+    show(first, uniforms.uFirst, uniforms.uFirstFit);
+    show(second ?? first, uniforms.uSecond, uniforms.uSecondFit);
     uniforms.uMix.value = second ? change : 0;
     uniforms.uPower.value = first?.ready ?? 0;
 
