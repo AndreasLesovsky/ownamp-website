@@ -143,7 +143,7 @@ export class WatchScene {
     face.uRing.value = send * (1 - smoothstep(progress, 0.54, 0.6));
     this.crown.rotation.x = turn * 1.4;
 
-    // Covers on their way: out of the screen, over an arc, into the glass.
+    // Covers on their way: from the middle of the CoverDeck on the screen, over an arc, into the glass.
     this.#flying.forEach((mesh, i) => {
       const t = clamp((progress - 0.2 - i * 0.045) / 0.16, 0, 1);
       const texture = this.covers[i]?.value ?? null;
@@ -155,9 +155,9 @@ export class WatchScene {
       uniforms.uReady.value = 1;
       const from = this.phone.position;
       const to = this.watch.position;
-      mesh.position.set(lerp(from.x, to.x, s), lerp(from.y + 0.16, to.y, s) + Math.sin(s * Math.PI) * lerp(0.5, 0.42, portrait), lerp(from.z + 0.08, to.z + 0.16, s) + Math.sin(s * Math.PI) * 0.7);
+      mesh.position.set(lerp(from.x, to.x, s), lerp(from.y + 0.03, to.y, s) + Math.sin(s * Math.PI) * lerp(0.5, 0.42, portrait), lerp(from.z + 0.08, to.z + 0.16, s) + Math.sin(s * Math.PI) * 0.7);
       mesh.rotation.set(Math.sin(s * Math.PI) * -0.35, lerp(0.42, -0.5, s) + Math.sin(s * Math.PI * 2) * 0.55, Math.sin(s * Math.PI) * 0.16);
-      mesh.scale.setScalar(lerp(0.42, 0.2, s) * smoothstep(t, 0, 0.14) * (1 - smoothstep(t, 0.9, 1) * 0.8));
+      mesh.scale.setScalar(lerp(0.36, 0.2, s) * smoothstep(t, 0, 0.14) * (1 - smoothstep(t, 0.9, 1) * 0.8));
     });
 
     shared.uFloorY.value = lerp(lerp(-0.624, -0.6, portrait), -1.4, go);

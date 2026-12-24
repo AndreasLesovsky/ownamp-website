@@ -15,7 +15,7 @@
     {% set steps = [] %}
     {% for i in range(0, 8) %}{% set steps = (steps.push(image('watch/deck-step-' + i + '-en').textures[498]), steps) %}{% endfor %}
     <figure class="watch-still" data-watch="{{ {
-      phone: { black: image('screens/nano-dark-player-' + lang).textures[720], silver: image('screens/nano-light-player-' + lang).textures[720] },
+      phone: { black: image('screens/nano-dark-deck-' + lang).textures[720], silver: image('screens/nano-light-deck-' + lang).textures[720] },
       watch: { receiving: image('watch/receiving-' + lang).textures[498], player: image('watch/player-' + lang).textures[498], steps: steps }
     } | dump }}">{{ ui.picture('watch/deck-' + lang, t.home.watch.alt, '240px') }}</figure>
     <footer class="watch-foot">
