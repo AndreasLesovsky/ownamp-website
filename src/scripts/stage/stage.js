@@ -159,10 +159,15 @@ export class Stage {
     this.wake();
   }
 
-  /** At rest nothing is drawn, whatever the page tells the stage. */
+  /** At rest nothing is drawn and no clip runs, whatever the page tells the stage. */
   setResting(resting) {
     this.#resting = resting;
     this.#resized = true;
+    if (resting) {
+      cancelAnimationFrame(this.#frameId); // the picture that is still due would start the clip again
+      this.#frameId = 0;
+      for (const scene of this.scenes.values()) scene.rest?.();
+    }
     this.wake();
   }
 
