@@ -43,12 +43,13 @@ Nothing may switch or pop up at a border between two sections:
 
 - Every scene has a room of its own, with a horizon and light on wall and floor. When another scene takes over, its room appears through the old one within a second (`uPast`).
 - An object fades in with `uPresence` while it rises, and fades out while it leaves.
+- The stage follows the page a moment behind. Whoever scrolls faster than that sees the old scene fade before the next one appears (`#handOver` in `stage.js`, `uThere`), instead of a scene that is cut off.
 - A quiet section covers the stage with a soft shade above and below it instead of an edge.
-- Links within the landing page travel (`home/travel.js`), so the scenes pass by. GSAP moves the page, because `scroll-behavior: smooth` in the CSS bends the positions that ScrollTrigger sets. With reduced motion they jump.
+- Links within the landing page travel (`home/travel.js`), so the scenes pass by. GSAP moves the page, because `scroll-behavior: smooth` in the CSS bends the positions that ScrollTrigger sets. The wheel, a finger or a key ends the ride. With reduced motion the links jump.
 
 ### Without 3D
 
-`theme.js` sets the class `motion` before the first paint. It is missing with reduced motion, saved data or very little memory, and it is taken away when WebGL is not available or the window is lower than 380 pixels: a phone held sideways, or a page at 400 % zoom. Without it every section is an ordinary block with its own pictures. Without JavaScript the page is the same.
+`theme.js` sets the class `motion` before the first paint. It is missing with reduced motion, saved data or very little memory, and it is taken away when WebGL is not available, when motion is switched off later, or when the window is lower than 380 pixels: a phone held sideways, or a page at 400 % zoom. Without it every section is an ordinary block with its own pictures. Without JavaScript the page is the same.
 
 ## Rules
 
