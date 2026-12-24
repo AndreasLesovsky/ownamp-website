@@ -26,9 +26,9 @@ const pictures = {
   ambient: ['themes', 0.72, 'ambient'],
   worlds: ['visualizer', 0.1, 'hifi'],
   bloom: ['visualizer', 0.51, 'hifi'],
-  transfer: ['watch', 0.36, 'hifi'],
-  watch: ['watch', 0.74, 'hifi'],
-  wrist: ['watch', 0.7, 'nano'],
+  transfer: ['watch', 0.345, 'hifi'], // two covers in the air
+  watch: ['watch', 0.788, 'hifi'], // here and in the next one an album rests in the middle
+  wrist: ['watch', 0.718, 'nano'],
   leave: ['watch', 0.6, 'hifi'],
 };
 
