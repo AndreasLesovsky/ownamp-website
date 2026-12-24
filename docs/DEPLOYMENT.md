@@ -12,7 +12,7 @@ The content of `dist/` is the website. It runs on any web space with Apache 2.4 
 ## Upload with FileZilla
 
 1. Upload the **content** of `dist/` into the document root of the domain, hidden files such as `.htaccess` included (Server > Force showing hidden files).
-2. On the server, copy `config/mail.example.php` to `config/mail.php` and enter the mail account. This file exists only on the server, so an update never overwrites it.
+2. Copy `src/server/config/mail.example.php` to `config/mail.php` in the project, enter the mail account and upload this one file into the folder `config/` on the server. Git ignores it, and `dist/` never contains it, so an update never overwrites it. Do not keep it in `dist/`: every build empties that folder. At Hetzner the host is `mail.your-server.de`, port 587. Messages should go to the address in the imprint, because the privacy policy describes that mailbox.
 3. The folder `storage/` must be writable for PHP. The form keeps its key and the used form tokens there, no messages. If it is not, the page still works, but the form refuses every message and PHP's error log says why.
 4. Send yourself a message through the form, in both languages.
 
