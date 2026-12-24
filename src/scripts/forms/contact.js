@@ -23,10 +23,14 @@ export function initContactForm(form) {
 
   // The beta test needs no message, but two more details; the button says what it does.
   const { subject, message } = group.controls;
+  const star = form.querySelector('[data-message-required]');
   const adapt = () => {
     const beta = subject.value === 'beta';
     form.dataset.topic = subject.value || 'none';
     message.setValidators(beta ? [maxLength(4000)] : rules.message);
+    star.hidden = beta;
+    field('message').required = !beta;
+    field('message').setAttribute('aria-describedby', beta ? 'contact-message-help contact-message-error' : 'contact-message-error');
     buttonLabel.textContent = beta ? button.dataset.labelBeta : button.dataset.labelOther;
   };
   let topic = null;
@@ -44,8 +48,12 @@ export function initContactForm(form) {
     subject.setValue(link.dataset.subject);
     if (event.type === 'click' && !link.closest('dialog')) {
       event.preventDefault();
-      form.closest('section').scrollIntoView();
-      field('email').focus({ preventScroll: true });
+      // Beside the headline the form is in the window at once. Below it, the headline comes first and no keyboard
+      // covers what it says.
+      const wide = matchMedia('(width >= 1100px)').matches;
+      const title = document.getElementById('contact-title');
+      (wide ? form.closest('section') : title.parentElement).scrollIntoView();
+      (wide ? field('email') : title).focus({ preventScroll: true });
     }
   };
   document.addEventListener('click', choose);
@@ -68,14 +76,13 @@ export function initContactForm(form) {
       const { ok, errors } = answer.body;
       if (ok) {
         group.reset({ subject: subject.value });
-        status.textContent = texts.success;
-        status.scrollIntoView({ block: 'center' });
+        say(texts.success);
       } else {
         group.setErrors(errors);
         refuse(Object.keys(errors).length ? texts.invalid : texts.failure);
       }
     } catch {
-      status.textContent = texts.failure;
+      say(texts.failure);
     } finally {
       button.disabled = false;
       adapt();
@@ -89,8 +96,17 @@ export function initContactForm(form) {
     return { status: response.status, body };
   }
 
-  function refuse(text) {
+  /** The answer stands above the fields, far from the key that was pressed. */
+  function say(text) {
     status.textContent = text;
-    field(group.firstInvalid)?.focus();
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: 'center' });
+  }
+
+  function refuse(text) {
+    const wrong = field(group.firstInvalid);
+    if (!wrong) return say(text);
+    status.textContent = text;
+    wrong.focus();
   }
 }

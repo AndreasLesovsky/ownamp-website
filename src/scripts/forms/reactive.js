@@ -12,7 +12,6 @@ export class FormControl extends EventTarget {
   #value;
   #validators;
   touched = false;
-  dirty = false;
   error = null; // code of the first rule that failed
   serverError = null;
 
@@ -30,7 +29,6 @@ export class FormControl extends EventTarget {
 
   setValue(value) {
     this.#value = value;
-    this.dirty = true;
     this.serverError = null;
     this.validate();
   }
@@ -51,7 +49,7 @@ export class FormControl extends EventTarget {
   }
 
   reset(value = '') {
-    Object.assign(this, { touched: false, dirty: false, serverError: null });
+    Object.assign(this, { touched: false, serverError: null });
     this.#value = value;
     this.validate();
   }
@@ -71,7 +69,6 @@ export class FormControl extends EventTarget {
 export class FormGroup {
   constructor(controls) { this.controls = controls; }
 
-  get value() { return Object.fromEntries(Object.entries(this.controls).map(([name, control]) => [name, control.value])); }
   get valid() { return Object.values(this.controls).every((control) => control.valid); }
   get firstInvalid() { return Object.keys(this.controls).find((name) => this.controls[name].visibleError ?? this.controls[name].error); }
 
@@ -92,6 +89,8 @@ export function bindControl(control, input, output, messages) {
   input.addEventListener('input', () => control.setValue(input.value));
   input.addEventListener('change', () => control.setValue(input.value));
   input.addEventListener('blur', () => control.markAsTouched());
+  // On the way back browsers fill the fields again without telling anybody.
+  addEventListener('pageshow', () => { if (input.value !== control.value) control.setValue(input.value); });
   control.addEventListener('statechange', render);
   render();
 }

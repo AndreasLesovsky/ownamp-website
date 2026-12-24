@@ -14,12 +14,12 @@
 <section class="contact" id="contact" aria-labelledby="contact-title" data-scene="finale">
   <div class="container">
     <header class="contact-head">
-      <h2 class="section-title" id="contact-title">{{ c.title_released if released else c.title_beta }}</h2>
+      <h2 class="section-title" id="contact-title" tabindex="-1">{{ c.title_released if released else c.title_beta }}</h2>
       <p class="section-lead">{{ c.lead_released if released else c.lead_beta }}</p>
     </header>
     <p class="contact-mark" aria-hidden="true"></p>
     <form class="faceplate contact-form" id="contact-form" aria-labelledby="contact-title" method="post" action="{{ url('home') }}#contact" novalidate data-contact-form>
-      <p class="contact-status" role="status" data-form-status><?= $form->status() ?></p>
+      <p class="contact-status" role="status" tabindex="-1" data-form-status><?= $form->status() ?></p>
       <p class="contact-required">{{ c.required }}</p>
       <div class="form-field field-subject">
         <label class="form-label" for="contact-subject">{{ c.fields.subject.label }} <span aria-hidden="true">*</span></label>
@@ -40,8 +40,8 @@
       {{ field('devices', maxlength=160, help=c.fields.devices.help) }}
       {% endif %}
       <div class="form-field field-message">
-        <label class="form-label" for="contact-message">{{ c.fields.message.label }}</label>
-        <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="4000" aria-describedby="{% if not released %}contact-message-help {% endif %}contact-message-error"<?= $form->invalid('message') ?>><?= $form->value('message') ?></textarea>
+        <label class="form-label" for="contact-message">{{ c.fields.message.label }} <span aria-hidden="true"{% if not released %} hidden{% endif %} data-message-required>*</span></label>
+        <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="4000"{% if released %} required{% endif %} aria-describedby="{% if not released %}contact-message-help {% endif %}contact-message-error"<?= $form->invalid('message') ?>><?= $form->value('message') ?></textarea>
         {% if not released %}
         <p class="form-text" id="contact-message-help" data-only-beta>{{ c.fields.message.help_beta }}</p>
         {% endif %}

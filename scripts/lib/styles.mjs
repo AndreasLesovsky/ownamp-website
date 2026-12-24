@@ -21,8 +21,8 @@ export async function writeStyles(name, css, html) {
     content: [...html, ...scripts].map((raw) => ({ raw, extension: 'html' })),
     css: [{ raw: css }],
     defaultExtractor: (text) => text.match(/[\w-/:]+(?<!:)/g) ?? [],
-    // Classes that Bootstrap's and GSAP's scripts put together at run time.
-    safelist: { standard: ['show', 'active', 'hiding', 'dialog-open', 'is-invalid', 'disabled', 'word-mask'], greedy: [/data-bs-/, /data-finish/, /data-look/] },
+    // Names that Bootstrap's, GSAP's and our own scripts put together at run time.
+    safelist: { standard: ['show', 'active', 'hiding', 'dialog-open', 'is-invalid', 'disabled', 'word-mask'], greedy: [/data-bs-/, /data-finish/, /data-look/, /data-topic/] },
   });
   const { code } = transform({ filename: `${name}.css`, code: Buffer.from(used), minify: true, targets });
   return writeHashed(`assets/css/${name}.css`, code);
