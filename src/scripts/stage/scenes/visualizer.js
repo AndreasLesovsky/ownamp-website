@@ -98,10 +98,11 @@ export class VisualizerScene {
     uniforms.uMix.value = second ? change : 0;
     uniforms.uPower.value = first?.ready ?? 0;
 
-    // Closed and gone before the headline of the next section rises over it.
+    // It lights up when the headline has reached its place, and it is closed and gone before the headline of the next
+    // section rises: no text ever crosses the pictures.
     const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.725, 0.815));
     uniforms.uOpen.value = open;
-    uniforms.uPresence.value = 1 - smoothstep(progress, 0.808, 0.866);
+    uniforms.uPresence.value = smoothstep(progress, 0, 0.055) * (1 - smoothstep(progress, 0.808, 0.866));
     // The mark at the beginning stands in the room below the headline.
     const room = 1 - (stage.frames.visualizer?.headline ?? 0) / state.height;
     const unit = lerp(0.46, 0.27, portrait) * lerp(clamp(aspect / 1.6, 0.7, 1), 1, portrait);
