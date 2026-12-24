@@ -1,0 +1,72 @@
+# Content
+
+## Texts
+
+Every language has a folder in `src/content/`. The files in it have the same keys in every language; the build stops and names the missing ones.
+
+| File | Content |
+| --- | --- |
+| `site.yml` | Navigation, footer, availability, texts of all pages |
+| `home.yml` | Landing page |
+| `guides.yml` | Overview of the guides, their frame, the 404 page |
+| `legal.yml`, `legal/*.njk` | Imprint and privacy policies |
+| `guides/*.njk` | One file per guide |
+
+`src/content/albums.json` holds the invented albums that the CoverDeck, the screenshots and the 3D stage show. No real covers, artists or labels.
+
+## A guide
+
+The file name is the id and the same in every language. The front matter:
+
+| Key | Meaning |
+| --- | --- |
+| `slug` | Address in this language. Never change it after publishing without a redirect in `src/static/.htaccess` |
+| `group`, `order` | Place in the overview |
+| `short`, `teaser` | Card and breadcrumb |
+| `title`, `description` | Search result, at most 62 and 160 characters |
+| `heading`, `answer` | Headline and the short answer below it |
+| `published`, `updated` | Dates. `published: false` takes the guide off the website |
+| `related` | Ids of the guides to read on |
+| `questions` | Questions at the end, `q` and `a` |
+
+The body is HTML in a Nunjucks template. Ready to use: `c.shot()`, `c.shots()`, `c.note()` and `c.source()` from `src/templates/macros/content.njk`, `url('id')` for links to other pages, `lang`, and `released` for sentences that depend on the release switch:
+
+```njk
+{% if released %}OwnAmp is on Google Play.{% else %}OwnAmp is in closed beta.{% endif %}
+```
+
+`src/pages.mjs` names the still from the 3D stage that heads the guide (`stills`).
+
+Rules that keep the guides useful and safe: say what is true for the reader first and OwnAmp second, name other apps where they fit better, link the source of every fact, and use other companies' names only to describe, never as a name for OwnAmp.
+
+## When the app changes
+
+| Change in the app | Look at |
+| --- | --- |
+| New version | `app` in `site.config.mjs`; `legal/app-privacy.njk` names the versions it was checked against |
+| Permissions, stored data, exchange with the watch | `legal/app-privacy.njk`, the questions in `home.yml` |
+| Visualizer presets | `visualizer` and `specs` in `home.yml`, the guides `music-visualizer-android` and `milk-presets-android`. "All 31 presets were written for OwnAmp" is true for the first release only: a selection of original presets is planned for the first update |
+| Formats, equalizer, preamp, themes, widgets | `specs` in `home.yml`, the guides that name them |
+| Look of the app | screenshots, then the stills, see below |
+
+## A language
+
+1. Add it to `languages` in `site.config.mjs`.
+2. Copy `src/content/en/` to `src/content/<code>/` and translate it.
+3. Add its slugs in `src/pages.mjs` and the folder of its guides in `guideFolders`.
+4. If its pages need an error page of their own, add `src/static/<code>/.htaccess` after the model of `de`.
+
+Addresses, language links, `hreflang`, sitemap and the language switch follow by themselves.
+
+## Pictures
+
+| Folder | Content | Made by |
+| --- | --- | --- |
+| `src/media/covers/` | Covers of the invented albums | by hand |
+| `src/media/screens/` | Screenshots `<theme>-<dark or light>-<screen>-<language>` | the app in an emulator |
+| `src/media/watch/` | Screenshots of the watch app; `deck-step-0` to `7` are one turn of the covers | the watch app in an emulator |
+| `src/media/visualizer/`, `src/files/visualizer/` | Stills and loops of the visualizer presets | the app in an emulator |
+| `src/media/stage/`, `src/files/mark-*.avif`, `src/files/og.jpg` | Stills from the 3D stage | `npm run stills` |
+| `src/files/demo.m4a` | The piece in the equalizer | `node scripts/demo-track.mjs` |
+
+The build makes all sizes and formats from these sources. After new screenshots run `npm run build`, `npm run stills` and `npm run build` again, because the stills show them.
