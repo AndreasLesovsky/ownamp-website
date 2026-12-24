@@ -12,9 +12,8 @@ const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)]
 /** A timeline of length 1 that runs from a section's arrival at the top until it has left the window. */
 const track = (section) => gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true } }).set({}, {}, 1);
 
-/** Returns the context of the scenes, so that they can be reverted when there is no stage. */
-export function initChoreography() {
-  titles();
+/** Moves the texts of the scenes; returns the context, so that they can be put back. */
+export function initScenes() {
   return gsap.context(() => {
     hero();
     story();
@@ -74,7 +73,7 @@ function watch() {
 }
 
 /** Headlines of the quiet sections rise word by word, once. */
-function titles() {
+export function initTitles() {
   document.fonts.ready.then(() => {
     for (const title of $$('.sound .section-title, .everyday .section-title, .specs .section-title, .guides .section-title, .faq .section-title')) {
       SplitText.create(title, {

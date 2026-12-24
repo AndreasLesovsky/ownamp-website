@@ -42,6 +42,7 @@ export class Stage {
   #last = 0;
   #lost = false;
   #visible = true;
+  #resting = false;
   #resized = true;
 
   constructor(canvas, { still = false } = {}) {
@@ -139,8 +140,15 @@ export class Stage {
     this.wake();
   }
 
+  /** At rest nothing is drawn, whatever the page tells the stage. */
+  setResting(resting) {
+    this.#resting = resting;
+    this.#resized = true;
+    this.wake();
+  }
+
   wake() {
-    if (!this.#frameId && this.#visible && !this.#lost && !document.hidden && this.renderer) {
+    if (!this.#frameId && this.#visible && !this.#resting && !this.#lost && !document.hidden && this.renderer) {
       this.#frameId = requestAnimationFrame((time) => this.#frame(time));
     }
   }

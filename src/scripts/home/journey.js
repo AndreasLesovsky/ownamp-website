@@ -71,6 +71,7 @@ function followFinale(stage) {
   measure();
 }
 
+/** Opens the stage. Returns what the page needs of it: rest(true) while the window is too low for scenes. */
 export async function openJourney(looks) {
   const stage = new Stage(document.querySelector('[data-journey]'));
   await stage.open();
@@ -94,10 +95,15 @@ export async function openJourney(looks) {
     addEventListener('pointermove', ({ clientX, clientY }) => stage.setPointer((clientX / innerWidth) * 2 - 1, 1 - (clientY / innerHeight) * 2), { passive: true });
   }
   stage.canvas.addEventListener('stagelost', () => root.classList.remove('webgl'));
-  stage.canvas.addEventListener('stagerestored', () => root.classList.add('webgl'));
+  stage.canvas.addEventListener('stagerestored', () => root.classList.toggle('webgl', root.classList.contains('motion')));
 
   addScenes(stage, looks);
-  return stage;
+  return {
+    rest(resting) {
+      if (resting) stage.canvas.dispatchEvent(new CustomEvent('stagerest'));
+      stage.setResting(resting);
+    },
+  };
 }
 
 /** The scenes after the hero arrive one by one, in the order of the page. */
@@ -122,6 +128,7 @@ async function addShelf(stage) {
     },
   });
   ScrollTrigger.create({ trigger: '.deck', start: 'top top', end: 'bottom 60%', onLeave: deck.close, onLeaveBack: deck.close });
+  stage.canvas.addEventListener('stagerest', deck.close);
   shelf.load(stage.renderer, stage.state.small ? 512 : 768);
   return shelf;
 }
@@ -139,6 +146,7 @@ async function addThemes(stage, looks) {
   // Whoever jumps out of the section leaves its look behind.
   const reset = () => looks.present(null);
   ScrollTrigger.create({ trigger: '.themes', start: 'top bottom', end: 'bottom top', onLeave: reset, onLeaveBack: reset });
+  stage.canvas.addEventListener('stagerest', reset);
   await near('.themes');
   const scene = new ThemesScene(themes, { onTheme: (id) => looks.present(id) });
   await stage.add('themes', scene);

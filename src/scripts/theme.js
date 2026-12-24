@@ -11,7 +11,10 @@
   root.setAttribute('data-bs-color-scheme', theme);
   root.classList.add('js');
   // Scenes that follow the scroll and the 3D stage: not with reduced motion, saved data or very little memory.
+  // They also need some height; home.js starts and stops them when the window changes.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = navigator.connection?.saveData || navigator.deviceMemory <= 2;
-  if (!calm && !small) root.classList.add('motion');
+  if (calm || small) return;
+  root.dataset.scenes = '';
+  if (matchMedia('(height >= 380px)').matches) root.classList.add('motion');
 })();

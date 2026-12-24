@@ -79,8 +79,9 @@
 
   .motion:not(.webgl) .theme-screens {
     position: absolute;
-    inset: 50% auto auto 50%;
-    translate: -50% -50%;
+    inset: 0;
+    display: grid;
+    place-content: center;
     .screen { width: auto; height: 62svh; }
   }
 }

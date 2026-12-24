@@ -19,6 +19,9 @@
     background:
       radial-gradient(56% 62% at 72% 26%, var(--amp-spot), transparent 74%) no-repeat,
       linear-gradient(180deg, var(--amp-wall) 0, var(--amp-wall-low) 59.8%, var(--amp-floor) 60%, var(--amp-floor-near) 100%);
+
+    // Only the ground stays when the stage is at rest: its last picture moves out of its own box.
+    :root:not(.webgl) & { object-fit: none; object-position: 0 200lvh; }
   }
 
   .stage {

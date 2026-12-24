@@ -9,6 +9,8 @@ export function initDeck(scene, albums, { onAlbum }) {
   const [previous, next, open] = ['previous', 'next', 'open'].map((name) => document.querySelector(`[data-deck-${name}]`));
   const sheet = document.querySelector('[data-deck-album]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // While the page shows its plain form, the shelf of pictures scrolls by itself.
+  const playing = () => document.documentElement.classList.contains('webgl');
   let current = -1;
   let spoken = 0;
 
@@ -63,7 +65,7 @@ export function initDeck(scene, albums, { onAlbum }) {
 
   view.addEventListener('keydown', (event) => {
     const moves = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => scene.goTo(0), End: () => scene.goTo(albums.length - 1), Enter: () => setOpen(!isOpen()) };
-    if (!moves[event.key]) return;
+    if (!moves[event.key] || !playing()) return;
     event.preventDefault();
     moves[event.key]();
   });
@@ -71,7 +73,7 @@ export function initDeck(scene, albums, { onAlbum }) {
   // One finger or the mouse. Vertical swipes stay with the page (touch-action: pan-y).
   let gesture = null;
   view.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || !playing()) return;
     gesture = { id: event.pointerId, start: event.clientX, x: event.clientX, trail: [[event.timeStamp, event.clientX]], moved: false };
     scene.hold();
   });
@@ -112,7 +114,7 @@ export function initDeck(scene, albums, { onAlbum }) {
   // A sideways wheel or trackpad swipe turns the covers, too.
   let wheel = 0;
   view.addEventListener('wheel', (event) => {
-    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || !playing()) return;
     event.preventDefault();
     wheel += event.deltaX;
     if (Math.abs(wheel) > 60) {
