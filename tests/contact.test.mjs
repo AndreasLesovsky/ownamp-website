@@ -110,3 +110,18 @@ test('without a script the page itself answers, in its own language', async () =
   assert.equal(right.status, 200);
   assert.match(right.body, /data-form-status>[^<]+</);
 });
+
+test('without a place for its key the page is complete and the form says no', async () => {
+  const other = port + 100;
+  const second = spawn(process.env.PHP ?? 'php', ['-d', 'extension=mbstring', '-S', `127.0.0.1:${other}`, '-t', site], { stdio: 'ignore', env: { ...process.env, OWNAMP_STORAGE: path.join(site, 'missing') } });
+  try {
+    for (let i = 0; i < 100 && !(await fetch(`http://127.0.0.1:${other}`).then((r) => r.ok, () => false)); i++) await new Promise((resolve) => { setTimeout(resolve, 50); });
+    assert.match(await (await fetch(`http://127.0.0.1:${other}/`)).text(), /name="token" value=""[\s\S]*<\/footer>[\s\S]*<\/html>\s*$/);
+    const response = await fetch(`http://127.0.0.1:${other}/`, { method: 'POST', body: new URLSearchParams({ ...beta, token: await token() }), headers: { Accept: 'application/json' } });
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).ok, false);
+  } finally {
+    second.kill();
+    await new Promise((resolve) => { second.once('exit', resolve); });
+  }
+});

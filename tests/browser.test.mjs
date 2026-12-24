@@ -37,9 +37,10 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
   });
 
   /** Opens a page, hands it to `work` and reports whatever the browser complained about. */
-  async function visit(url, options, work) {
+  async function visit(url, { prepare, ...options }, work) {
     const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, ...options });
     const page = await context.newPage();
+    await prepare?.(page);
     const complaints = [];
     page.on('pageerror', (error) => complaints.push(error.message));
     page.on('console', (message) => { if (message.type() === 'error') complaints.push(message.text()); });
@@ -54,7 +55,14 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
   }
 
   const calm = { reducedMotion: 'reduce' };
+  const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
   const stage = (page) => page.waitForSelector('html.webgl', { state: 'attached', timeout: 20000 });
+  /** Scrolls to a share of a section and waits until the page has followed. */
+  const go = async (page, id, share) => {
+    await page.evaluate(([name, part]) => { const { offsetTop, offsetHeight } = document.getElementById(name); scrollTo({ top: offsetTop + offsetHeight * part, behavior: 'instant' }); }, [id, share]);
+    await page.waitForTimeout(700);
+  };
+  const middle = (page) => page.evaluate(() => document.elementsFromPoint(innerWidth / 2, innerHeight / 2).find((element) => element.matches('main > section'))?.id);
 
   for (const colorScheme of ['light', 'dark']) {
     for (const url of ['/', '/de/', '/guides/', '/guides/music-on-wear-os-without-phone/', '/de/ratgeber/retro-musikplayer-android/', '/privacy/', '/imprint/', '/404.html']) {
@@ -104,20 +112,58 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
 
   test('a phone held sideways gets the plain page, and its scenes back', () => visit('/', { viewport: { width: 390, height: 750 }, isMobile: true, hasTouch: true }, async (page) => {
     await stage(page);
-    const middle = () => page.evaluate(() => document.elementsFromPoint(innerWidth / 2, innerHeight / 2).find((element) => element.matches('main > section'))?.id);
-    await page.evaluate(() => { const { offsetTop, offsetHeight } = document.querySelector('#themes'); scrollTo({ top: offsetTop + offsetHeight * 0.4, behavior: 'instant' }); });
-    await page.waitForTimeout(600);
+    await go(page, 'themes', 0.4);
     await page.setViewportSize({ width: 750, height: 330 });
     await page.waitForFunction(() => !document.documentElement.classList.contains('motion'));
     await page.waitForTimeout(400);
-    assert.equal(await middle(), 'themes');
+    assert.equal(await middle(page), 'themes');
     const left = await page.evaluate(() => [...document.querySelectorAll('.stage, .stage *')].filter((element) => /visibility|opacity|transform/.test(element.getAttribute('style') ?? '')).map((element) => element.className));
     assert.deepEqual(left, [], 'styles of the scenes stayed behind');
     await page.setViewportSize({ width: 390, height: 750 });
     await stage(page);
     await page.waitForTimeout(400);
-    assert.equal(await middle(), 'themes');
+    assert.equal(await middle(page), 'themes');
   }));
+
+  test('a tablet stays in its section when it is turned', () => visit('/', { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }, async (page) => {
+    await stage(page);
+    for (const id of ['coverdeck', 'visualizer']) {
+      await page.setViewportSize({ width: 820, height: 1180 });
+      await page.waitForTimeout(500);
+      await go(page, id, 0.4);
+      await page.setViewportSize({ width: 1180, height: 820 });
+      await page.waitForTimeout(700);
+      const { top, share } = await page.evaluate((name) => { const box = document.getElementById(name).getBoundingClientRect(); return { top: box.top, share: -box.top / box.height }; }, id);
+      assert.ok(Math.abs(share - 0.4) < 0.02, `${id}: ${share} (${top} px)`);
+    }
+  }));
+
+  test('screen readers find the texts of all scenes', () => visit('/', {}, async (page) => {
+    await stage(page);
+    const hidden = new Set();
+    for (const [id, share] of [['top', 0], ['story', 0.5], ['themes', 0.05], ['themes', 0.7], ['visualizer', 0.5], ['watch', 0.9]]) {
+      await go(page, id, share);
+      for (const text of await page.evaluate(() => [...document.querySelectorAll('[data-scene] :is(h1, h2, h3:not(.deck-album-title), figcaption, .section-lead, .hero-lead, .story-line, .story-signature, .theme-text, .visualizer-own, .watch-beat p)')].filter((element) => !element.checkVisibility({ visibilityProperty: true })).map((element) => element.textContent.trim()))) hidden.add(text);
+    }
+    assert.deepEqual([...hidden], []);
+  }));
+
+  for (const [name, address] of [['their data', '**/albums.*.json'], ['the 3D code', '**/assets/js/journey.*.js'], ['the script of the page', '**/assets/js/home.*.js']]) {
+    test(`the page is complete when ${name} does not arrive`, async () => {
+      const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+      try {
+        await page.route(address, (route) => route.abort());
+        await page.goto(origin, { waitUntil: 'load' });
+        await page.waitForFunction(() => !document.documentElement.classList.contains('motion'), null, { timeout: 20000 });
+        for (const text of ['.story-line', '.theme-text', '.watch-beat h3', '.hero-mark img:visible']) {
+          assert.ok(await page.locator(text).first().isVisible(), text);
+          assert.equal(await page.locator(text).first().evaluate((element) => getComputedStyle(element).opacity), '1', text);
+        }
+      } finally {
+        await page.close();
+      }
+    });
+  }
 
   test('the keyboard reaches the content and the menu', () => visit('/guides/', { ...calm, viewport: { width: 390, height: 844 } }, async (page) => {
     await page.keyboard.press('Tab');
@@ -150,6 +196,66 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     await page.waitForSelector('[data-deck-album][hidden]', { state: 'attached' });
   }));
 
+  test('CoverDeck answers to a finger and does not mind the page being scrolled', () => visit('/', phone, async (page) => {
+    await stage(page);
+    await page.waitForFunction(() => document.querySelectorAll('.deck-tracks li').length > 4, null, { timeout: 10000 });
+    await go(page, 'coverdeck', 0.1);
+    const caption = () => page.locator('[data-deck-caption] strong').textContent();
+    const box = await page.locator('[data-deck]').boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height * 0.45];
+    const first = await caption();
+    // A swipe along the page that starts on the covers.
+    const client = await page.context().newCDPSession(page);
+    await client.send('Input.synthesizeScrollGesture', { x, y, yDistance: -120, speed: 900, gestureSourceType: 'touch' });
+    await client.send('Input.synthesizeScrollGesture', { x, y, yDistance: 120, speed: 900, gestureSourceType: 'touch' });
+    await page.waitForTimeout(500);
+    assert.equal(await caption(), first);
+    await page.locator('[data-deck-next]').tap();
+    await page.waitForFunction((old) => document.querySelector('[data-deck-caption] strong').textContent !== old, first);
+    await page.waitForTimeout(900);
+    await page.touchscreen.tap(x, y);
+    await page.waitForSelector('[data-deck-album]:not([hidden])');
+  }));
+
+  test('CoverDeck lets go of a mouse that leaves it', () => visit('/', {}, async (page) => {
+    await stage(page);
+    await page.waitForFunction(() => document.querySelectorAll('.deck-tracks li').length > 4, null, { timeout: 10000 });
+    await go(page, 'coverdeck', 0.1);
+    const { x, y, width, height } = await page.locator('[data-deck]').boundingBox();
+    const caption = page.locator('[data-deck-caption] strong');
+    const first = await caption.textContent();
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width / 2 + 2, y - 60, { steps: 4 });
+    await page.mouse.up();
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.move(x + width / 2 - 500, y + height / 2, { steps: 20 });
+    await page.waitForTimeout(500);
+    assert.equal(await caption.textContent(), first);
+    assert.equal(await page.locator('[data-deck-album]').isHidden(), true);
+  }));
+
+  test('two quick clicks on the demo start one player', () => visit('/', {
+    ...calm,
+    prepare: async (page) => {
+      await page.addInitScript(() => {
+        window.players = 0;
+        const { start } = AudioBufferSourceNode.prototype;
+        AudioBufferSourceNode.prototype.start = function count(...rest) { if (this.context instanceof AudioContext) window.players += 1; return start.apply(this, rest); };
+      });
+      await page.route('**/demo.*.m4a', async (route) => { await new Promise((resolve) => { setTimeout(resolve, 500); }); await route.continue(); });
+    },
+  }, async (page) => {
+    await go(page, 'sound', 0);
+    const key = page.locator('button[data-demo]');
+    await key.click();
+    await key.click({ force: true });
+    await page.waitForFunction(() => document.querySelector('button[data-demo]').textContent.includes('Pause'));
+    assert.equal(await page.evaluate(() => window.players), 1);
+    await key.click();
+    await page.waitForFunction(() => document.querySelector('button[data-demo]').textContent.includes('Play'));
+  }));
+
   test('the finish can be chosen, is kept, and given back to the system', () => visit('/', { ...calm, colorScheme: 'dark' }, async (page) => {
     const finish = () => page.evaluate(() => [document.documentElement.dataset.bsTheme, localStorage.getItem('ownamp-finish')]);
     assert.deepEqual(await finish(), ['dark', null]);
@@ -179,4 +285,29 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     assert.match(await page.locator('[data-form-status]').textContent(), /Thank you/);
     assert.equal((await fs.readdir(path.join(folder, 'mails'))).length, 1);
   }));
+
+  test('the form asks for what the subject needs', () => visit('/', calm, async (page) => {
+    const [google, help, star] = ['.field-google', '#contact-message-help', '[data-message-required]'].map((selector) => page.locator(selector));
+    const message = page.locator('#contact-message');
+    await page.locator('#contact-subject').selectOption('beta');
+    assert.deepEqual([await google.isVisible(), await help.isVisible(), await star.isVisible(), await message.evaluate((field) => field.required)], [true, true, false, false]);
+    await page.locator('#contact-subject').selectOption('question');
+    assert.deepEqual([await google.isVisible(), await help.isVisible(), await star.isVisible(), await message.evaluate((field) => field.required)], [false, false, true, true]);
+  }));
+
+  test('a message that cannot be sent says so where the visitor is', async () => {
+    const page = await browser.newPage(phone);
+    try {
+      await page.route((url) => url.pathname === '/', (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()));
+      await page.goto(`${origin}/?subject=beta#contact`, { waitUntil: 'load' });
+      await page.locator('#contact-email').fill('ada@example.com');
+      await page.locator('#contact-form button[type="submit"]').tap();
+      await page.waitForFunction(() => document.querySelector('[data-form-status]').textContent.includes('@'));
+      await page.waitForTimeout(900);
+      const { top, bottom } = await page.locator('[data-form-status]').evaluate((element) => element.getBoundingClientRect().toJSON());
+      assert.ok(top > 0 && bottom < 844, `${top} to ${bottom}`);
+    } finally {
+      await page.close();
+    }
+  });
 });
