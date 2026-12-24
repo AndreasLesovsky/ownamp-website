@@ -1,0 +1,56 @@
+{# The only place of the website that needs PHP: index.php answers its own form (src/server/app/contact.php).
+   $form holds the state of the request: values and errors of a failed submission, or its success. #}
+{% set c = t.home.contact %}
+{% macro field(name, type="text", required=false, autocomplete=null, maxlength=null, help=null) %}
+<div class="form-field field-{{ name }}">
+  <label class="form-label" for="contact-{{ name }}">{{ c.fields[name].label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</label>
+  <input class="form-control" id="contact-{{ name }}" name="{{ name }}" type="{{ type }}" value="<?= $form->value('{{ name }}') ?>"{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}{% if required %} required{% endif %} aria-describedby="{% if help %}contact-{{ name }}-help {% endif %}contact-{{ name }}-error"<?= $form->invalid('{{ name }}') ?>>
+  {% if help %}
+  <p class="form-text" id="contact-{{ name }}-help">{{ help }}</p>
+  {% endif %}
+  <p class="invalid-feedback" id="contact-{{ name }}-error"><?= $form->error('{{ name }}') ?></p>
+</div>
+{% endmacro %}
+<section class="contact" id="contact" aria-labelledby="contact-title" data-scene="finale">
+  <div class="container">
+    <header class="contact-head">
+      <h2 class="section-title" id="contact-title">{{ c.title_released if released else c.title_beta }}</h2>
+      <p class="section-lead">{{ c.lead_released if released else c.lead_beta }}</p>
+    </header>
+    <p class="contact-mark" aria-hidden="true"></p>
+    <form class="faceplate contact-form" id="contact-form" aria-labelledby="contact-title" method="post" action="{{ url('home') }}#contact" novalidate data-contact-form>
+      <p class="contact-status" role="status" data-form-status><?= $form->status() ?></p>
+      <p class="contact-required">{{ c.required }}</p>
+      <div class="form-field field-subject">
+        <label class="form-label" for="contact-subject">{{ c.fields.subject.label }} <span aria-hidden="true">*</span></label>
+        <select class="form-control" id="contact-subject" name="subject" required aria-describedby="contact-subject-error"<?= $form->invalid('subject') ?>>
+          <option value="">{{ c.fields.subject.placeholder }}</option>
+          {% for id, label in c.subjects %}
+          {% if id != 'beta' or not released %}
+          <option value="{{ id }}"<?= $form->selected('subject', '{{ id }}') ?>>{{ label }}</option>
+          {% endif %}
+          {% endfor %}
+        </select>
+        <p class="invalid-feedback" id="contact-subject-error"><?= $form->error('subject') ?></p>
+      </div>
+      {{ field('name', autocomplete='name', maxlength=80, help=c.fields.name.help) }}
+      {{ field('email', type='email', required=true, autocomplete='email', maxlength=190, help=c.fields.email.help) }}
+      {% if not released %}
+      {{ field('google', type='email', autocomplete='off', maxlength=190, help=c.fields.google.help) }}
+      {{ field('devices', maxlength=160, help=c.fields.devices.help) }}
+      {% endif %}
+      <div class="form-field field-message">
+        <label class="form-label" for="contact-message">{{ c.fields.message.label }}</label>
+        <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="4000" aria-describedby="contact-message-help contact-message-error"<?= $form->invalid('message') ?>><?= $form->value('message') ?></textarea>
+        <p class="form-text" id="contact-message-help" data-only-beta>{{ c.fields.message.help_beta }}</p>
+        <p class="invalid-feedback" id="contact-message-error"><?= $form->error('message') ?></p>
+      </div>
+      <p class="contact-trap" aria-hidden="true"><label>{{ c.trap }}<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="language" value="{{ lang }}">
+      <input type="hidden" name="token" value="<?= $form->token() ?>">
+      <p class="contact-privacy">{{ c.privacy_before }} <a href="{{ url('privacy') }}">{{ c.privacy_link }}</a></p>
+      <button class="key" type="submit" data-label-beta="{{ c.submit_beta }}" data-label-other="{{ c.submit }}" data-label-sending="{{ c.sending }}"><span class="led" aria-hidden="true"></span><span data-label>{{ c.submit if released else c.submit_beta }}</span></button>
+      <script type="application/json" data-form-texts>{{ { errors: c.errors, invalid: c.invalid, success: c.success, failure: c.failure | fill({ email: legal.email }) } | json }}</script>
+    </form>
+  </div>
+</section>
