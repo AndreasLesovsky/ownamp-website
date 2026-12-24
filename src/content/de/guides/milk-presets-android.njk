@@ -5,110 +5,110 @@ order: 11
 short: "MilkDrop-Presets auf Android"
 teaser: "Was in .milk-Dateien steckt, welche Android-Apps sie lesen und wie du Ordner oder ZIP-Dateien importierst."
 title: "MilkDrop-Presets auf Android: .milk-Dateien nutzen"
-description: "So laufen deine .milk-Presets auf Android: welche Apps sie lesen, wie der Import mit Texturen klappt und warum manche anders aussehen oder fehlen."
+description: "So laufen deine .milk-Presets auf Android: welche Apps sie lesen, wie der Import mit Texturen klappt und warum manche anders aussehen oder nicht laden."
 heading: "MilkDrop-Presets auf Android: .milk-Dateien nutzen"
-answer: "Eine .milk-Datei ist eine Textdatei mit den Formeln für ein bewegtes Bild, gemacht für MilkDrop, den Visualizer, den viele von Winamp kennen. Auf Android brauchst du eine App, die solche Dateien ausführt: ProjectM Android, Cometfly, projectM Music Visualizer, Kodi und Poweramp können das. Lass Presets und Texturen zusammen in einem Ordner oder einer ZIP-Datei und importiere alles auf einmal."
+answer: "Du brauchst eine App, die .milk-Dateien abspielt. Für Android gibt es ProjectM Android, Cometfly, projectM Music Visualizer, Kodi und Poweramp. Lass Presets und Texturen zusammen in einem Ordner oder einer ZIP-Datei und importiere alles auf einmal. Eine .milk-Datei ist eine Textdatei mit den Formeln für ein bewegtes Bild, gemacht für MilkDrop, den Visualizer, den viele von Winamp kennen."
 published: 2026-12-24
 updated: 2026-12-24
 related: [music-visualizer-android, winamp-alternative]
 questions:
-  - q: "Laufen .milk2-Dateien auf Android?"
-    a: "In OwnAmp nicht. Sie gehören zu <a href=\"https://github.com/milkdrop2077/MilkDrop3\" rel=\"noopener\">MilkDrop 3</a>, einem späteren Windows-Programm eines anderen Autors, und zeigen zwei Presets zugleich. Bei den anderen Apps hilft ein Blick auf die Seite des Anbieters."
+  - q: "Laufen auch .milk2-Dateien auf Android?"
+    a: "In OwnAmp nicht. Sie gehören zu <a href=\"https://github.com/milkdrop2077/MilkDrop3\" rel=\"noopener\">MilkDrop 3</a>, einem späteren Windows-Programm von einem anderen Entwickler, und zeigen zwei Presets gleichzeitig. Ob eine der anderen Apps damit umgehen kann, steht am ehesten auf der Seite des Anbieters."
   - q: "Warum bleibt das Bild schwarz?"
-    a: "Prüfe zuerst, ob der Visualizer überhaupt Ton bekommt, denn ohne Musik kann ein Preset dunkel bleiben. Sind nur einzelne Presets schwarz, fehlt eine Textur, oder die App konnte den Shader nicht übersetzen."
+    a: "Prüfe zuerst, ob der Visualizer überhaupt Ton bekommt, denn ohne Musik kann ein Preset dunkel bleiben. Sind nur einzelne Presets schwarz, fehlt ihnen eine Textur, oder die App konnte den Shader nicht übersetzen."
   - q: "Wie viel Speicher brauchen Presets?"
     a: "Wenig. Die 552 Dateien der Originalsammlung kommen auf 5&nbsp;MB, die 67 Bilder im Texturpaket von projectM auf 4&nbsp;MB."
   - q: "Kann ich ein Preset ändern?"
-    a: "Ja, in einem Texteditor. In MilkDrop für Windows öffnet die Taste M ein Menü, in dem du es im laufenden Betrieb änderst. Speichere es unter einem neuen Namen und importiere es wie jedes andere."
+    a: "Ja, in jedem Texteditor. In MilkDrop für Windows öffnet die Taste M ein Menü, in dem du das Preset änderst, während es läuft. Speichere es unter einem neuen Namen und importiere es wie jedes andere."
 ---
-<h2>Was eine .milk-Datei ist</h2>
-<p>Eine .milk-Datei ist reiner Text: Einstellungen, Formeln und oft kleine Programme für den Grafikchip, die Shader. Ein Bild steckt nicht darin. Die App berechnet jedes Bild neu, aus der Musik und dem Bild davor, deshalb genügen ein paar Kilobyte. Die 552 Presets der Originalsammlung sind im Schnitt 9&nbsp;KB groß.</p>
-{{ c.shot('visualizer/fractal-bloom', 'Eine Blume aus leuchtenden Blütenblättern, in der Mitte weiß und gelb, zum Rand hin blau und violett', 'Fractal Bloom, ein Preset aus OwnAmp. Dahinter stecken 10 KB Text in einer .milk-Datei und keine Bilddatei.') }}
-<p>Ryan Geiss {{ c.source('https://www.geisswerks.com/about_milkdrop.html', 'schrieb MilkDrop') }} 2001 als Visualizer für Winamp. Version 2 brachte 2007 die Shader mit und spielt die älteren Presets weiterhin. {{ c.source('https://github.com/projectM-visualizer/projectm', 'projectM') }}, eine freie Bibliothek, die MilkDrop nachbaut, hat das Format auf andere Systeme gebracht, auch auf Android.</p>
+<h2>Was ist eine .milk-Datei?</h2>
+<p>Eine .milk-Datei ist reiner Text mit Einstellungen, Formeln und oft auch kleinen Programmen für den Grafikchip, den Shadern. Ein Bild steckt nicht drin. Die App berechnet es laufend neu, aus der Musik und dem Bild davor, deshalb genügen ein paar Kilobyte. Die 552 Presets der Originalsammlung von MilkDrop sind im Schnitt 9&nbsp;KB groß.</p>
+{{ c.shot('visualizer/fractal-bloom', 'Eine Blume aus leuchtenden Blütenblättern, in der Mitte weiß und gelb, zum Rand hin blau und violett', 'Fractal Bloom, ein Preset aus OwnAmp: 10 KB Text in einer .milk-Datei, kein einziges Bild') }}
+<p>Ryan Geiss {{ c.source('https://www.geisswerks.com/about_milkdrop.html', 'schrieb MilkDrop') }} 2001 als Visualizer für Winamp. Mit Version 2 kamen 2007 die Shader dazu, die älteren Presets laufen darin weiterhin. {{ c.source('https://github.com/projectM-visualizer/projectm', 'projectM') }}, eine freie Programmbibliothek, die MilkDrop nachbaut, hat das Format auf andere Systeme gebracht, auch auf Android.</p>
 
-<h2>Woher Presets kommen und wem sie gehören</h2>
-<p>Die meisten Presets wurden ohne Lizenz weitergegeben, auch die Originalsammlung, und deshalb ist die Rechtslage unklar. Das Projekt projectM {{ c.source('https://github.com/projectM-visualizer/presets-cream-of-the-crop/blob/master/LICENSE.md', 'schreibt zu seinem größten Paket') }}, dass das Urheberrecht theoretisch bei den einzelnen Autoren liegt. Es behandelt die Presets als gemeinfrei, weil sie seit zwei Jahrzehnten frei kursieren, und entfernt eines, wenn sein Autor darum bittet. Das ist eine Annahme, keine Lizenz. Darum empfiehlt dieser Ratgeber keine Sammlung, und OwnAmp kommt ohne die Originale.</p>
+<h2>Woher bekommst du Presets, und wem gehören sie?</h2>
+<p>Die meisten Presets wurden ohne Lizenz weitergegeben, auch die der Originalsammlung, und deshalb ist die Rechtslage unklar. Das Projekt projectM {{ c.source('https://github.com/projectM-visualizer/presets-cream-of-the-crop/blob/master/LICENSE.md', 'schreibt zu seinem größten Paket') }}, dass das Urheberrecht theoretisch bei den einzelnen Autoren liegt. Es behandelt die Presets trotzdem als gemeinfrei, weil sie seit zwei Jahrzehnten frei im Umlauf sind, und nimmt eines heraus, wenn der Autor darum bittet. Das ist eine Annahme und keine Lizenz. Darum empfehle ich hier keine Sammlung, und auch in OwnAmp sind die Originale nicht dabei.</p>
 <p>So kommst du an Presets:</p>
 <ul>
   <li>Manche Apps bieten selbst eine Sammlung an, zum Beispiel ProjectM Android und Cometfly.</li>
-  <li>Ist auf einem Windows-PC noch Winamp mit MilkDrop installiert, sieh im Programmordner unter Plugins\Milkdrop2 nach. Die Ordner heißen presets und textures.</li>
-  <li>Veröffentlicht jemand eigene Presets, sieh nach, ob eine Lizenz dabei ist, oder frag nach.</li>
+  <li>Wenn du noch einen Windows-PC mit Winamp und MilkDrop hast, sieh im Programmordner von Winamp unter Plugins\Milkdrop2 nach. Die Ordner heißen presets und textures. Was du sonst noch vom PC mitnehmen kannst, steht im Ratgeber zu <a href="{{ url('winamp-alternative') }}">Winamp-Alternativen</a>.</li>
+  <li>Wenn jemand eigene Presets ins Netz stellt, schau, ob eine Lizenz dabei ist, oder frag nach.</li>
   <li>Schreib selbst welche. Ein Texteditor genügt, und Geiss erklärt die Variablen in seiner englischen {{ c.source('https://www.geisswerks.com/milkdrop/milkdrop_preset_authoring.html', 'Anleitung') }}.</li>
 </ul>
 
-<h2>Welche Android-Apps .milk-Dateien lesen</h2>
+<h2>Welche Android-Apps lesen .milk-Dateien?</h2>
 <table>
-  <caption>Apps, die deine eigenen .milk-Presets zeigen, nach Angaben der Anbieter vom Dezember 2026</caption>
+  <caption>Apps für deine eigenen .milk-Presets, nach Angaben der Anbieter vom Dezember 2026</caption>
   <thead>
     <tr><th scope="col">App</th><th scope="col">Tonquelle</th><th scope="col">Eigene Presets</th><th scope="col">Preis</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">{{ c.source('https://projectm-android.neerdael.nl/custom-packs/', 'ProjectM Android') }}</th><td>Mikrofon oder andere Apps</td><td>Eine ZIP-Datei, geschickt von einem zweiten Gerät im selben Netz</td><td>Kostenlos, quelloffen (F-Droid)</td></tr>
-    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.hyphen05.cometfly', 'Cometfly') }}</th><td>Andere Apps oder Mikrofon</td><td>.milk- und ZIP-Dateien</td><td>Kostenlos, Extras gegen eine einmalige Zahlung</td></tr>
-    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.psperl.prjM', 'projectM Music Visualizer') }}</th><td>Andere Apps oder Mikrofon</td><td>Mit dem bezahlten Upgrade</td><td>Kostenlos, Upgrade kostenpflichtig</td></tr>
-    <tr><th scope="row">{{ c.source('https://github.com/xbmc/visualization.projectm', 'Kodi mit dem Add-on projectM') }}</th><td>Musik, die in Kodi läuft</td><td>Ein Ordner, den du in den Einstellungen des Add-ons wählst</td><td>Kostenlos, quelloffen</td></tr>
-    <tr><th scope="row">{{ c.source('https://github.com/maxmpz/powerampapi/blob/master/poweramp_vis_presets_example/readme.md', 'Poweramp') }}</th><td>Musik, die in Poweramp läuft</td><td>Verpackt als Zusatz-App; an den Preset-Ordner kommen Dateimanager seit Android 10 nicht mehr heran</td><td>15 Tage kostenlos, danach kostenpflichtig</td></tr>
+    <tr><th scope="row">{{ c.source('https://projectm-android.neerdael.nl/custom-packs/', 'ProjectM Android') }}</th><td>Mikrofon oder andere Apps</td><td>Eine ZIP-Datei, die du von einem zweiten Gerät im selben Netzwerk schickst</td><td>Kostenlos, quelloffen (F-Droid)</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.hyphen05.cometfly', 'Cometfly') }}</th><td>Andere Apps oder Mikrofon</td><td>.milk- und ZIP-Dateien</td><td>Kostenlos, für Extras zahlst du einmal</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.psperl.prjM', 'projectM Music Visualizer') }}</th><td>Andere Apps oder Mikrofon</td><td>Mit dem kostenpflichtigen Upgrade</td><td>Kostenlos, Upgrade kostenpflichtig</td></tr>
+    <tr><th scope="row">{{ c.source('https://github.com/xbmc/visualization.projectm', 'Kodi mit dem Add-on projectM') }}</th><td>Musik, die in Kodi läuft</td><td>Ein Ordner, den du in den Einstellungen des Add-ons auswählst</td><td>Kostenlos, quelloffen</td></tr>
+    <tr><th scope="row">{{ c.source('https://github.com/maxmpz/powerampapi/blob/master/poweramp_vis_presets_example/readme.md', 'Poweramp') }}</th><td>Musik, die in Poweramp läuft</td><td>Verpackt als Zusatz-App. An den Preset-Ordner kommen Dateimanager seit Android 10 nicht mehr heran.</td><td>15 Tage kostenlos, danach kostenpflichtig</td></tr>
   </tbody>
 </table>
-<p>Alle außer Poweramp bauen auf projectM auf. Poweramp übersetzt Presets mit eigenem Code, und sein Entwickler sagt offen, dass nicht jedes lädt oder richtig aussieht. Wie die ersten drei an den Ton anderer Apps kommen, steht im Ratgeber zu <a href="{{ url('music-visualizer-android') }}">Visualizern</a>.</p>
+<p>Alle außer Poweramp bauen auf projectM auf. Poweramp übersetzt Presets mit eigenem Code, und sein Entwickler schreibt offen, dass nicht jedes lädt oder richtig aussieht. Wie die ersten drei an den Ton anderer Apps kommen, steht im Ratgeber zu <a href="{{ url('music-visualizer-android') }}">Visualizern</a>.</p>
 
 <h2>Warum die Texturen mitmüssen</h2>
-<p>Manche Presets zeichnen mit Bilddateien, den Texturen, und können ohne sie flach oder dunkel aussehen. In der Originalsammlung sind das 70 von 552. Ein Preset ruft sein Bild über den Dateinamen ohne Endung auf. Kopiere die Texturen also zusammen mit den Presets und benenne sie nicht um. Fehlt eine, setzt projectM ohne jeden Hinweis ein leeres Bild an ihre Stelle.</p>
+<p>Manche Presets verwenden Bilddateien, sogenannte Texturen, und können ohne sie flach oder dunkel aussehen. In der Originalsammlung sind das 70 von 552. Ein Preset findet sein Bild über den Dateinamen ohne Endung. Kopiere die Texturen also zusammen mit den Presets und benenne sie nicht um. Fehlt eine, setzt projectM ohne jeden Hinweis ein leeres Bild ein.</p>
 
 <h2>Warum ein Preset anders aussieht oder nicht lädt</h2>
-<p>In keiner dieser Apps läuft das ursprüngliche MilkDrop. Jede übersetzt die Presets, und daher kommen die Unterschiede:</p>
+<p>In keiner dieser Apps läuft das originale MilkDrop. Jede übersetzt die Presets, und dabei entstehen die Unterschiede.</p>
 <ul>
-  <li>Die Shader sind für DirectX geschrieben, Smartphones zeichnen sie mit OpenGL ES. Was die Übersetzung nicht versteht, erscheint vereinfacht oder gar nicht.</li>
-  <li>Manche Presets nehmen ein zufälliges Bild und sehen deshalb jedes Mal anders aus.</li>
-  <li>Die alten Presets entstanden für PC-Monitore. Dreh das Smartphone quer, bevor du eines beurteilst.</li>
+  <li>Die Shader sind für DirectX geschrieben, auf dem Handy laufen sie mit OpenGL ES. Was sich nicht übersetzen lässt, erscheint vereinfacht oder gar nicht.</li>
+  <li>Manche Presets wählen ihr Bild zufällig aus und sehen deshalb jedes Mal anders aus.</li>
+  <li>Die alten Presets sind für PC-Monitore gemacht. Dreh das Handy quer, bevor du eines beurteilst.</li>
   <li>Viele zählen Bilder statt Sekunden. Bei 120 Bildern pro Sekunde laufen sie doppelt so schnell wie bei 60.</li>
 </ul>
-<p>In meinem Test mit projectM auf dem Android-Emulator luden 11 der 552 Originale nicht, also 2 Prozent. Für ein echtes Smartphone gibt es noch keine Zahl.</p>
+<p>In meinem Test mit projectM im Android-Emulator ließen sich 11 der 552 Originale nicht laden, das sind 2 Prozent. Für ein echtes Handy gibt es noch keine Zahl.</p>
 
 <h2>Sicherheit: Presets sind kleine Programme</h2>
-<p>Behandle eine .milk-Datei wie ein Programm, nicht wie ein Bild. Ihre {{ c.source('https://github.com/projectM-visualizer/projectm-eval/blob/master/docs/Expression-Syntax.md', 'Sprache') }} kann rechnen und sich Werte merken, hat aber keine Befehle für Dateien oder das Netz. Das Risiko ist eine Lücke in der App, die sie liest: Ein kaputtes Preset kann die App zum Absturz bringen, und ein bösartiges könnte versuchen, so eine Lücke auszunutzen.</p>
+<p>Geh mit einer .milk-Datei um wie mit einem Programm und nicht wie mit einem Bild. Ihre {{ c.source('https://github.com/projectM-visualizer/projectm-eval/blob/master/docs/Expression-Syntax.md', 'Formelsprache') }} kann rechnen und sich Werte merken, hat aber keine Befehle für Dateien oder das Netz. Gefährlich wird es, wenn die App, die sie liest, eine Lücke hat. Ein kaputtes Preset kann die App zum Absturz bringen, und ein bösartiges könnte versuchen, so eine Lücke auszunutzen.</p>
 {% call c.note('Vor dem Import') %}
-<p>Nimm Presets nur aus Quellen, denen du vertraust. Fremde Presets können außerdem stark blitzen, ein Risiko für Menschen mit fotosensibler Epilepsie.</p>
+<p>Nimm Presets nur aus Quellen, denen du vertraust. Manche blitzen außerdem stark, und das ist ein Risiko für Menschen mit fotosensibler Epilepsie.</p>
 {% endcall %}
 
 <h2>Presets in OwnAmp importieren</h2>
-<p>OwnAmp übernimmt .milk-Presets mit ihren Texturen aus einem Ordner oder einer ZIP-Datei auf dem Smartphone und lädt nichts herunter. Die Seite dafür findest du unter „Einstellungen &gt; Visualizer &gt; Presets“.</p>
+<p>OwnAmp importiert .milk-Presets mit ihren Texturen aus einem Ordner oder einer ZIP-Datei auf dem Handy und lädt nichts herunter. Die Seite dafür findest du unter „Einstellungen &gt; Visualizer &gt; Presets“.</p>
 <h3>Aus einem Ordner</h3>
 <ol>
-  <li>Leg Presets und Texturen in einen Ordner auf dem Smartphone, zum Beispiel Documents/Presets. Unterordner sind in Ordnung.</li>
-  <li>Tippe auf „Aus einem Ordner“ und öffne diesen Ordner in der Auswahl von Android. Den Ordner „Download“ selbst und die oberste Ebene des Speichers {{ c.source('https://developer.android.com/training/data-storage/shared/documents-files', 'lehnt Android ab') }}; ein Ordner innerhalb von „Download“ geht.</li>
+  <li>Leg Presets und Texturen in einen Ordner auf dem Handy, zum Beispiel Documents/Presets. Unterordner sind kein Problem.</li>
+  <li>Tippe auf „Aus einem Ordner“ und such diesen Ordner in dem Fenster aus, das Android öffnet. Den Ordner „Download“ selbst und die oberste Ebene des Speichers {{ c.source('https://developer.android.com/training/data-storage/shared/documents-files', 'lässt Android nicht zu') }}, ein Ordner innerhalb von „Download“ geht.</li>
   <li>Tippe auf „Diesen Ordner verwenden“ und dann auf „Zulassen“.</li>
-  <li>Lies das Ergebnis, zum Beispiel: „Presets“ hinzugefügt: 120 Presets, 14 Texturen. In einer zweiten Zeile steht, wie viele Dateien ausgelassen wurden und warum.</li>
+  <li>Danach siehst du das Ergebnis, zum Beispiel: „Presets“ hinzugefügt: 120 Presets, 14 Texturen. In einer zweiten Zeile steht, wie viele Dateien ausgelassen wurden und warum.</li>
 </ol>
 <h3>Aus einer ZIP-Datei</h3>
 <ol>
-  <li>Kopiere die ZIP-Datei auf das Smartphone. Sie darf im Ordner „Download“ liegen.</li>
+  <li>Kopiere die ZIP-Datei aufs Handy. Sie darf auch im Ordner „Download“ liegen.</li>
   <li>Tippe auf „Aus einer ZIP-Datei“ und wähle sie aus.</li>
   <li>Die Sammlung heißt dann wie die ZIP-Datei, und das Ergebnis erscheint wie oben.</li>
 </ol>
 <h3>Die neuen Presets ansehen</h3>
-<p>Spiel einen Titel und tippe im Player auf die Taste mit der Welle. Tippe auf das Bild und dann auf den Namen des Presets: Die Liste geht auf, und „Hinzugefügt“ unter dem Suchfeld beschränkt sie auf deine eigenen. Der Papierkorb auf der Seite „Presets“ entfernt eine Sammlung aus der App; dein Ordner oder deine ZIP-Datei bleibt, wie sie ist.</p>
+<p>Starte einen Titel und tippe im Player auf die Taste mit der Welle. Tippe dann auf das Bild und auf den Namen des Presets, damit die Liste aufgeht. Mit „Hinzugefügt“ unter dem Suchfeld siehst du nur noch die importierten. Willst du eine Sammlung wieder loswerden, tippe auf der Seite „Presets“ auf den Papierkorb. Das entfernt sie nur aus der App, an deinem Ordner oder deiner ZIP-Datei ändert sich nichts.</p>
 {{ c.shots([
-  { name: 'screens/hifi-dark-presets-' + lang, alt: 'Visualizer-Presets im Theme Hi-Fi: 31 Presets sind mitgeliefert, darunter stehen die Tasten „Aus einem Ordner“ und „Aus einer ZIP-Datei“', caption: 'Beide Wege für den Import stehen auf dieser Seite.' },
+  { name: 'screens/hifi-dark-presets-' + lang, alt: 'Visualizer-Presets im Theme Hi-Fi: 31 Presets sind mitgeliefert, darunter stehen die Tasten „Aus einem Ordner“ und „Aus einer ZIP-Datei“', caption: 'Auf dieser Seite startest du den Import.' },
   { name: 'screens/hifi-dark-player-' + lang, alt: 'Player von OwnAmp im dunklen Theme Hi-Fi: Cover, bernsteinfarbene Anzeige, Tasten für die Wiedergabe und unten eine Reihe kleiner Tasten', caption: 'Die Taste mit der Welle in der unteren Reihe öffnet den Visualizer.' }
 ]) }}
-<h3>Grenzen</h3>
+<h3>Was sich importieren lässt</h3>
 <table>
-  <caption>Was der Import übernimmt</caption>
+  <caption>Welche Dateien OwnAmp nimmt und welche nicht</caption>
   <thead>
-    <tr><th scope="col">Teil</th><th scope="col">Übernommen</th><th scope="col">Nicht übernommen</th></tr>
+    <tr><th scope="col">Was</th><th scope="col">Geht</th><th scope="col">Geht nicht</th></tr>
   </thead>
   <tbody>
     <tr><th scope="row">Presets</th><td>.milk-Textdateien bis 1&nbsp;MB</td><td>.milk2</td></tr>
     <tr><th scope="row">Texturen</th><td>JPG, PNG und BMP bis 32&nbsp;MB, verkleinert auf höchstens 2.048 Pixel je Seite</td><td>TGA und DDS</td></tr>
     <tr><th scope="row">Archive</th><td>ZIP</td><td>RAR, 7z, ZIP mit Passwort</td></tr>
-    <tr><th scope="row">Anzahl</th><td>Bis zu 50.000 Dateien auf einmal</td><td>Sind es mehr, wird nichts hinzugefügt</td></tr>
+    <tr><th scope="row">Anzahl</th><td>Bis zu 50.000 Dateien auf einmal</td><td>Mehr als 50.000, dann wird nichts hinzugefügt</td></tr>
   </tbody>
 </table>
 <ul>
-  <li>Texturen im Format TGA oder DDS liest ProjectM Android. Für OwnAmp wandelst du sie in PNG um und behältst die Namen bei.</li>
-  <li>Presets von anderen laufen mit 60 Bildern pro Sekunde, die eigenen der App mit bis zu 120.</li>
-  <li>Ein Preset, das nicht lädt, wird übersprungen. Stürzt die App ab oder wird sie beendet, während eines zu sehen ist, bleibt es draußen, bis du es in der Liste auswählst.</li>
-  <li>Jedes Bild wird decodiert und neu geschrieben, bevor ein Preset es benutzen darf. Einen eigenen, abgeschotteten Bereich für Presets gibt es nicht.</li>
-  <li>OwnAmp hat keinen Editor für Presets und folgt nur der Musik, die es selbst spielt.</li>
+  <li>Texturen als TGA oder DDS kann ProjectM Android lesen. Für OwnAmp wandelst du sie in PNG um und behältst die Namen bei.</li>
+  <li>Presets von anderen laufen mit 60 Bildern pro Sekunde, die mitgelieferten mit bis zu 120.</li>
+  <li>Ein Preset, das nicht lädt, wird übersprungen. Stürzt die App ab oder wird sie beendet, während eines läuft, kommt es erst wieder, wenn du es in der Liste auswählst.</li>
+  <li>Jedes Bild wird decodiert und neu gespeichert, bevor ein Preset es verwenden darf. Einen eigenen, abgeschotteten Bereich für Presets gibt es aber nicht.</li>
+  <li>OwnAmp hat keinen Editor für Presets, und der Visualizer reagiert nur auf Musik, die die App selbst spielt.</li>
 </ul>

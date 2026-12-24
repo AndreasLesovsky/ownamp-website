@@ -3,110 +3,110 @@ slug: musik-visualizer-android
 group: visual
 order: 10
 short: "Musik-Visualizer für Android"
-teaser: "Welche das Mikrofon brauchen, warum manche bei Streaming stillstehen und was der Bass im Bild bewegt."
+teaser: "Welche das Mikrofon brauchen, warum manche auf Streaming-Apps nicht reagieren und was der Bass im Bild bewegt."
 title: "Musik-Visualizer für Android: Welcher passt zu deiner Musik?"
-description: "Für eigene Dateien oder Streaming: welche Visualizer das Mikrofon brauchen, warum manche stillstehen und was du über Akku und Blitzlicht wissen solltest."
+description: "Eigene Dateien oder Streaming? Welche Visualizer das Mikrofon brauchen, warum manche nicht reagieren und was du über Akku und Lichtblitze wissen solltest."
 heading: "Musik-Visualizer für Android: Welcher passt zu deiner Musik?"
-answer: "Hast du deine Musik als Dateien auf dem Handy, nimm einen Player mit eingebautem Visualizer. Er zeichnet aus dem Signal, das er ohnehin decodiert, und braucht für das Bild weder das Mikrofon noch eine Bildschirmaufnahme. Für eine Streaming-App brauchst du einen Visualizer, der über das Mikrofon lauscht oder den Ton anderer Apps mitschneidet, und manche Streaming-Apps sperren den Mitschnitt."
+answer: "Wenn deine Musik als Dateien auf dem Handy liegt, nimm einen Player mit eingebautem Visualizer. Der hat das Tonsignal ohnehin und braucht für das Bild weder das Mikrofon noch eine Bildschirmaufnahme. Für eine Streaming-App brauchst du einen Visualizer, der über das Mikrofon mithört oder den Ton anderer Apps mitschneidet. Manche Streaming-Apps lassen das Mitschneiden allerdings nicht zu."
 published: 2026-12-24
 updated: 2026-12-24
 related: [milk-presets-android, offline-music-player, winamp-alternative]
 questions:
   - q: "Funktioniert ein Visualizer mit Bluetooth-Kopfhörern?"
-    a: "Ja, wenn er im Player sitzt oder die Wiedergabe mitschneidet. Über das Mikrofon hört er nichts, weil im Raum kein Ton ankommt. Bei OwnAmp blieben Bild und Beat auch über Bluetooth beisammen, ausprobiert mit einem einzigen Paar Kopfhörer, den Soundcore Liberty 5."
-  - q: "Gibt es die Bilder auch als Live-Hintergrund?"
-    a: "Bei manchen Apps, gegen Bezahlung: Cometfly und projectM Music Visualizer bieten ihn in ihren Kaufversionen an. OwnAmp hat keinen Live-Hintergrund."
-  - q: "Gibt es so etwas für den Fernseher?"
-    a: "Ja. <a href=\"https://github.com/johnneerdael/ProjectM-Android\" rel=\"noopener\">ProjectM TV</a> ist kostenlos und für Android TV und Google TV gemacht, auch Eyedrop und Cometfly laufen dort. OwnAmp gibt es nicht für den Fernseher, und es überträgt auch nichts dorthin."
+    a: "Ja, wenn er in den Player eingebaut ist oder die Wiedergabe mitschneidet. Über das Mikrofon hört er nichts, weil im Raum nichts zu hören ist. Bei OwnAmp hat das Bild auch über Bluetooth zum Beat gepasst. Ausprobiert habe ich das aber nur mit einem Paar Kopfhörer, den Soundcore Liberty 5."
+  - q: "Gibt es Visualizer auch als Live-Hintergrund?"
+    a: "Ja, in den kostenpflichtigen Versionen von Cometfly und projectM Music Visualizer. OwnAmp hat keinen Live-Hintergrund."
+  - q: "Gibt es so etwas auch für den Fernseher?"
+    a: "Ja. <a href=\"https://github.com/johnneerdael/ProjectM-Android\" rel=\"noopener\">ProjectM TV</a> ist kostenlos und für Android TV und Google TV gemacht, und auch Eyedrop und Cometfly laufen dort. OwnAmp gibt es nicht für den Fernseher, und es kann das Bild auch nicht dorthin übertragen."
   - q: "Verändert ein Visualizer den Klang?"
-    a: "Nein. Er liest eine Kopie des Signals, und die Wiedergabe läuft unberührt weiter."
+    a: "Nein. Er bekommt nur eine Kopie des Signals, an der Wiedergabe ändert sich nichts."
 ---
-<h2>Eigene Dateien oder Streaming: Das entscheidet</h2>
-<p>Es kommt darauf an, woher die Musik stammt. Für Dateien auf dem Smartphone ist ein Player mit eingebautem Visualizer der einfache Weg: Das Bild folgt dem Titel, den er spielt, auch wenn du Kopfhörer trägst. Kommt der Ton aus einer Streaming-App, aus einem Video oder vom Plattenspieler im Zimmer, brauchst du eine App, die von außen zuhört.</p>
+<h2>Eigene Dateien oder Streaming?</h2>
+<p>Welcher Visualizer passt, hängt davon ab, woher die Musik kommt. Für Dateien auf dem Handy ist ein Player mit eingebautem Visualizer am einfachsten. Das Bild richtet sich nach dem Titel, den er gerade spielt, auch wenn du Kopfhörer trägst. Kommt der Ton aus einer Streaming-App, aus einem Video oder vom Plattenspieler im Zimmer, brauchst du eine App, die von außen mithört.</p>
 
 <h2>Was ein Visualizer hört und was du ihm erlauben musst</h2>
-<p>Ein Visualizer kommt auf vier Wegen an die Musik. Auf dreien davon hört er von außen zu, und dafür verlangt Android immer die Berechtigung für das Mikrofon, auch wenn die App gar nicht in den Raum horcht.</p>
+<p>Ein Visualizer kann auf vier Wegen an die Musik kommen. Bei dreien davon hört er von außen mit, und dafür musst du unter Android immer das Mikrofon freigeben, auch wenn die App gar nicht in den Raum hineinhört.</p>
 <table>
-  <caption>Vier Wege zur Musik unter Android</caption>
+  <caption>Vier Wege, auf denen ein Visualizer unter Android an die Musik kommt</caption>
   <thead>
-    <tr><th scope="col">Weg</th><th scope="col">Hört</th><th scope="col">Du erlaubst</th><th scope="col">Schwachstelle</th></tr>
+    <tr><th scope="col">Weg</th><th scope="col">Was er hört</th><th scope="col">Was du erlaubst</th><th scope="col">Nachteil</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Mikrofon</th><td>Den Raum, auch Stimmen</td><td>Mikrofon</td><td>Von Kopfhörern kommt nichts an</td></tr>
-    <tr><th scope="row">Mitschnitt der Wiedergabe, ab Android 10</th><td>Andere Apps, die es zulassen</td><td>Mikrofon und bei jeder Sitzung die Aufnahme-Abfrage von Android</td><td>Die andere App kann ablehnen</td></tr>
-    <tr><th scope="row">Visualizer-Schnittstelle von Android</th><td>Den ganzen Ton des Smartphones oder einen Player</td><td>Mikrofon</td><td>8&nbsp;Bit, mono; Google selbst nennt die Daten unvollständig und von geringer Qualität</td></tr>
-    <tr><th scope="row">Im Player selbst</th><td>Den Titel, den der Player gerade decodiert</td><td>Für das Bild nichts</td><td>Zeigt nur, was dieser Player spielt</td></tr>
+    <tr><th scope="row">Mikrofon</th><td>Alles im Raum, auch Stimmen</td><td>Mikrofon</td><td>Mit Kopfhörern hört er nichts</td></tr>
+    <tr><th scope="row">Mitschnitt der Wiedergabe, ab Android 10</th><td>Andere Apps, die es zulassen</td><td>Mikrofon. Zusätzlich fragt Android jedes Mal, ob die App aufnehmen darf.</td><td>Die andere App kann es verbieten</td></tr>
+    <tr><th scope="row">Visualizer-Schnittstelle von Android</th><td>Alles, was das Handy abspielt, oder einen einzelnen Player</td><td>Mikrofon</td><td>8&nbsp;Bit, mono, laut Google unvollständig und von geringer Qualität</td></tr>
+    <tr><th scope="row">Eingebaut im Player</th><td>Den Titel, den der Player gerade decodiert</td><td>Für das Bild nichts</td><td>Zeigt nur, was dieser Player spielt</td></tr>
   </tbody>
 </table>
-<p>Die ersten drei Zeilen folgen der Dokumentation von Android zum {{ c.source('https://developer.android.com/media/platform/av-capture', 'Mitschneiden der Wiedergabe') }} und zur {{ c.source('https://developer.android.com/reference/android/media/audiofx/Visualizer', 'Visualizer-Schnittstelle') }}.</p>
+<p>Quelle für die ersten drei Zeilen ist die Dokumentation von Android zum {{ c.source('https://developer.android.com/media/platform/av-capture', 'Mitschneiden der Wiedergabe') }} und zur {{ c.source('https://developer.android.com/reference/android/media/audiofx/Visualizer', 'Visualizer-Schnittstelle') }}.</p>
 
-<h2>Warum manche Visualizer bei einer Streaming-App stillstehen</h2>
-<p>Die Streaming-App kann den Mitschnitt verbieten. Jede Android-App legt selbst fest, ob andere ihre Wiedergabe aufnehmen dürfen. Sagt sie Nein, empfängt der Visualizer nur Stille. Die Dokumentation von {{ c.source('https://github.com/timschneeb/RootlessJamesDSP', 'RootlessJamesDSP') }}, einem Equalizer, der sich den Ton auf demselben Weg holt, führt Spotify, Chrome und SoundCloud als gesperrt auf, YouTube Music, Deezer und Apple Music als nutzbar. Manche Visualizer haben einen zweiten Weg: Cometfly gibt an, dass seine Tonquelle „Phone playback“ {{ c.source('https://comettea.com/cometfly/help/', 'mit jeder Musik-App funktioniert') }}, der Mitschnitt aber einen volleren Klang bekommt.</p>
-<p>Bewegt sich nichts, probiere Folgendes:</p>
+<h2>Warum sich bei manchen Streaming-Apps nichts bewegt</h2>
+<p>Die Streaming-App kann das Mitschneiden verbieten. Unter Android legt jede App selbst fest, ob andere ihre Wiedergabe aufnehmen dürfen. Erlaubt sie es nicht, bekommt der Visualizer nur Stille. {{ c.source('https://github.com/timschneeb/RootlessJamesDSP', 'RootlessJamesDSP') }} ist ein Equalizer, der sich den Ton auf demselben Weg holt. In seiner Dokumentation steht, wo das geht und wo nicht: Spotify, Chrome und SoundCloud sind gesperrt, YouTube Music, Deezer und Apple Music funktionieren. Manche Visualizer kommen auch anders an den Ton. Cometfly hat dafür die Tonquelle „Phone playback“. {{ c.source('https://comettea.com/cometfly/help/', 'Laut Anbieter') }} funktioniert sie mit jeder Musik-App, beim Mitschneiden bekommt der Visualizer aber mehr vom Klang mit.</p>
+<p>Wenn sich nichts bewegt, probiere Folgendes:</p>
 <ol>
-  <li>Bestätige die Aufnahme-Abfrage von Android noch einmal. Die Zustimmung gilt nur für eine Sitzung.</li>
-  <li>Bietet der Visualizer mehrere Tonquellen an, nimm eine andere. Mit dem Mikrofon muss die Musik über einen Lautsprecher laufen.</li>
-  <li>Hast du das Album als Dateien, spiel es in einem Player, der einen eigenen Visualizer hat.</li>
+  <li>Stimm der Aufnahme noch einmal zu, wenn Android danach fragt. Die Erlaubnis gilt nur für eine Sitzung.</li>
+  <li>Nimm eine andere Tonquelle, falls der Visualizer mehrere anbietet. Beim Mikrofon muss die Musik über einen Lautsprecher laufen.</li>
+  <li>Wenn du das Album auch als Dateien hast, spiel es in einem Player, der einen eigenen Visualizer hat.</li>
 </ol>
 
 <h2>Apps für beide Fälle</h2>
 <h3>Für Streaming und für Musik im Raum</h3>
 <ul>
-  <li>{{ c.source('https://f-droid.org/de/packages/nl.neerdael.projectm/', 'ProjectM Android') }} (F-Droid): kostenlos und quelloffen. Mikrofon oder Mitschnitt, nur im Querformat, 20 Presets dabei und auf Wunsch rund 9.600 weitere als Download.</li>
-  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.hyphen05.cometfly', 'Cometfly') }}: kostenlos ohne Werbung, Extras gegen eine einmalige Zahlung. Folgt anderen Apps oder dem Mikrofon, im Hoch- und im Querformat.</li>
-  <li>{{ c.source('https://play.google.com/store/apps/details?id=net.protyposis.android.eyedrop', 'Eyedrop') }}: kostenlos ohne Werbung, mehr als 80 Presets.</li>
-  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.psperl.prjM', 'projectM Music Visualizer') }}: kostenlos ohne Werbung. Ein Upgrade bringt 9.500 Presets und den Live-Hintergrund.</li>
+  <li>{{ c.source('https://f-droid.org/de/packages/nl.neerdael.projectm/', 'ProjectM Android') }} (F-Droid): kostenlos und quelloffen. Hört über das Mikrofon zu oder schneidet die Wiedergabe mit, läuft nur im Querformat. 20 Presets sind dabei, rund 9.600 weitere kannst du herunterladen.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.hyphen05.cometfly', 'Cometfly') }}: kostenlos und ohne Werbung, für Extras zahlst du einmal. Reagiert auf andere Apps oder auf das Mikrofon, im Hoch- und im Querformat.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=net.protyposis.android.eyedrop', 'Eyedrop') }}: kostenlos und ohne Werbung, mit mehr als 80 Presets.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.psperl.prjM', 'projectM Music Visualizer') }}: kostenlos und ohne Werbung. Ein kostenpflichtiges Upgrade bringt 9.500 Presets und den Live-Hintergrund.</li>
 </ul>
 <h3>Für deine eigenen Dateien</h3>
 <ul>
-  <li>{{ c.source('https://play.google.com/store/apps/details?id=org.xbmc.kodi', 'Kodi') }}: kostenlos und quelloffen. Spielt lokale Musik und zeigt Visualizer über {{ c.source('https://github.com/xbmc/visualization.projectm', 'Add-ons') }}. Für kleinere Smartphones empfehlen es die Entwickler nicht.</li>
-  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.maxmpz.audioplayer', 'Poweramp') }}: 15 Tage kostenlos, danach kostenpflichtig. Spielt lokale Dateien und Radiostreams, mit .milk-Presets und einem Spektrum.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=org.xbmc.kodi', 'Kodi') }}: kostenlos und quelloffen. Spielt eigene Musikdateien und zeigt Visualizer über {{ c.source('https://github.com/xbmc/visualization.projectm', 'Add-ons') }}. Für kleinere Handys empfehlen es die Entwickler selbst nicht.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.maxmpz.audioplayer', 'Poweramp') }}: 15 Tage kostenlos, danach kostenpflichtig. Spielt eigene Dateien und Radiostreams, mit .milk-Presets und einem Spektrum.</li>
 </ul>
-<p>Diese Angaben stammen von den Seiten der Anbieter, nicht aus einem Test.</p>
+<p>Die Angaben stammen von den Anbietern, getestet habe ich die Apps nicht.</p>
 
 <h2>Akku und Display</h2>
-<p>Ein Visualizer kostet doppelt Strom: Das Display bleibt an, und der Grafikchip zeichnet je nach App 30 bis 120 Bilder pro Sekunde. Google {{ c.source('https://developer.android.com/develop/background-work/background-tasks/awake/screen-on', 'warnt Entwickler') }}, dass ein dauernd eingeschaltetes Display den Akku schnell leeren kann. Drei Dinge helfen:</p>
+<p>Ein Visualizer kostet aus zwei Gründen Strom: Das Display bleibt an, und der Grafikchip zeichnet je nach App 30 bis 120 Bilder pro Sekunde. Google {{ c.source('https://developer.android.com/develop/background-work/background-tasks/awake/screen-on', 'warnt Entwickler') }} davor, dass ein dauernd eingeschaltetes Display den Akku schnell leeren kann. Drei Dinge helfen:</p>
 <ul>
-  <li>Stell das Display auf 60&nbsp;Hz. Auf Galaxy-Smartphones geht das unter „Einstellungen &gt; Anzeige &gt; Bewegungsglättung &gt; Standard“, und Samsung {{ c.source('https://www.samsung.com/ch/support/mobile-devices/meet-the-next-level-of-brighter-and-smoother-display-on-the-galaxy-s22-series/', 'empfiehlt es') }}, um den Akku zu schonen.</li>
+  <li>Stell das Display auf 60&nbsp;Hz. Auf einem Galaxy geht das unter „Einstellungen &gt; Anzeige &gt; Bewegungsglättung &gt; Standard“, und Samsung {{ c.source('https://www.samsung.com/ch/support/mobile-devices/meet-the-next-level-of-brighter-and-smoother-display-on-the-galaxy-s22-series/', 'empfiehlt es') }}, wenn du den Akku schonen willst.</li>
   <li>Dreh die Helligkeit herunter.</li>
-  <li>Schließ den Visualizer, wenn du nicht mehr hinschaust. In einem Player läuft die Musik weiter.</li>
+  <li>Schließ den Visualizer, wenn du nicht mehr hinschaust. Ist er in den Player eingebaut, läuft die Musik weiter.</li>
 </ul>
 
 <h2>Blitzende Bilder und fotosensible Epilepsie</h2>
-<p>Viele Presets blitzen im Takt, und blitzendes Licht kann bei Menschen mit fotosensibler Epilepsie Anfälle auslösen. Die britische {{ c.source('https://epilepsysociety.org.uk/understanding-epilepsy/photosensitive-epilepsy', 'Epilepsy Society') }} beziffert ihren Anteil auf rund 3 Prozent aller Menschen mit Epilepsie. Übliche Auslöser sind 3 bis 30 Blitze pro Sekunde, vor allem 16 bis 25. Anfälle durch kleine Displays in der Hand sind selten, aber möglich.</p>
-<p>Für Websites liegt die {{ c.source('https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html', 'Grenze des W3C') }} bei drei Blitzen in einer Sekunde. Ein Visualizer-Preset verspricht nichts dergleichen. ProjectM Android hat eine Auswahl namens „No strobe“ und schreibt selbst dazu, dass sie keine Garantie ist.</p>
-{% call c.note('Wenn du oder deine Gäste auf Blitzlicht reagieren') %}
-<p>Schau in einem hellen Raum zu, mit Abstand und mit Pausen. Der Rat der Epilepsy Society bei einem plötzlichen Auslöser: wegdrehen, ein Auge ganz mit der Hand abdecken und die Augen nicht schließen, weil das selbst ein Flackern erzeugen kann.</p>
+<p>Viele Presets blitzen im Takt, und blitzendes Licht kann bei Menschen mit fotosensibler Epilepsie Anfälle auslösen. Laut der britischen {{ c.source('https://epilepsysociety.org.uk/understanding-epilepsy/photosensitive-epilepsy', 'Epilepsy Society') }} sind das rund 3 Prozent aller Menschen mit Epilepsie. Übliche Auslöser sind 3 bis 30 Blitze pro Sekunde, vor allem 16 bis 25. Anfälle durch kleine Displays in der Hand sind selten, aber möglich.</p>
+<p>Für Websites liegt die {{ c.source('https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html', 'Grenze des W3C') }} bei drei Blitzen innerhalb einer Sekunde. Bei Presets garantiert dir das niemand. ProjectM Android bietet zwar die Option „No strobe“ an, schreibt aber selbst dazu, dass sie keine Garantie ist.</p>
+{% call c.note('Wenn du oder deine Gäste empfindlich auf Lichtblitze reagieren') %}
+<p>Schau in einem hellen Raum zu, mit Abstand und mit Pausen. Wenn es plötzlich zu blitzen anfängt, rät die Epilepsy Society, sich wegzudrehen und ein Auge vollständig mit der Hand abzudecken. Mach die Augen nicht zu, denn auch das kann ein Flackern erzeugen.</p>
 {% endcall %}
 
 <h2>Was OwnAmp kann und was nicht</h2>
-<p>Bei OwnAmp sitzt der Visualizer im Player und zeichnet aus der Musik, die die App selbst spielt, ohne Mikrofon. Die Taste mit der Welle öffnet ihn. Tippe auf das Bild, um die Bedienelemente zu sehen, und auf den Namen des Presets, um die Liste zu öffnen. Was du dort auswählst, bleibt; mit „Zufällig wechseln“ kommt alle 30 Sekunden ein anderes.</p>
+<p>In OwnAmp gehört der Visualizer zum Player. Er reagiert auf die Musik, die die App selbst spielt, und braucht kein Mikrofon. Die Taste mit der Welle öffnet ihn. Tippe auf das Bild, damit die Bedienelemente erscheinen, und dann auf den Namen des Presets, um die Liste zu öffnen. Das Preset, das du dort auswählst, bleibt, bis du ein anderes nimmst. Mit „Zufällig wechseln“ kommt alle 30 Sekunden ein neues.</p>
 <h3>Was Bass, Mitten und Höhen bewegen</h3>
-<p>Die 31 mitgelieferten Presets sind für die App geschrieben. Davon zerlegen 25 die Musik in 28 Bänder von 42&nbsp;Hz bis 16&nbsp;kHz, und 16 bilden daraus Bass, Mitten und Höhen und finden den Beat in den tiefen Tönen.</p>
+<p>Die 31 mitgelieferten Presets sind eigens für die App geschrieben. Davon teilen 25 die Musik in 28 Bänder von 42&nbsp;Hz bis 16&nbsp;kHz auf, und 16 fassen diese Bänder zu Bass, Mitten und Höhen zusammen und erkennen den Beat in den tiefen Tönen.</p>
 {{ c.shots([
-  { name: 'visualizer/aurora', alt: 'Grüne Vorhänge aus Polarlicht am Sternenhimmel über einem dunklen See', caption: 'Aurora: Der Bass macht die Vorhänge heller, die Mitten machen sie höher.' },
-  { name: 'visualizer/pulse-city', alt: 'Skyline bei Nacht mit erleuchteten Fenstern und zwei Suchscheinwerfern, gespiegelt im Wasser', caption: 'Pulse City: Jeder Turm ist ein Teil des Spektrums.' },
-  { name: 'visualizer/neon-horizon', alt: 'Gestreifte gelbe Sonne zwischen Drahtgitterbergen über einer Ebene aus leuchtenden rosa Linien', caption: 'Neon Horizon: Die Berge sind die Frequenzen.' }
+  { name: 'visualizer/aurora', alt: 'Grüne Vorhänge aus Polarlicht am Sternenhimmel über einem dunklen See', caption: 'Aurora: Der Bass macht die Lichtvorhänge heller, die Mitten machen sie höher.' },
+  { name: 'visualizer/pulse-city', alt: 'Skyline bei Nacht mit erleuchteten Fenstern und zwei Suchscheinwerfern, gespiegelt im Wasser', caption: 'Pulse City: Jeder Turm steht für einen Teil des Spektrums.' },
+  { name: 'visualizer/neon-horizon', alt: 'Gestreifte gelbe Sonne zwischen Bergen aus Gitterlinien über einer Ebene aus leuchtenden rosa Linien', caption: 'Neon Horizon: Die Berge zeigen die Frequenzen.' }
 ]) }}
 <table>
-  <caption>Was die Musik in vier der Presets bewegt</caption>
+  <caption>Was die Musik in vier dieser Presets bewegt</caption>
   <thead>
     <tr><th scope="col">Preset</th><th scope="col">Bass, 42 bis 150&nbsp;Hz</th><th scope="col">Mitten, 350&nbsp;Hz bis 2,4&nbsp;kHz</th><th scope="col">Höhen, 3,6 bis 16&nbsp;kHz</th><th scope="col">Beat</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Aurora</th><td>Licht der Vorhänge</td><td>Höhe der Strahlen</td><td>Flackern in den Strahlen</td><td>Eine Lichtwelle läuft hindurch</td></tr>
-    <tr><th scope="row">Pulse City</th><td>Schein über der Stadt, Türme in der Mitte</td><td>Suchscheinwerfer</td><td>Flackernde Fenster, Türme am Rand</td><td>Eine Lichtwelle durch die Straßen</td></tr>
+    <tr><th scope="row">Aurora</th><td>Helligkeit der Lichtvorhänge</td><td>Höhe der Strahlen</td><td>Flackern in den Strahlen</td><td>Eine Lichtwelle läuft hindurch</td></tr>
+    <tr><th scope="row">Pulse City</th><td>Lichtschein über der Stadt, Türme in der Mitte</td><td>Suchscheinwerfer</td><td>Flackernde Fenster, Türme am Rand</td><td>Eine Lichtwelle läuft durch die Straßen</td></tr>
     <tr><th scope="row">Neon Horizon</th><td>Linien der Ebene, äußere Berge</td><td>Berge dazwischen</td><td>Sterne, Berge neben der Sonne</td><td>Die Sonne pulsiert, eine Lichtlinie zieht über die Ebene</td></tr>
-    <tr><th scope="row">Fireflies</th><td>Die nahen Glühwürmchen</td><td>Die dahinter</td><td>Die fernen</td><td>Alle leuchten zugleich auf</td></tr>
+    <tr><th scope="row">Fireflies</th><td>Die vordersten Glühwürmchen</td><td>Die dahinter</td><td>Die hintersten</td><td>Alle leuchten gleichzeitig auf</td></tr>
   </tbody>
 </table>
-<p>Ohne Musik werden die Presets dunkler und kommen zur Ruhe. Auf einem Galaxy S25 Edge habe ich bei jedem von ihnen 119,8 bis 119,9 Bilder pro Sekunde gemessen. Presets von anderen kannst du hinzufügen; wie das geht, steht im Ratgeber zu <a href="{{ url('milk-presets-android') }}">.milk-Dateien</a>.</p>
-<h3>Grenzen</h3>
+<p>Ohne Musik werden die Presets dunkler und kommen zur Ruhe. Auf einem Galaxy S25 Edge habe ich bei jedem davon 119,8 bis 119,9 Bilder pro Sekunde gemessen. Du kannst auch Presets von anderen hinzufügen. Wie das geht, steht im Ratgeber zu <a href="{{ url('milk-presets-android') }}">.milk-Dateien</a>.</p>
+<h3>Was du noch wissen solltest</h3>
 <ul>
-  <li>Zu sehen ist nur, was OwnAmp spielt. Bei Spotify, YouTube oder einem Spiel bewegt sich nichts.</li>
-  <li>In den Widgets, in Android Auto und in der App für Wear OS gibt es keinen Visualizer. Die Uhr ist für <a href="{{ url('music-on-wear-os-without-phone') }}">Musik ohne Smartphone</a> da.</li>
-  <li>Bei stromsparender Wiedergabe decodiert der Audioprozessor des Smartphones die Musik, und das Bild bekommt kein Signal. Die App weist darauf hin; der Schalter steht unter „Einstellungen &gt; Wiedergabe und Audio &gt; Audio und Preamp“.</li>
-  <li>Eine <a href="{{ url('app-privacy') }}">Berechtigung für das Mikrofon</a> hat die App trotzdem. Sie gehört zur Sprachsuche und wird nur dort abgefragt.</li>
+  <li>Der Visualizer zeigt nur, was OwnAmp spielt. Bei Spotify, YouTube oder einem Spiel bewegt sich nichts.</li>
+  <li>In den Widgets, in Android Auto und in der Uhr-App für Wear OS gibt es ihn nicht. Die Uhr ist für <a href="{{ url('music-on-wear-os-without-phone') }}">Musik ohne Handy</a> da.</li>
+  <li>Bei stromsparender Wiedergabe decodiert der Audioprozessor des Handys die Musik, und der Visualizer bekommt kein Signal. Die App weist dich darauf hin. Den Schalter findest du unter „Einstellungen &gt; Wiedergabe und Audio &gt; Audio und Preamp“.</li>
+  <li>Die <a href="{{ url('app-privacy') }}">Berechtigung für das Mikrofon</a> steht bei OwnAmp trotzdem in der Liste. Sie ist für die Sprachsuche da, und nur dort fragt die App danach.</li>
   <li>Den Stromverbrauch habe ich noch nicht gemessen, deshalb steht hier keine Zahl.</li>
-  <li>Von den 31 Presets reagieren 16 auf den Beat, bis zu viermal pro Sekunde, und keines ist auf die Grenze für Blitze geprüft. Spectrum Line, Spectrum Bars, Scope, Twin Meters und Waterfall haben keinen Beat-Effekt. Für alle unbedenklich sind sie damit nicht.</li>
+  <li>Von den 31 Presets reagieren 16 auf den Beat, bis zu viermal pro Sekunde. Ob die Presets unter der Grenze für Lichtblitze bleiben, habe ich bei keinem geprüft. Spectrum Line, Spectrum Bars, Scope, Twin Meters und Waterfall haben keinen Beat-Effekt, aber auch das heißt nicht, dass sie für alle unbedenklich sind.</li>
 </ul>

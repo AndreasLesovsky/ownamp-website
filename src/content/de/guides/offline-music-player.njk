@@ -3,33 +3,33 @@ slug: offline-musikplayer-android
 group: player
 order: 6
 short: "Offline-Musikplayer"
-teaser: "Woran du einen Player erkennst, der wirklich offline und ohne Werbung läuft."
+teaser: "Woran du erkennst, ob ein Player ohne Internet und ohne Werbung auskommt."
 title: "Offline-Musikplayer für Android ohne Werbung und Konto"
-description: "Teste jeden Musikplayer in fünf Minuten: Internetberechtigung, Flugmodus, Ordner, Übergänge und Playlists. Mit einer Tabelle von sieben Playern."
+description: "So testest du jeden Musikplayer in fünf Minuten: Internetberechtigung, Flugmodus, Ordner, Übergänge und Playlists. Dazu sieben Player im Überblick."
 heading: "Offline-Musikplayer für Android ohne Werbung und Konto"
-answer: "Sicher offline ist ein Player, dem die Internetberechtigung fehlt. Google Play zeigt dir das schon vor der Installation: Der Eintrag, nach dem du suchst, heißt „Zugriff auf alle Netzwerke“. Musicolet, Auxio und Fossify Music Player kommen ohne diese Berechtigung aus, kosten nichts und zeigen keine Werbung."
+answer: "Ein Player ohne Internetberechtigung läuft garantiert offline. Ob ein Player sie hat, siehst du bei Google Play schon vor der Installation, der Eintrag heißt dort „Zugriff auf alle Netzwerke“. Musicolet, Auxio und Fossify Music Player kommen ohne diese Berechtigung aus, kosten nichts und zeigen keine Werbung."
 published: 2026-12-24
 updated: 2026-12-24
 related: [flac-player-android, music-on-wear-os-without-phone, dedicated-music-player]
 questions:
   - q: "Wo ist der Haken bei kostenlosen Playern ohne Werbung?"
-    a: "Sie finanzieren sich anders: Musicolet verkauft Extras auf Wunsch, Auxio nimmt Spenden an, und VLC entwickeln Freiwillige."
-  - q: "Kann ich einem Player das Internet nachträglich wegnehmen?"
-    a: "Das Standard-Android hat dafür keinen Schalter. Die quelloffene Firewall <a href=\"https://github.com/M66B/NetGuard\" rel=\"noopener\">NetGuard</a> sperrt einzelne Apps, auch ohne Root-Zugriff."
+    a: "Sie finanzieren sich anders. Musicolet bietet Extras zum Kauf an, Auxio nimmt Spenden an, und VLC wird von Freiwilligen entwickelt."
+  - q: "Kann ich einem Player nachträglich das Internet sperren?"
+    a: "Im Standard-Android gibt es dafür keinen Schalter. Die quelloffene Firewall <a href=\"https://github.com/M66B/NetGuard\" rel=\"noopener\">NetGuard</a> kann einzelne Apps sperren, auch ohne Root-Zugriff."
   - q: "Warum kann ich in manchen Playern den Download-Ordner nicht auswählen?"
-    a: "Weil sie die Ordnerauswahl von Android verwenden. Seit Android 11 <a href=\"https://developer.android.com/training/data-storage/shared/documents-files\" rel=\"noopener\">lehnt sie den Download-Ordner ab</a>, ebenso die oberste Ebene des Speichers. Verschieb das Album in einen Ordner wie „Music“."
+    a: "Weil sie die Ordnerauswahl von Android verwenden. Die <a href=\"https://developer.android.com/training/data-storage/shared/documents-files\" rel=\"noopener\">lässt den Download-Ordner seit Android 11 nicht mehr zu</a>, und die oberste Ebene des Speichers auch nicht. Verschieb das Album in einen Ordner wie „Music“."
   - q: "Woher kommen Cover und Songtexte ohne Internet?"
-    a: "Aus der Musikdatei oder aus einer Datei daneben, zum Beispiel einer cover.jpg oder einer .lrc-Datei. Fehlende Cover ergänzt am PC das kostenlose Programm <a href=\"https://picard.musicbrainz.org/\" rel=\"noopener\">MusicBrainz Picard</a>."
+    a: "Aus der Musikdatei oder aus einer eigenen Datei im selben Ordner, zum Beispiel einer cover.jpg oder einer .lrc-Datei. Fehlende Cover ergänzt du am PC mit dem kostenlosen Programm <a href=\"https://picard.musicbrainz.org/\" rel=\"noopener\">MusicBrainz Picard</a>."
 ---
-<h2>Jeden Player in fünf Minuten testen</h2>
-<p>Du brauchst nur Kopfhörer und ein Album auf dem Handy, am besten ein Livealbum.</p>
+<h2>So testest du jeden Player in fünf Minuten</h2>
+<p>Du brauchst dafür nur Kopfhörer und ein Album auf dem Handy, am besten ein Livealbum.</p>
 <ol>
-  <li>Öffne die Seite des Players bei Google Play. „Enthält Werbung“ und „In-App-Käufe“ stehen unter dem Namen, falls es zutrifft. Sieh dir dann die Berechtigungen an, wie im nächsten Abschnitt beschrieben.</li>
-  <li>Installiere ihn und achte auf den ersten Start. Ein Player für eigene Dateien braucht kein Konto. Er fragt nach dem Zugriff auf „Musik und Audio“, der {{ c.source('https://developer.android.com/training/data-storage/shared/media', 'auch die Audiodateien anderer Apps umfasst') }}, oder er lässt dich einen Ordner auswählen.</li>
-  <li>Schalte den Flugmodus ein und prüfe, ob auch das WLAN aus ist, denn Android {{ c.source('https://support.google.com/pixelphone/answer/12639358?hl=de', 'merkt sich') }}, wenn du es beim letzten Mal angelassen hast. Schließ den Player und öffne ihn neu. Bibliothek, Cover, Suche und Playlists müssen noch da sein.</li>
-  <li>Such deine Ordner. Das Album sollte ohne Neustart auftauchen, und Sprachnachrichten und Klingeltöne sollten sich heraushalten lassen.</li>
-  <li>Spiel den Übergang zwischen zwei Titeln des Livealbums. Hörst du eine Pause, gibt der Player dieses Format nicht lückenlos („gapless“) wieder.</li>
-  <li>Leg eine Playlist an und exportiere sie. Eine .m3u-Datei ist eine einfache Liste von Dateipfaden, die viele Player lesen können. Ohne Export bleiben deine Listen in der App.</li>
+  <li>Öffne die Seite des Players bei Google Play. Wenn er Werbung zeigt oder etwas verkauft, steht direkt unter dem Namen „Enthält Werbung“ oder „In-App-Käufe“. Sieh dir dann die Berechtigungen an. Wo du sie findest, steht im nächsten Abschnitt.</li>
+  <li>Installiere ihn und schau, was er beim ersten Start von dir will. Ein Konto braucht ein Player für eigene Dateien nicht. Er bittet um Zugriff auf „Musik und Audio“, {{ c.source('https://developer.android.com/training/data-storage/shared/media', 'was auch die Audiodateien anderer Apps einschließt') }}, oder er lässt dich einen Ordner auswählen.</li>
+  <li>Schalte den Flugmodus ein und schau nach, ob auch das WLAN aus ist. Android {{ c.source('https://support.google.com/pixelphone/answer/12639358?hl=de', 'merkt sich nämlich') }}, wenn du es beim letzten Mal angelassen hast. Schließ den Player und öffne ihn wieder. Bibliothek, Cover und Playlists müssen noch da sein, und auch die Suche muss funktionieren.</li>
+  <li>Sieh nach, ob deine Ordner da sind. Dein Testalbum sollte ohne Neustart auftauchen, und Sprachnachrichten und Klingeltöne solltest du ausschließen können.</li>
+  <li>Hör dir beim Livealbum den Übergang von einem Titel zum nächsten an. Wenn du dazwischen eine Pause hörst, spielt der Player dieses Format nicht lückenlos („gapless“).</li>
+  <li>Leg eine Playlist an und exportiere sie. Eine .m3u-Datei ist eine einfache Liste von Dateipfaden, die viele Player lesen können. Ohne Export sitzen deine Listen in der App fest.</li>
 </ol>
 
 <h2>Wo die Berechtigungen stehen</h2>
@@ -60,22 +60,22 @@ questions:
     </tr>
   </tbody>
 </table>
-{% call c.note('Die übliche Seite mit den Berechtigungen reicht nicht') %}
-<p>Sie zeigt nur, was du erlauben oder ablehnen kannst. Die Internetberechtigung ist nicht dabei, denn Android {{ c.source('https://developer.android.com/guide/topics/permissions/overview', 'erteilt sie bei der Installation') }}, ohne zu fragen.</p>
+{% call c.note('Die normale Berechtigungsseite reicht nicht') %}
+<p>Dort steht nur, was du erlauben oder ablehnen kannst. Die Internetberechtigung ist nicht dabei, denn Android {{ c.source('https://developer.android.com/guide/topics/permissions/overview', 'erteilt sie bei der Installation') }}, ohne dich zu fragen.</p>
 {% endcall %}
-<p>Je nach Hersteller heißen die Punkte etwas anders. „Netzwerkverbindungen abrufen“ ist nicht dasselbe: Damit sieht eine App nur, ob das Handy online ist. Der Abschnitt „Datensicherheit“ bei Google Play {{ c.source('https://support.google.com/googleplay/answer/11416267?hl=de', 'beruht auf den Angaben der Entwickler') }}. Eine fehlende Berechtigung setzt dagegen Android selbst durch.</p>
+<p>Je nach Hersteller heißen die Menüpunkte etwas anders. Verwechsle den Eintrag nicht mit „Netzwerkverbindungen abrufen“. Damit sieht eine App nur, ob das Handy online ist. Der Abschnitt „Datensicherheit“ bei Google Play {{ c.source('https://support.google.com/googleplay/answer/11416267?hl=de', 'beruht auf den Angaben der Entwickler') }}. Wenn einer App dagegen die Berechtigung fehlt, lässt Android sie gar nicht erst ins Internet.</p>
 
-<h2>Was „keine Internetberechtigung“ heißt und was nicht</h2>
-<p>Eine App {{ c.source('https://developer.android.com/develop/connectivity/network-ops/connecting', 'braucht diese Berechtigung') }}, um eine Verbindung zu öffnen. Ohne sie kann die App keine Werbung laden, keine Cover holen und nicht melden, was du hörst, jedenfalls nicht selbst.</p>
-<p>Völlig abgeschottet ist die App damit nicht. Android weist in der {{ c.source('https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/core/res/res/values-de/strings.xml#613', 'eigenen Beschreibung') }} der Berechtigung darauf hin, dass der Browser und andere Apps Daten senden können, und an die kann eine App etwas weitergeben. Google Play weiß weiterhin, was du installiert und gekauft hast. Mikrofon und Speicher sind eigene Berechtigungen.</p>
-<p>Umgekehrt macht der Netzzugriff eine App noch nicht zum Spion. VLC braucht ihn für Netzwerkstreams, Poweramp für Cover, Radiostreams und Chromecast. Wie viel eine App wirklich überträgt, steht in ihrer App-Info unter „Mobile Daten und WLAN“.</p>
+<h2>Was „keine Internetberechtigung“ bedeutet und was nicht</h2>
+<p>Ohne diese Berechtigung {{ c.source('https://developer.android.com/develop/connectivity/network-ops/connecting', 'kann eine App keine Verbindung aufbauen') }}. Sie kann also keine Werbung laden, keine Cover holen und niemandem melden, was du hörst, jedenfalls nicht selbst.</p>
+<p>Völlig abgeschottet ist sie damit aber nicht. In der {{ c.source('https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/core/res/res/values-de/strings.xml#613', 'Beschreibung der Berechtigung') }} weist Android selbst darauf hin, dass der Browser und andere Apps Daten senden können, und an die kann eine App etwas weitergeben. Google Play weiß weiterhin, was du installiert und gekauft hast. Für Mikrofon und Speicher gibt es eigene Berechtigungen.</p>
+<p>Umgekehrt spioniert dich eine App nicht gleich aus, nur weil sie ins Internet darf. VLC braucht den Zugriff für Netzwerkstreams, Poweramp für Cover, Radiostreams und Chromecast. Wie viele Daten eine App tatsächlich überträgt, siehst du in ihrer App-Info unter „Mobile Daten und WLAN“.</p>
 
 <h2>Downloads in einer Streaming-App sind etwas anderes</h2>
-<p>Was du mit Spotify oder YouTube Music heruntergeladen hast, läuft auch im Flugmodus, bleibt aber an die App und das Abo gebunden. Beide verlangen für Musikdownloads Premium, und beide müssen mindestens alle 30 Tage online gehen ({{ c.source('https://support.spotify.com/de/article/listen-offline/', 'Spotify') }}, {{ c.source('https://support.google.com/youtubemusic/answer/6313535?hl=de', 'YouTube Music') }}). Bezahlst du so einen Dienst ohnehin, kann das reichen. Deine eigenen Dateien haben kein Ablaufdatum.</p>
+<p>Was du mit Spotify oder YouTube Music heruntergeladen hast, läuft auch im Flugmodus, bleibt aber an die App und das Abo gebunden. Beide verlangen für Musikdownloads Premium, und beide müssen mindestens alle 30 Tage online gehen ({{ c.source('https://support.spotify.com/de/article/listen-offline/', 'Spotify') }}, {{ c.source('https://support.google.com/youtubemusic/answer/6313535?hl=de', 'YouTube Music') }}). Wenn du ohnehin für so einen Dienst zahlst, kann dir das reichen. Deine eigenen Dateien haben kein Ablaufdatum.</p>
 
 <h2>Sieben Player im Überblick</h2>
 <table>
-  <caption>Laut Google Play in Österreich und F-Droid am 24. Dezember 2026</caption>
+  <caption>Angaben laut Google Play (Österreich) und F-Droid, Stand 24. Dezember 2026</caption>
   <thead>
     <tr>
       <th scope="col">Player</th>
@@ -90,8 +90,8 @@ questions:
       <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=in.krosbits.musicolet', 'Musicolet') }}</th>
       <td>Nein</td>
       <td>Nein</td>
-      <td>Kostenlos, freiwillige Käufe</td>
-      <td>Lückenlose Wiedergabe, Ordner, Sicherung der Playlists</td>
+      <td>Kostenlos, In-App-Käufe möglich</td>
+      <td>Lückenlose Wiedergabe, Ordneransicht, Sicherung der Playlists</td>
     </tr>
     <tr>
       <th scope="row">{{ c.source('https://f-droid.org/de/packages/org.oxycblt.auxio/', 'Auxio') }}</th>
@@ -105,14 +105,14 @@ questions:
       <td>Nein</td>
       <td>Nein</td>
       <td>Kostenlos, quelloffen</td>
-      <td>Ordner, Export von Playlists als .m3u</td>
+      <td>Ordneransicht, Export von Playlists als .m3u</td>
     </tr>
     <tr>
       <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=org.videolan.vlc', 'VLC') }}</th>
       <td>Ja</td>
       <td>Nein</td>
       <td>Kostenlos, quelloffen</td>
-      <td>Ordner, Videos, Netzlaufwerke</td>
+      <td>Ordneransicht, Videos, Netzlaufwerke</td>
     </tr>
     <tr>
       <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.foobar2000.foobar2000', 'foobar2000') }}</th>
@@ -126,44 +126,44 @@ questions:
       <td>Ja</td>
       <td>Nein</td>
       <td>15 Tage kostenlos, danach kostenpflichtig</td>
-      <td>Lückenlose Wiedergabe, Ordner, Import und Export von Playlists</td>
+      <td>Lückenlose Wiedergabe, Ordneransicht, Import und Export von Playlists</td>
     </tr>
     <tr>
       <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.sec.android.app.music', 'Samsung Music') }}</th>
       <td>Ja</td>
       <td>Ja</td>
       <td>Kostenlos</td>
-      <td>Ordner, Tab mit Empfehlungen von Spotify</td>
+      <td>Ordneransicht, Tab mit Empfehlungen von Spotify</td>
     </tr>
   </tbody>
 </table>
-<p>Auxio kommt aus F-Droid, einem Store für quelloffene Apps. Was die Player können, sind Angaben der Hersteller. Ich habe die Player nicht gegeneinander getestet, mach die sechs Schritte also mit dem, der dir gefällt.</p>
+<p>Auxio gibt es bei F-Droid, einem Store für quelloffene Apps. Die Angaben zu den Funktionen stammen von den Herstellern. Gegeneinander getestet habe ich die Player nicht, mach die sechs Schritte also mit dem, der dir gefällt.</p>
 
 <h2>OwnAmp als Offline-Player</h2>
-<p>OwnAmp {% if released %}gibt es bei Google Play{% else %}ist im geschlossenen Betatest und kommt zu Google Play{% endif %}, für Smartphones ab Android&nbsp;13, als einmaliger Kauf und ohne Werbung.</p>
+<p>OwnAmp kaufst du einmal, und es gibt keine Werbung. {% if released %}Du bekommst die App bei Google Play{% else %}Die App ist noch im geschlossenen Betatest und kommt danach zu Google Play{% endif %}, für Handys ab Android&nbsp;13.</p>
 {{ c.shots([
-  { name: 'screens/nano-light-welcome-' + lang, alt: 'Erster Start von OwnAmp: ein Satz und die Schaltfläche „Musikordner wählen“, keine Anmeldung', caption: 'Der erste Start fragt nach einem Ordner.' },
-  { name: 'screens/nano-light-statistics-' + lang, alt: 'Statistikseite von OwnAmp mit Hörzeit, Zahl der Wiedergaben und dem Anteil der Bibliothek, der schon gehört wurde', caption: 'Die Statistik bleibt auf dem Smartphone.' }
+  { name: 'screens/nano-light-welcome-' + lang, alt: 'Erster Start von OwnAmp: ein Satz und die Schaltfläche „Musikordner wählen“, keine Anmeldung', caption: 'Beim ersten Start fragt die App nach einem Ordner.' },
+  { name: 'screens/nano-light-statistics-' + lang, alt: 'Statistikseite von OwnAmp mit Hörzeit, Zahl der Wiedergaben und dem Anteil der Bibliothek, der schon gehört wurde', caption: 'Die Statistik bleibt auf dem Handy.' }
 ]) }}
 <h3>Was die App kann</h3>
 <ul>
-  <li>Sie kommt ohne Internetberechtigung und ohne Konto aus. Im Flugmodus habe ich auf einem Galaxy S25 Edge alle Ansichten, die Suche, die Playlists und den Tag-Editor benutzt.</li>
+  <li>Sie kommt ohne Internetberechtigung und ohne Konto aus. Auf einem Galaxy S25 Edge habe ich im Flugmodus alle Ansichten, die Suche, die Playlists und den Tag-Editor verwendet.</li>
   <li>Sie liest die Ordner, die du auswählst, und sonst nichts. Eine Speicherberechtigung braucht sie deshalb nicht.</li>
-  <li>Sie spielt MP3, FLAC, WAV, AAC/M4A, Ogg Vorbis und Opus, bei gleichem Format ohne Lücken zwischen den Titeln.</li>
-  <li>Für Uhren mit Wear OS gibt es eine eigene App. Sie spielt die Titel, Playlists und Alben, die du aussuchst, <a href="{{ url('music-on-wear-os-without-phone') }}">ohne Handy</a>. Das bleibt im Spind oder zu Hause.</li>
+  <li>Sie spielt MP3, FLAC, WAV, AAC/M4A, Ogg Vorbis und Opus. Zwischen Titeln im selben Format gibt es keine Lücke.</li>
+  <li>Für Uhren mit Wear OS gibt es eine eigene App. Dort laufen die Titel, Playlists und Alben, die du aussuchst, <a href="{{ url('music-on-wear-os-without-phone') }}">ohne Handy</a>. Das kann im Spind oder zu Hause bleiben.</li>
 </ul>
 <h3>Was sie nicht kann</h3>
 <ul>
-  <li>An Schritt 6 scheitert sie. Playlists lassen sich nicht exportieren, eine Sicherung gibt es nicht, und auf einem neuen Handy fängst du von vorn an.</li>
-  <li>Sie findet Musik nicht von selbst und sucht weder Cover noch Tags im Netz.</li>
-  <li>Streaming, Radio, Podcasts und Songtexte gibt es nicht, und für Hörbücher lässt sich das Tempo nicht ändern.</li>
-  <li>Ganz ohne Berechtigungen geht es nicht. Google Play wird das Mikrofon anzeigen, für die Sprachsuche auf dem Gerät, und Musik für die Uhr läuft über die Google Play-Dienste. Näheres steht unter <a href="{{ url('app-privacy') }}">Datenschutz in der App</a>.</li>
+  <li>Bei Schritt 6 fällt sie durch. Playlists lassen sich nicht exportieren, eine Sicherung gibt es nicht, und auf einem neuen Handy fängst du von vorn an.</li>
+  <li>Sie sucht das Handy nicht selbst nach Musik ab, und Cover oder Tags holt sie auch nicht aus dem Netz.</li>
+  <li>Streaming, Radio, Podcasts und Songtexte gibt es nicht, und bei Hörbüchern kannst du das Tempo nicht ändern.</li>
+  <li>Ganz ohne Berechtigungen geht es auch bei OwnAmp nicht. In der Liste bei Google Play {% if released %}steht das Mikrofon{% else %}wird das Mikrofon stehen{% endif %}, das braucht die App für die Sprachsuche auf dem Gerät. Musik für die Uhr läuft über die Google Play-Dienste. Näheres steht unter <a href="{{ url('app-privacy') }}">Datenschutz in der App</a>.</li>
 </ul>
 
-<h2>Was andere Ratgeber beantworten</h2>
+<h2>Hier geht es weiter</h2>
 <ul>
   <li><a href="{{ url('cd-collection-to-android') }}">CDs aufs Handy übertragen</a>: rippen, taggen, Cover ergänzen, kopieren.</li>
   <li><a href="{{ url('flac-player-android') }}">FLAC auf Android</a>: Auflösung, Bluetooth-Codecs, Pegel.</li>
   <li><a href="{{ url('transfer-music-to-galaxy-watch') }}">Musik auf die Galaxy Watch übertragen</a>: zwei Wege und gemessene Zeiten.</li>
-  <li><a href="{{ url('dedicated-music-player') }}">Altes Handy als Musikplayer</a>: einrichten, damit es nur noch Musik spielt.</li>
+  <li><a href="{{ url('dedicated-music-player') }}">Altes Handy als Musikplayer</a>: So richtest du es ein, dass es nur noch Musik spielt.</li>
 </ul>

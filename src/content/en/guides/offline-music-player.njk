@@ -157,7 +157,7 @@ questions:
   <li>It fails step 6. You can’t export playlists, there is no backup, and a new phone starts empty.</li>
   <li>It doesn’t find music by itself, and it doesn’t look up covers or tags.</li>
   <li>It has no streaming, radio, podcasts or lyrics, and no playback speed for audiobooks.</li>
-  <li>It isn’t free of permissions. Google Play will list the microphone, which is for voice search on the device. Music for the watch travels through Google Play services. The details are under <a href="{{ url('app-privacy') }}">privacy in the app</a>.</li>
+  <li>It isn’t free of permissions. Google Play {% if released %}lists{% else %}will list{% endif %} the microphone, which is for voice search on the device. Music for the watch travels through Google Play services. The details are under <a href="{{ url('app-privacy') }}">privacy in the app</a>.</li>
 </ul>
 
 <h2>Where to go from here</h2>
