@@ -152,7 +152,7 @@
     }
   }
 
-  // The still behind the headline: it fades into the ground of the page.
+  // The still behind the headline: it fades into the ground of the page and leaves the header's place dark.
   .page-still {
     position: absolute;
     inset: 0 0 auto auto;
@@ -160,7 +160,7 @@
     width: 68%;
     height: clamp(34rem, 50vw, 48rem);
     margin: 0;
-    mask: linear-gradient(90deg, transparent 20%, #000 42%), linear-gradient(0deg, transparent, #000 42%);
+    mask: linear-gradient(90deg, transparent 20%, #000 42%), linear-gradient(0deg, transparent, #000 42%), linear-gradient(180deg, transparent 3.5rem, #000 9rem);
     mask-composite: intersect;
 
     img { width: 100%; height: 100%; object-fit: cover; }

@@ -1,0 +1,169 @@
+---
+slug: offline-music-player-android
+group: player
+order: 3
+short: "Offline music player"
+teaser: "How to recognize a player that really works offline and shows no ads."
+title: "Offline Music Player for Android Without Ads or Account"
+description: "Test any Android music player in five minutes: internet permission, airplane mode, folders, gapless playback, playlists. Seven players compared."
+heading: "Offline music player for Android without ads or account"
+answer: "A player without the internet permission is certain to work offline. Google Play shows this before you install anything, and the entry to look for is “full network access.” Musicolet, Auxio and Fossify Music Player don’t have it, cost nothing and show no ads."
+published: 2026-12-24
+updated: 2026-12-24
+related: [flac-player-android, music-on-wear-os-without-phone, dedicated-music-player]
+questions:
+  - q: "What’s the catch with free players that show no ads?"
+    a: "They’re paid for in other ways. Musicolet sells optional extras, Auxio takes donations, and volunteers develop VLC."
+  - q: "Can I block the internet for a player I already use?"
+    a: 'Standard Android has no switch for it. The open-source firewall <a href="https://github.com/M66B/NetGuard" rel="noopener">NetGuard</a> can block individual apps without root.'
+  - q: "Why can’t I choose the Download folder in some players?"
+    a: 'Because they use Android’s folder picker. Since Android&nbsp;11 it <a href="https://developer.android.com/training/data-storage/shared/documents-files" rel="noopener">refuses the Download folder</a> and the top level of the storage. Move the album to a folder such as Music.'
+  - q: "Where do covers and lyrics come from without the internet?"
+    a: 'From the music file or a file next to it, for example cover.jpg or an .lrc file. On a PC, the free <a href="https://picard.musicbrainz.org/" rel="noopener">MusicBrainz Picard</a> adds missing covers.'
+---
+<h2>How to test any player in five minutes</h2>
+<p>All you need is headphones and one album on the phone, ideally a live album.</p>
+<ol>
+  <li>Open the player’s page on Google Play. “Contains ads” and “In-app purchases” appear below the name if they apply. Then look up the permissions, as described in the next section.</li>
+  <li>Install it and watch what it asks for at the first start. A player for your own files needs no account. It asks for access to “Music and audio,” which {{ c.source('https://developer.android.com/training/data-storage/shared/media', 'covers audio files from other apps too') }}, or it lets you pick a folder.</li>
+  <li>Turn on airplane mode and check that Wi-Fi is off as well, because Android {{ c.source('https://support.google.com/pixelphone/answer/12639358?hl=en', 'remembers') }} if you left it on last time. Close the player and open it again. Your library, covers, search and playlists should still be there.</li>
+  <li>Look for your folders. The album should show up without a restart, and you should be able to keep voice messages and ringtones out.</li>
+  <li>Play the transition between two tracks on the live album. If you hear a pause, the player isn’t gapless for this format.</li>
+  <li>Make a playlist and export it. An .m3u file is a plain list of file paths that many players can read. Without an export, your lists are stuck in the app.</li>
+</ol>
+
+<h2>Where to find the permissions</h2>
+<table>
+  <caption>The internet permission on Google Play and on the phone</caption>
+  <thead>
+    <tr>
+      <th scope="col">Where</th>
+      <th scope="col">Path</th>
+      <th scope="col">Entry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Google Play in the browser</th>
+      <td>About this app &gt; Permissions &gt; View details</td>
+      <td>full network access</td>
+    </tr>
+    <tr>
+      <th scope="row">Play Store app</th>
+      <td>About this app &gt; App permissions, near the end</td>
+      <td>full network access</td>
+    </tr>
+    <tr>
+      <th scope="row">Phone, after installing</th>
+      <td>Settings &gt; Apps &gt; the player &gt; Permissions &gt; three dots &gt; All permissions</td>
+      <td>have full network access</td>
+    </tr>
+  </tbody>
+</table>
+{% call c.note('The normal permission page is not enough') %}
+<p>It lists what you can allow or refuse. The internet permission is missing there, because Android {{ c.source('https://developer.android.com/guide/topics/permissions/overview', 'grants it at installation') }} without asking.</p>
+{% endcall %}
+<p>Names can differ a little between manufacturers. “View network connections” is something else. It lets an app see whether the phone is online. The “Data safety” section on Google Play {{ c.source('https://support.google.com/googleplay/answer/11416267?hl=en', 'is based on what developers declare') }}. A missing permission, by contrast, is enforced by Android.</p>
+
+<h2>What “no internet permission” means, and what it doesn’t</h2>
+<p>An app {{ c.source('https://developer.android.com/develop/connectivity/network-ops/connecting', 'needs this permission') }} to open a connection. Without it, the app can’t load ads, fetch covers or report what you listen to, at least not by itself.</p>
+<p>It doesn’t seal the app off completely. Android’s {{ c.source('https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/core/res/res/values/strings.xml#1792', 'own description') }} of the permission points out that the browser and other apps can send data, so an app may still hand something over to them. Google Play still knows what you installed and bought. The microphone and storage have permissions of their own.</p>
+<p>Network access doesn’t make an app a spy, either. VLC uses it for network streams, Poweramp for covers, radio streams and Chromecast. How much data an app really transfers is shown in its app info, under “Mobile data &amp; Wi-Fi.”</p>
+
+<h2>How streaming downloads differ from your own files</h2>
+<p>Songs downloaded with Spotify or YouTube Music also play in airplane mode, but they stay tied to the app and the subscription. Both require Premium for music downloads, and both have to go online at least once every 30 days ({{ c.source('https://support.spotify.com/us/article/listen-offline/', 'Spotify') }}, {{ c.source('https://support.google.com/youtubemusic/answer/6313535?hl=en', 'YouTube Music') }}). If you already pay for such a service, that may be enough. Your own files have no expiration date.</p>
+
+<h2>Seven players compared</h2>
+<table>
+  <caption>As listed on Google Play in Austria and on F-Droid on December 24, 2026</caption>
+  <thead>
+    <tr>
+      <th scope="col">Player</th>
+      <th scope="col">Full network access</th>
+      <th scope="col">Ads</th>
+      <th scope="col">Cost</th>
+      <th scope="col">Good to know</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=in.krosbits.musicolet', 'Musicolet') }}</th>
+      <td>No</td>
+      <td>No</td>
+      <td>Free, optional purchases</td>
+      <td>Gapless, folders, backup of playlists</td>
+    </tr>
+    <tr>
+      <th scope="row">{{ c.source('https://f-droid.org/en/packages/org.oxycblt.auxio/', 'Auxio') }}</th>
+      <td>No</td>
+      <td>No</td>
+      <td>Free, open source</td>
+      <td>Gapless, ReplayGain, playlist export</td>
+    </tr>
+    <tr>
+      <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=org.fossify.musicplayer', 'Fossify Music Player') }}</th>
+      <td>No</td>
+      <td>No</td>
+      <td>Free, open source</td>
+      <td>Folders, playlist export as .m3u</td>
+    </tr>
+    <tr>
+      <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=org.videolan.vlc', 'VLC') }}</th>
+      <td>Yes</td>
+      <td>No</td>
+      <td>Free, open source</td>
+      <td>Folders, video, network drives</td>
+    </tr>
+    <tr>
+      <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.foobar2000.foobar2000', 'foobar2000') }}</th>
+      <td>Yes</td>
+      <td>No</td>
+      <td>Free</td>
+      <td>Gapless, ReplayGain, music from network servers</td>
+    </tr>
+    <tr>
+      <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.maxmpz.audioplayer', 'Poweramp') }}</th>
+      <td>Yes</td>
+      <td>No</td>
+      <td>15-day trial, then paid</td>
+      <td>Gapless, folders, playlist import and export</td>
+    </tr>
+    <tr>
+      <th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.sec.android.app.music', 'Samsung Music') }}</th>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>Free</td>
+      <td>Folders, tab with Spotify recommendations</td>
+    </tr>
+  </tbody>
+</table>
+<p>Auxio comes from F-Droid, a store for open-source apps. The features are what the developers state. I haven’t tested the players against each other, so run the six steps with the one you like.</p>
+
+<h2>OwnAmp as an offline player</h2>
+<p>You pay for OwnAmp once, and it shows no ads. {% if released %}It’s on Google Play{% else %}It’s in closed beta and will come to Google Play{% endif %} for phones with Android&nbsp;13 or later.</p>
+{{ c.shots([
+  { name: 'screens/nano-light-welcome-' + lang, alt: 'First start of OwnAmp: one sentence and the button “Choose music folder,” no login', caption: 'The first start asks for a folder.' },
+  { name: 'screens/nano-light-statistics-' + lang, alt: 'Statistics page of OwnAmp with play time, number of plays and the share of the library already heard', caption: 'The statistics stay on the phone.' }
+]) }}
+<h3>What OwnAmp does offline</h3>
+<ul>
+  <li>It has no internet permission and no account. In airplane mode, I’ve used all views, the search, the playlists and the tag editor on a Galaxy S25 Edge.</li>
+  <li>It reads the folders you pick and nothing else, so it needs no storage permission.</li>
+  <li>It plays MP3, FLAC, WAV, AAC/M4A, Ogg Vorbis and Opus, without gaps between tracks of the same format.</li>
+  <li>It has an app for Wear OS watches. The tracks, playlists and albums you choose play there <a href="{{ url('music-on-wear-os-without-phone') }}">without the phone</a>, which can stay in the locker or at home.</li>
+</ul>
+<h3>What it doesn’t do</h3>
+<ul>
+  <li>It fails step 6. You can’t export playlists, there is no backup, and a new phone starts empty.</li>
+  <li>It doesn’t find music by itself, and it doesn’t look up covers or tags.</li>
+  <li>It has no streaming, radio, podcasts or lyrics, and no playback speed for audiobooks.</li>
+  <li>It isn’t free of permissions. Google Play will list the microphone, which is for voice search on the device. Music for the watch travels through Google Play services. The details are under <a href="{{ url('app-privacy') }}">privacy in the app</a>.</li>
+</ul>
+
+<h2>Where to go from here</h2>
+<ul>
+  <li><a href="{{ url('cd-collection-to-android') }}">From CD to Android phone</a>: ripping, tags, covers, copying.</li>
+  <li><a href="{{ url('flac-player-android') }}">FLAC on Android</a>: resolution, Bluetooth codecs, level.</li>
+  <li><a href="{{ url('transfer-music-to-galaxy-watch') }}">Music on a Galaxy Watch</a>: every step and measured times.</li>
+  <li><a href="{{ url('dedicated-music-player') }}">An old phone as a music player</a>: how to set it up for music alone.</li>
+</ul>

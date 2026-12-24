@@ -1,0 +1,129 @@
+---
+slug: flac-player-android
+group: player
+order: 2
+short: "FLAC on Android"
+teaser: "What lossless files need from a player, and what Bluetooth does to them."
+title: "FLAC Player for Android: What Really Matters"
+description: "Every recent Android phone decodes FLAC. Players differ in gapless playback, level and what they show about the output. With a table of Bluetooth codecs."
+heading: "FLAC player for Android: what really matters"
+answer: "Every phone with Android\u00a013 or later can decode 16-bit and 24-bit FLAC at up to 192\u00a0kHz on its own. So look at the rest of the player: whether it plays albums without gaps, how it handles the level, and whether it shows what it hands to Android. Over Bluetooth, the music is almost always compressed a second time."
+published: 2026-12-24
+updated: 2026-12-24
+related: [cd-collection-to-android, offline-music-player, transfer-music-to-galaxy-watch]
+questions:
+  - q: "Can Android play ALAC files?"
+    a: "Not on every phone. The formats Android requires include FLAC but not ALAC, though some players list it, for example Musicolet. Converting ALAC to FLAC loses nothing."
+  - q: "How much space does an album in FLAC take?"
+    a: 'About 330&nbsp;MB for one hour in CD quality, the average of 64 recordings in <a href="http://www.audiograaf.nl/losslesstest/Lossless%20audio%20codec%20comparison%20-%20revision%206%20-%20cdda.html" rel="noopener">a published comparison</a>. The same hour takes 144&nbsp;MB as an MP3 at 320&nbsp;kbit/s.'
+  - q: "Does an MP3 get better when I convert it to FLAC?"
+    a: "No. The file gets larger, and what the MP3 encoder left out stays lost."
+---
+<h2>What Android does with a FLAC file</h2>
+<p>It decodes the file itself. The {{ c.source('https://source.android.com/docs/compatibility/17/android-17-cdd', 'Compatibility Definition') }}, Google’s rulebook for manufacturers, requires 16-bit and 24-bit stereo at up to 192&nbsp;kHz, in the same words for Android&nbsp;13 and 17. Google’s {{ c.source('https://developer.android.com/media/platform/supported-formats', 'overview for developers') }} still says 48&nbsp;kHz and 16-bit, which is out of date.</p>
+<p>Lossless means that every working player gets the same samples out of the same file. Differences in sound come later, from the level, an equalizer, a conversion or the connection to the headphones.</p>
+
+<h2>What happens to 96&nbsp;kHz and 24-bit files</h2>
+<p>They often don’t survive the normal path. Android {{ c.source('https://source.android.com/docs/core/audio/preferred-mixer-attr', 'mixes all sources and applies volume and effects') }} at the sample rate of the device, usually 44.1 or 48&nbsp;kHz. Files above that are converted, which is why Google {{ c.source('https://developer.android.com/ndk/guides/audio/sampling-audio', 'advises developers against them') }}. With 24-bit files, it depends on the player. It has to {{ c.source('https://android.googlesource.com/platform/frameworks/av/+/refs/tags/android-17.0.0_r1/media/codec2/components/flac/C2SoftFlacDec.cpp#86', 'ask Android’s decoder for floating-point output') }}, or it gets only 16&nbsp;bits.</p>
+<p>With a USB DAC, start with a player that bypasses the mixer. Since Android&nbsp;14, an app can request bit-perfect output if the phone supports it. According to their developers, {{ c.source('https://play.google.com/store/apps/details?id=in.krosbits.musicolet', 'Musicolet') }} has done so since version 6.15, and {{ c.source('https://play.google.com/store/apps/details?id=com.extreamsd.usbaudioplayerpro', 'USB Audio Player PRO') }}, a paid app, has its own USB driver.</p>
+
+<h2>What Bluetooth does to FLAC</h2>
+<p>It compresses the music again. Android {{ c.source('https://source.android.com/docs/core/connect/bluetooth/services', 'sends all audio through the codec') }} that the phone and headphones have agreed on, whatever the file. FLAC spares the music one lossy step, but the connection itself is nearly always lossy.</p>
+<table>
+  <caption>Bluetooth codecs compared with a CD, which has 1,411&nbsp;kbit/s</caption>
+  <thead>
+    <tr>
+      <th scope="col">Codec</th>
+      <th scope="col">Data rate</th>
+      <th scope="col">Lossless</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">SBC</th>
+      <td>{{ c.source('https://www.sony.co.jp/en/Products/LDAC/info/', '328 kbit/s') }}</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">AAC</th>
+      <td>Varies</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">aptX</th>
+      <td>{{ c.source('https://aptx.com/about-aptx', '384 kbit/s at 48 kHz') }}</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">aptX HD</th>
+      <td>{{ c.source('https://www.aptx.com/aptx-hd', '576 kbit/s') }}</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">LDAC</th>
+      <td>{{ c.source('https://www.sony.co.jp/en/Products/LDAC/', '330, 660 or 990 kbit/s') }}, depending on reception</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">LC3 (LE Audio)</th>
+      <td>{{ c.source('https://developer.android.com/develop/connectivity/bluetooth/ble-audio/overview', 'Adjustable') }}</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">aptX Lossless</th>
+      <td>{{ c.source('https://www.qualcomm.com/news/releases/2021/09/qualcomm-adds-bluetooth-lossless-audio-technology-snapdragon-sound', 'About 1 Mbit/s') }}, less with poor reception</td>
+      <td>Yes, at 44.1&nbsp;kHz and 16&nbsp;bits</td>
+    </tr>
+  </tbody>
+</table>
+<p>The player normally has no say in this. Galaxy phones, for example, {{ c.source('https://www.soundguys.com/samsung-aptx-lossless-160833/', 'support basic aptX, but not aptX HD or aptX Lossless') }}. Samsung’s own codec for Galaxy Buds compresses the music too. A standard for lossless music is on its way. The Bluetooth SIG {{ c.source('https://www.bluetooth.com/press/bluetooth-high-data-throughput-opens-a-new-chapter-in-wireless-performance/', 'announced a faster mode on November 4, 2026') }}, and expects the first audio standard built on it in 2027.</p>
+
+<h2>When playback is gapless, and when it isn’t</h2>
+<p>Live albums and mixes should play straight through, without a pause between tracks. FLAC suits this, because {{ c.source('https://wiki.hydrogenaudio.org/index.php?title=Gapless_playback', 'lossless files add no silence') }}. An MP3 encoder {{ c.source('https://lame.sourceforge.io/tech-FAQ.txt', 'pads the beginning and the end') }}, and the player has to cut that off.</p>
+<p>The player must also load the next track in time and keep the audio output open. That stops working when the format changes. If the next file has a different sample rate, the output may have to be reopened, and you hear a short gap. Test it with two consecutive tracks of a live album.</p>
+
+<h2>Why lossless files are not equally loud</h2>
+<p>FLAC keeps a quiet recording quiet and a loud one loud. Players adjust the level in two ways.</p>
+<ul>
+  <li>ReplayGain aims for equal loudness, with {{ c.source('https://wiki.hydrogenaudio.org/index.php?title=ReplayGain_2.0_specification', 'a gain value per track and album in the tags') }}. foobar2000, Auxio and Poweramp support it.</li>
+  <li>Peak adjustment raises a track as far as its highest peak allows. For that, the player needs the True Peak, the highest point of the continuous wave, which {{ c.source('https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1770-5-202311-I!!PDF-E.pdf', 'can be above the highest sample') }}. For European broadcasters, {{ c.source('https://tech.ebu.ch/docs/r/r128.pdf', 'the ceiling is −1 dBTP') }}.</li>
+</ul>
+<p>Without that, a preamp can push peaks beyond full scale, and the music distorts.</p>
+
+<h2>Can you hear the difference?</h2>
+<p>Between FLAC and a good MP3, most people can’t. Germany’s consumer organization Stiftung Warentest {{ c.source('https://www.test.de/CDs-rippen-6273687-0/', 'draws the line at 192 kbit/s') }}. The developers of the MP3 encoder LAME {{ c.source('https://svn.code.sf.net/p/lame/svn/trunk/lame/USAGE', 'normally expect no audible loss with its settings V0 to V3') }}. Beyond CD quality, the results are mixed. In a test with 554 trials, listeners picked out high-resolution audio {{ c.source('https://people.xiph.org/~xiphmont/demo/neil-young.html', 'in 49.8 percent of the cases') }}, no better than guessing. An analysis of 18 studies {{ c.source('https://c4dm.eecs.qmul.ac.uk/news/2016-06-29.Hi-Res-Audio_Meta-Analysis/', 'did find a difference') }}. Trained listeners were right about 60 percent of the time.</p>
+<p>The solid reason for FLAC is the archive. It keeps everything on the CD, and you can make any other format from it later. <a href="{{ url('cd-collection-to-android') }}">From CD to Android phone</a> shows how. To test your own ears, compare at the same volume, because an extra 0.2&nbsp;dB is enough to make one version seem better. The {{ c.source('https://www.foobar2000.org/components/view/foo_abx', 'ABX comparator for foobar2000') }} runs such a test blind on a Windows PC.</p>
+
+<h2>How to check what is playing</h2>
+<ol>
+  <li>Look at the file. The player’s track information should show the sample rate and bit depth. A FLAC from a CD has 44.1&nbsp;kHz and 16&nbsp;bits.</li>
+  <li>Look at what the player hands to Android. Poweramp and OwnAmp, for example, show it.</li>
+  <li>Look at the Bluetooth codec. Go to Settings &gt; About phone, on Galaxy phones then Software information, and tap “Build number” seven times. That turns on the {{ c.source('https://developer.android.com/studio/debug/dev-options', 'developer options') }}. While music is playing, they show the codec under “Bluetooth Audio Codec.” Don’t change anything there.</li>
+</ol>
+
+<h2>When FLAC sounds wrong: a case from my own phone</h2>
+<p>In December 2026, version 1.1.0 of OwnAmp played all 21 FLAC files of a CD rip distorted and too fast on my Galaxy S25 Edge. MP3 files were fine, and Android’s emulator decoded the same FLAC files bit for bit. The app had used the FLAC decoder that the phone lists first. Since version 1.1.1 it asks for Android’s own decoder first, and the files play correctly. I never found out what went wrong inside the phone.</p>
+<p>If this happens to you, test the file before you rip the CD again. On a PC, <code>flac -t song.flac</code> {{ c.source('https://xiph.org/flac/documentation_tools_flac.html', 'decodes it and compares the checksum') }} stored inside. If the file is intact, try another player, and tell the developer of the first one which phone you have.</p>
+
+<h2>FLAC in OwnAmp</h2>
+<p>OwnAmp leaves the decoding to Android. {% if released %}It’s on Google Play{% else %}It’s in closed beta, not on Google Play yet,{% endif %} and needs Android&nbsp;13 or later.</p>
+{{ c.shots([
+  { name: 'screens/hifi-dark-audio-' + lang, alt: 'Audio settings of OwnAmp in the Hi-Fi theme: the preamp modes Original, Manual and Auto-Maximum, below them the applied gain and the analyzed True Peak', caption: 'The audio settings show the gain, headroom and True Peak of the track.' },
+  { name: 'screens/hifi-dark-player-' + lang, alt: 'Now Playing in the Hi-Fi theme: an amber display with the playing time and the gain of the preamp', caption: 'The gain stays in view while music plays.' }
+]) }}
+<h3>What OwnAmp does with FLAC</h3>
+<ul>
+  <li>It uses Android’s own FLAC decoder and keeps 24&nbsp;bits inside the app. “Audio information” shows what it hands to Android.</li>
+  <li>In Original mode, with the equalizer off, it passes the music on unchanged. Then Android and the headphones take over.</li>
+  <li>It plays tracks of the same format without a gap. In tests on the Android emulator, not one sample was missing.</li>
+  <li>Auto-Maximum raises a track or an album to a measured True Peak of −1&nbsp;dBTP, by at most 12&nbsp;dB and without compression.</li>
+  <li>It sends FLAC files unchanged to a Wear OS watch, which plays them <a href="{{ url('music-on-wear-os-without-phone') }}">without the phone</a>.</li>
+</ul>
+<h3>What OwnAmp doesn’t do</h3>
+<ul>
+  <li>It has no bit-perfect output over USB.</li>
+  <li>It ignores ReplayGain. Auto-Maximum looks at peaks and doesn’t make songs equally loud.</li>
+  <li>It leaves a short gap when a FLAC follows an MP3.</li>
+  <li>It doesn’t play DSD or APE files or decode MQA.</li>
+  <li>It can’t choose or show the Bluetooth codec.</li>
+</ul>

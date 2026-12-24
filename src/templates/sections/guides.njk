@@ -1,0 +1,14 @@
+<section class="guides" id="guides" aria-labelledby="guides-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 class="section-title" id="guides-title">{{ t.home.guides.title }}</h2>
+      <p class="section-lead">{{ t.home.guides.lead }}</p>
+    </header>
+    <ul class="guide-list guide-wall">
+      {% for entry in guides %}
+      {{ ui.guideCard(entry) }}
+      {% endfor %}
+    </ul>
+    <p><a class="quiet-link" href="{{ url('guides') }}">{{ t.home.guides.all }}{{ ui.icon('arrow-right') }}</a></p>
+  </div>
+</section>

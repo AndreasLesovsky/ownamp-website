@@ -1,0 +1,123 @@
+---
+slug: transfer-music-to-galaxy-watch
+group: watch
+order: 10
+short: "Transfer music to a Galaxy Watch"
+teaser: "Samsung’s free transfer menu by menu, what to do with FLAC, and how long an album takes."
+title: "How to Transfer Music to a Galaxy Watch (MP3 and FLAC)"
+description: "Put your own songs on a Galaxy Watch: Samsung’s free transfer step by step, what to do with FLAC, and how long it takes, measured on real devices."
+heading: "How to transfer music to a Galaxy Watch: MP3 and FLAC"
+answer: "To put music on a Galaxy Watch, copy the songs to your phone, open Galaxy Wearable and go through the watch settings to “Manage content” and “Tracks on watch,” where you add and send them. This is free and works with MP3, M4A, AAC, OGG and WMA. FLAC isn’t on Samsung’s list, so convert a copy or use a player with its own transfer."
+published: 2026-12-24
+updated: 2026-12-24
+related: [music-on-wear-os-without-phone, flac-player-android, cd-collection-to-android]
+questions:
+  - q: "Can I copy music to the watch straight from the PC?"
+    a: "Not with Samsung’s app. With the developer options and adb, it works over Wi-Fi, and 1&nbsp;GB takes four to six minutes on my network. The player on the watch then needs permission to read the watch’s music folder."
+  - q: "Can I transfer songs from Spotify or YouTube Music this way?"
+    a: "No. Samsung says that encrypted files from streaming services can’t be exported. The watch apps of these services download their music themselves."
+  - q: "Does this work with a Galaxy Watch3 or an older model?"
+    a: 'Samsung’s transfer does. Its <a href="https://www.samsung.com/ae/support/mobile-devices/how-to-add-and-delete-music-on-your-samsung-smart-watch/" rel="noopener">list of devices</a> goes back to the Gear S2. The other players need Wear OS, which Samsung has used <a href="https://www.samsung.com/us/support/answer/ANS10003348/" rel="noopener">since the Galaxy Watch4</a>.'
+  - q: "How much battery does a transfer use?"
+    a: "My phone went from 56 to 55 percent while it sent 105&nbsp;MB in ten minutes with its screen off. I have no figure for the watch."
+---
+<h2>Samsung’s free transfer: Galaxy Wearable</h2>
+<p>The app that set up your watch also brings music to it. The songs have to be on the phone first, because Samsung {{ c.source('https://www.samsung.com/us/support/answer/ANS10002898/', 'doesn’t support') }} copying from a PC straight to the watch.</p>
+<ol>
+  <li>Copy the songs to the phone and connect the watch over Bluetooth.</li>
+  <li>Open Galaxy Wearable, tap the watch settings icon, then “Manage content.”</li>
+  <li>Tap “Tracks on watch” and the add icon. Older versions show “Add tracks” instead.</li>
+  <li>Select the songs and tap “Add to watch.”</li>
+  <li>Look at the watch. If a notification there asks for permission, allow it and start the transfer again.</li>
+  <li>On the watch, open Music, drag the “Queue and settings” icon up and tap “Library.”</li>
+</ol>
+<p>The menu names are from Samsung’s {{ c.source('https://downloadcenter.samsung.com/content/UM/202607/20260729102826672/SM-L34X_L35X_L71X_UG_EU_Android_Eng_Rev.1.0_260623.pdf', 'manual for the Galaxy Watch9 and Watch Ultra2') }} (PDF, pages 102 and 103).</p>
+<h3>How to sync playlists and remove songs</h3>
+<p>Under “Manage content,” turn on “Auto sync” and choose your lists under “Playlists to sync.” Every six hours, the phone sends what was added to them. This needs the Samsung Music app on the phone. To remove a song, touch and hold it under “Tracks on watch” and tap “Delete.”</p>
+
+<h2>What to do with FLAC files</h2>
+<p>Samsung’s transfer leaves FLAC files on the phone. The watch itself isn’t the reason, because Android requires {{ c.source('https://source.android.com/docs/compatibility/17/android-17-cdd', 'a FLAC decoder') }} on every device with audio output. You have two options:</p>
+<ul>
+  <li><strong>Convert a copy.</strong> Keep the FLAC files as your archive and make MP3 or M4A copies for the watch, for example with the free converter {{ c.source('https://www.freac.org/', 'fre:ac') }}. They are less than half the size and arrive sooner.</li>
+  <li><strong>Use a player that takes FLAC.</strong> WearMedia, Symfonium and OwnAmp do, as described below.</li>
+</ul>
+<p>Either way, Bluetooth encodes the music once more for the headphones. The guide to <a href="{{ url('flac-player-android') }}">FLAC on Android</a> explains what that means.</p>
+
+<h2>How long a transfer takes</h2>
+<p>An hour of music takes about a quarter of an hour as MP3 and about half an hour as FLAC. I found no figure from Samsung for its own transfer. Mine come from OwnAmp, over Bluetooth from a Galaxy S25 Edge to a Galaxy Watch Ultra2: 105&nbsp;MB in 10 minutes, an MP3 album of 62&nbsp;MB in 6 minutes 29 seconds, and a playlist of 44&nbsp;MB in 4 minutes 4 seconds.</p>
+<table>
+  <caption>Time for one hour of music, calculated from the 10 to 11&nbsp;MB a minute I measured</caption>
+  <thead>
+    <tr><th scope="col">Format</th><th scope="col">Size</th><th scope="col">Time</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">AAC, 256&nbsp;kbit/s</th><td>115&nbsp;MB</td><td>10 to 12 minutes</td></tr>
+    <tr><th scope="row">MP3, 320&nbsp;kbit/s</th><td>144&nbsp;MB</td><td>13 to 14 minutes</td></tr>
+    <tr><th scope="row">FLAC from a CD, average</th><td>330&nbsp;MB</td><td>30 to 33 minutes</td></tr>
+    <tr><th scope="row">WAV from a CD</th><td>635&nbsp;MB</td><td>58 to 64 minutes</td></tr>
+  </tbody>
+</table>
+<p>One gigabyte takes about an hour and a half. Allow a little more for whole albums, because the MP3 album ran at 9.6&nbsp;MB a minute.</p>
+
+<h2>How much music fits on the watch</h2>
+<p>A watch with 32&nbsp;GB has room for about 60 hours of FLAC, an older one with 16&nbsp;GB for about 20. The system takes the rest.</p>
+<table>
+  <caption>Storage according to Samsung, and how many hours of music fit into the available part</caption>
+  <thead>
+    <tr><th scope="col">Model</th><th scope="col">Storage</th><th scope="col">Available</th><th scope="col">FLAC from CDs</th><th scope="col">MP3, 320&nbsp;kbit/s</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/lb/watches/galaxy-watch/galaxy-watch6-44mm-graphite-bluetooth-sm-r940nzkamea/', 'Galaxy Watch6') }}</th><td>16&nbsp;GB</td><td>7.1&nbsp;GB</td><td>22 hours</td><td>49 hours</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/lb/watches/galaxy-watch/galaxy-watch7-44mm-green-bluetooth-sm-l310nzgamea/', 'Galaxy Watch7') }}</th><td>32&nbsp;GB</td><td>21.1&nbsp;GB</td><td>64 hours</td><td>147 hours</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch8-44mm-graphite-bluetooth-sm-l330ndaaeua/', 'Galaxy Watch8') }}</th><td>32&nbsp;GB</td><td>20.2&nbsp;GB</td><td>61 hours</td><td>140 hours</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/', 'Galaxy Watch9') }}</th><td>32&nbsp;GB</td><td>20.1&nbsp;GB</td><td>61 hours</td><td>140 hours</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsaeub/', 'Galaxy Watch Ultra2') }}</th><td>64&nbsp;GB</td><td>49.3&nbsp;GB</td><td>149 hours</td><td>342 hours</td></tr>
+  </tbody>
+</table>
+
+<h2>What to do when a transfer stops</h2>
+<p>A transfer stops when Bluetooth drops, a battery is low or a permission is missing. Go through {{ c.source('https://www.samsung.com/us/support/troubleshoot/TSG10001576/', 'Samsung’s checks') }}:</p>
+<ol>
+  <li>Restart the phone, then the watch.</li>
+  <li>Charge both to more than 25 percent and turn off power saving mode on both.</li>
+  <li>Turn off airplane mode, and check in Galaxy Wearable that the watch is connected over Bluetooth.</li>
+  <li>On the watch, go to Settings &gt; Apps &gt; Permissions and turn on what is listed for music.</li>
+</ol>
+<p>Then check “Tracks on watch” to see what has arrived, and send the rest.</p>
+
+<h2>How to send albums, tracks and playlists with OwnAmp</h2>
+<p>OwnAmp sends what you pick for a run or the gym to its own watch app, which plays it <a href="{{ url('music-on-wear-os-without-phone') }}">without the phone</a>. {{ t.site.availability.released if released else t.site.availability.beta }}</p>
+<ol>
+  <li>Install it on the phone (Android&nbsp;13 or later, with Google Play services) and on the watch (Wear OS&nbsp;5.1 or later).</li>
+  <li>Open the menu of an album, a track or a playlist and tap “Send to the watch.” The entry appears once the phone has found the app on the watch.</li>
+  <li>Follow the progress under Settings &gt; Watch &gt; Music for the watch. You can close the app and turn off the display.</li>
+</ol>
+<h3>What it does</h3>
+<ul>
+  <li>The files arrive unchanged, FLAC included, along with their covers. The watch checks each one before it plays it.</li>
+  <li>Out of range, the transfer waits. When I left the apartment with the watch and came back, it picked up again. If it ever doesn’t, open the app.</li>
+  <li>It works in airplane mode, as long as Bluetooth is on.</li>
+  <li>It leaves one gigabyte free on the watch.</li>
+  <li>To remove music there, tap “Remove from the watch” at the end of an album or playlist, or touch and hold a track.</li>
+</ul>
+<h3>What it doesn’t do</h3>
+<ul>
+  <li>It converts nothing and doesn’t use Wi-Fi, so Bluetooth sets the pace.</li>
+  <li>It doesn’t sync playlists. They are copies, so send them again after a change.</li>
+  <li>It can’t run in the background all day. Android stops such transfers after {{ c.source('https://developer.android.com/develop/background-work/services/fgs/timeout', 'six hours a day') }}, enough for about 3.6&nbsp;GB. Open the app and it continues.</li>
+  <li>I’ve tried it with only one phone and one watch.</li>
+</ul>
+{{ c.shots([
+  { name: 'watch/receiving-' + lang, kind: 'watch', alt: 'Watch app while music arrives: along the upper edge it says Receiving 8 more files next to the time, below it the covers', caption: 'The watch says how many files are still to come.' },
+  { name: 'watch/playlist-' + lang, kind: 'watch', alt: 'The playlist Running on the watch, 12 tracks and 45 minutes, with the button Play playlist and its tracks below', caption: 'A playlist brings its tracks along.' }
+]) }}
+{% call c.note('Where the data travels') %}
+<p>Neither app has the internet permission. The transfer uses the link that Google Play services keeps between the phone and the watch. According to Google, this link {{ c.source('https://developer.android.com/training/wearables/data/overview', 'can run through its servers') }}, end-to-end encrypted, when Bluetooth is unavailable. OwnAmp sends while the watch is connected directly and stops when it isn’t. For the moment when the connection changes, it can’t rule out that detour.</p>
+{% endcall %}
+
+<h2>Other players with their own transfer</h2>
+<ul>
+  <li><strong>{{ c.source('https://play.google.com/store/apps/details?id=qubin.de.wearmedia&hl=en', 'WearMedia') }}</strong> sends songs, albums and playlists, FLAC included, and keeps playlists in sync. Free with ads, which a paid version removes.</li>
+  <li><strong>{{ c.source('https://docs.symfonium.app/wiki/other/wear-os-application/', 'Symfonium') }}</strong> works from the watch. Open the phone library there and tap the download button. It reads FLAC. Free trial, then a one-time purchase.</li>
+  <li><strong>{{ c.source('https://play.google.com/store/apps/details?id=com.windkracht8.wearmusicplayer&hl=en', 'Wear Music Player') }}</strong> sends MP3 and M4A, faster when both devices are on the same Wi-Fi. Free and open source.</li>
+</ul>

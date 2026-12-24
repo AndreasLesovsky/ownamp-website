@@ -1,0 +1,54 @@
+{% extends "layouts/plain.njk" %}
+{% block crumb %}{{ guide.short }}{% endblock %}
+{% block data %}
+{% set author = { "@type": "Person", "name": legal.name, "url": url('home#story') | absolute } %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [
+  { "@type": "Article", "@id": (path | absolute) + "#article", "headline": guide.heading, "description": guide.description, "inLanguage": lang,
+    "datePublished": guide.published | isodate, "dateModified": guide.updated | isodate, "image": preview | absolute, "mainEntityOfPage": path | absolute,
+    "author": author, "publisher": { "@type": "Organization", "name": site.name, "url": "/" | absolute, "logo": icons.icon512 | absolute } },
+  { "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": t.site.start, "item": url('home') | absolute },
+    { "@type": "ListItem", "position": 2, "name": t.site.nav.guides, "item": url('guides') | absolute },
+    { "@type": "ListItem", "position": 3, "name": guide.short, "item": path | absolute }
+  ] }
+] } | json }}</script>
+{% endblock %}
+{% block content %}
+<article class="guide">
+  <header class="page-head">
+    <h1 class="page-title">{{ guide.heading }}</h1>
+    <p class="guide-answer">{{ guide.answer }}</p>
+    <p class="guide-meta">{{ t.guides.by | fill({ name: legal.name }) }} <time datetime="{{ guide.updated | isodate }}">{{ t.guides.checked | fill({ date: guide.updated | longdate(lang) }) }}</time></p>
+  </header>
+  <div class="guide-body">
+    {{ body }}
+    {% if guide.questions %}
+    <section class="guide-questions">
+      <h2>{{ t.guides.questions }}</h2>
+      {% for item in guide.questions %}
+      <h3>{{ item.q }}</h3>
+      <p>{{ item.a | safe }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+  <aside class="guide-side" aria-label="OwnAmp">
+    <p class="guide-side-title">{{ site.name }}</p>
+    <p>{{ t.guides.side }}</p>
+    <p>{{ t.site.availability.released if released else t.site.availability.beta }}</p>
+    {{ ui.cta('key') }}
+  </aside>
+</article>
+{% if guide.related %}
+<nav class="guide-related" aria-labelledby="related-title">
+  <h2 id="related-title">{{ t.guides.related }}</h2>
+  <ul class="guide-list">
+    {% for entry in guides %}
+    {% if entry.id in guide.related %}
+    {{ ui.guideCard(entry) }}
+    {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

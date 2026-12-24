@@ -1,0 +1,106 @@
+---
+slug: musik-auf-galaxy-watch-uebertragen
+group: watch
+order: 10
+short: "Musik auf die Galaxy Watch übertragen"
+teaser: "Samsungs kostenloser Weg Schritt für Schritt, was bei FLAC hilft und wie lange ein Album braucht."
+title: "Musik auf die Galaxy Watch übertragen: MP3 und FLAC"
+description: "Eigene Musik auf die Galaxy Watch bringen: Samsungs kostenloser Weg Schritt für Schritt, was bei FLAC hilft und wie lange es dauert, selbst gemessen."
+heading: "Musik auf die Galaxy Watch übertragen: MP3 und FLAC"
+answer: "Kopiere die Titel auf dein Smartphone, öffne dort Galaxy Wearable und geh über die Uhreneinstellungen zu „Inhalt verwalten“ und „Titel auf der Uhr“. Tippe auf das Hinzufügen-Symbol, wähle die Titel aus und sende sie; das kostet nichts und klappt mit MP3, M4A, AAC, OGG und WMA. FLAC steht nicht auf Samsungs Liste, dafür brauchst du einen Player mit eigener Übertragung."
+published: 2026-12-24
+updated: 2026-12-24
+related: [music-on-wear-os-without-phone, flac-player-android, cd-collection-to-android]
+questions:
+  - { q: "Kann ich Musik direkt vom PC auf die Uhr kopieren?", a: "Mit Samsungs App nicht. Über die Entwickleroptionen der Uhr und das Werkzeug adb klappt es per WLAN; in meinem Netz dauert 1&nbsp;GB vier bis sechs Minuten. Der Player auf der Uhr braucht dann Zugriff auf den Musikordner der Uhr." }
+  - { q: "Kann ich so auch Titel aus Spotify oder YouTube Music übertragen?", a: "Nein. Laut Samsung lassen sich die verschlüsselten Dateien von Streamingdiensten nicht exportieren. Die Uhr-Apps dieser Dienste laden ihre Musik selbst herunter." }
+  - { q: "Geht das auch mit einer Galaxy Watch3 oder einem älteren Modell?", a: "Mit Samsungs Übertragung ja, die <a href='https://www.samsung.com/ae/support/mobile-devices/how-to-add-and-delete-music-on-your-samsung-smart-watch/' rel='noopener'>Geräteliste</a> reicht bis zur Gear S2 zurück. Die anderen Player brauchen Wear OS, und das verwendet Samsung erst <a href='https://www.samsung.com/us/support/answer/ANS10003348/' rel='noopener'>seit der Galaxy Watch4</a>." }
+  - { q: "Wie viel Akku kostet eine Übertragung?", a: "Mein Smartphone hat in zehn Minuten 105&nbsp;MB gesendet, das Display war aus, und der Akku fiel von 56 auf 55 Prozent. Für die Uhr habe ich keinen Wert." }
+---
+<h2>Samsungs kostenloser Weg: Galaxy Wearable</h2>
+<p>Die App, mit der du die Uhr eingerichtet hast, bringt auch Musik auf die Uhr. Die Titel müssen dafür auf dem Smartphone liegen; direkt vom PC auf die Uhr zu kopieren, {{ c.source('https://www.samsung.com/us/support/answer/ANS10002898/', 'unterstützt Samsung nicht') }}.</p>
+<ol>
+  <li>Kopiere die Titel auf das Smartphone und verbinde die Uhr über Bluetooth.</li>
+  <li>Öffne <strong>Galaxy Wearable</strong>, tippe auf das Symbol für die Uhreneinstellungen, dann auf <strong>Inhalt verwalten</strong>.</li>
+  <li>Tippe auf <strong>Titel auf der Uhr</strong>, dann auf das Hinzufügen-Symbol. In älteren Versionen heißt der Punkt <strong>Titel hinzufügen</strong>.</li>
+  <li>Wähle die Titel aus und tippe auf <strong>Der Uhr hzfg.</strong></li>
+  <li>Schau auf die Uhr. Fragt dort eine Benachrichtigung nach Berechtigungen, erlaube sie und starte die Übertragung noch einmal.</li>
+  <li>Öffne auf der Uhr <strong>Musik</strong>, zieh das Symbol <strong>Warteschlange und Einstellungen</strong> nach oben und tippe auf <strong>Bibliothek</strong>.</li>
+</ol>
+<p>Die Namen der Menüs stammen aus Samsungs {{ c.source('https://downloadcenter.samsung.com/content/UM/202607/20260729103422328/SM-L34X_L35X_L715F_UG_Open_Android_Ger_Rev.1.0_260625.pdf', 'Handbuch für Galaxy Watch9 und Watch Ultra2') }} (PDF, Seiten 102 und 103).</p>
+<h3>Playlists abgleichen und Titel entfernen</h3>
+<p>Schalte unter <strong>Inhalt verwalten</strong> den Punkt <strong>Autom. synchr.</strong> ein und wähle unter <strong>Zu synchr. Wiedergabeliste</strong> deine Listen aus. Das Smartphone schickt dann alle sechs Stunden, was dazugekommen ist. Voraussetzung ist die App Samsung Music auf dem Smartphone. Willst du einen Titel entfernen, halte ihn unter <strong>Titel auf der Uhr</strong> gedrückt und tippe auf <strong>Löschen</strong>.</p>
+
+<h2>FLAC-Dateien: zwei Auswege</h2>
+<p>Samsungs Übertragung nimmt FLAC-Dateien nicht mit. Am System der Uhr liegt das nicht: Android verlangt von jedem Gerät mit Audioausgabe {{ c.source('https://source.android.com/docs/compatibility/17/android-17-cdd', 'einen Decoder für FLAC') }}.</p>
+<ul>
+  <li><strong>Eine Kopie umwandeln.</strong> Behalte die FLAC-Dateien als Archiv und erstelle für die Uhr Kopien in MP3 oder M4A, zum Beispiel mit dem kostenlosen Konverter {{ c.source('https://www.freac.org/', 'fre:ac') }}. Sie sind nicht einmal halb so groß und deshalb schneller auf der Uhr.</li>
+  <li><strong>Einen Player nehmen, der FLAC überträgt.</strong> WearMedia, Symfonium und OwnAmp können das. Mehr zu ihnen steht weiter unten.</li>
+</ul>
+<p>In beiden Fällen codiert Bluetooth die Musik für die Kopfhörer noch einmal. Was das bedeutet, steht im <a href="{{ url('flac-player-android') }}">Ratgeber zu FLAC auf Android</a>.</p>
+
+<h2>Wie lange die Übertragung dauert</h2>
+<p>Eine Stunde MP3 braucht etwa eine Viertelstunde, eine Stunde FLAC etwa eine halbe Stunde. Für Samsungs Übertragung habe ich keine Angabe gefunden. Meine Werte stammen von OwnAmp, gemessen über Bluetooth von einem Galaxy S25 Edge zu einer Galaxy Watch Ultra2: 105&nbsp;MB in 10 Minuten, ein MP3-Album mit 62&nbsp;MB in 6 Minuten und 29 Sekunden, eine Playlist mit 44&nbsp;MB in 4 Minuten und 4 Sekunden.</p>
+<table>
+  <caption>Dauer für eine Stunde Musik, berechnet mit 10 bis 11&nbsp;MB pro Minute (gemessen mit Galaxy S25 Edge und Galaxy Watch Ultra2)</caption>
+  <thead>
+    <tr><th scope="col">Format</th><th scope="col">Größe</th><th scope="col">Zeit</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">AAC, 256&nbsp;kbit/s</th><td>115&nbsp;MB</td><td>10 bis 12 Minuten</td></tr>
+    <tr><th scope="row">MP3, 320&nbsp;kbit/s</th><td>144&nbsp;MB</td><td>13 bis 14 Minuten</td></tr>
+    <tr><th scope="row">FLAC von einer CD, Durchschnitt</th><td>330&nbsp;MB</td><td>30 bis 33 Minuten</td></tr>
+    <tr><th scope="row">WAV von einer CD</th><td>635&nbsp;MB</td><td>58 bis 64 Minuten</td></tr>
+  </tbody>
+</table>
+<p>Ein Gigabyte braucht rund eineinhalb Stunden. Plane für ganze Alben etwas mehr Zeit ein: Das MP3-Album kam auf 9,6&nbsp;MB pro Minute.</p>
+
+<h2>Wie viel auf die Uhr passt</h2>
+<p>Eine Uhr mit 32&nbsp;GB hat Platz für etwa 60 Stunden FLAC, eine ältere mit 16&nbsp;GB für etwa 20. Den Rest belegt das System.</p>
+<table>
+  <caption>Speicher laut Samsung und wie viele Stunden Musik in den verfügbaren Teil passen</caption>
+  <thead>
+    <tr><th scope="col">Modell</th><th scope="col">Speicher</th><th scope="col">Verfügbar</th><th scope="col">FLAC von CDs</th><th scope="col">MP3, 320&nbsp;kbit/s</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/lb/watches/galaxy-watch/galaxy-watch6-44mm-graphite-bluetooth-sm-r940nzkamea/', 'Galaxy Watch6') }}</th><td>16&nbsp;GB</td><td>7,1&nbsp;GB</td><td>22 Stunden</td><td>49 Stunden</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/lb/watches/galaxy-watch/galaxy-watch7-44mm-green-bluetooth-sm-l310nzgamea/', 'Galaxy Watch7') }}</th><td>32&nbsp;GB</td><td>21,1&nbsp;GB</td><td>64 Stunden</td><td>147 Stunden</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch8-44mm-silver-bluetooth-sm-l330nzsadbt/', 'Galaxy Watch8') }}</th><td>32&nbsp;GB</td><td>20,2&nbsp;GB</td><td>61 Stunden</td><td>140 Stunden</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/', 'Galaxy Watch9') }}</th><td>32&nbsp;GB</td><td>20,1&nbsp;GB</td><td>61 Stunden</td><td>140 Stunden</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsaeub/', 'Galaxy Watch Ultra2') }}</th><td>64&nbsp;GB</td><td>49,3&nbsp;GB</td><td>149 Stunden</td><td>342 Stunden</td></tr>
+  </tbody>
+</table>
+
+<h2>Warum eine Übertragung stehen bleibt und wie sie weitergeht</h2>
+<p>Sie bleibt stehen, wenn die Bluetooth-Verbindung abreißt, ein Akku zu schwach ist oder eine Berechtigung fehlt. Geh {{ c.source('https://www.samsung.com/us/support/troubleshoot/TSG10001576/', 'Samsungs Prüfliste') }} der Reihe nach durch:</p>
+<ol>
+  <li>Starte das Smartphone neu, danach die Uhr.</li>
+  <li>Lade beide auf mehr als 25 Prozent und schalte auf beiden den Energiesparmodus aus.</li>
+  <li>Schalte den Flugmodus aus und sieh in Galaxy Wearable nach, ob die Uhr über Bluetooth verbunden ist.</li>
+  <li>Öffne auf der Uhr <strong>Einstellungen &gt; Apps &gt; Berechtigungen</strong> und erlaube alles, was dort unter {{ c.source('https://www.samsung.com/de/support/mobile-devices/tipps-galaxy-smartwatch/', 'Galaxy Wearable Musik') }} steht.</li>
+</ol>
+<p>Sieh dann unter <strong>Titel auf der Uhr</strong> nach, was angekommen ist, und sende den Rest.</p>
+
+<h2>OwnAmp: Alben, Titel und Playlists, wie sie sind</h2>
+<p>OwnAmp sendet an seine eigene Uhr-App, was du beim Sport hören willst: ganze Alben, einzelne Titel oder Playlists, auch als FLAC.</p>
+<ol>
+  <li>Installiere die App auf dem Smartphone (ab Android 13, mit Google Play-Diensten) und auf der Uhr (ab Wear OS 5.1).</li>
+  <li>Öffne das Menü eines Albums, eines Titels oder einer Playlist und tippe auf <strong>An die Uhr senden</strong>. Der Eintrag erscheint, sobald das Smartphone die App auf der Uhr gefunden hat.</li>
+  <li>Den Fortschritt siehst du unter <strong>Einstellungen &gt; Uhr &gt; Musik für die Uhr</strong>. Du kannst die App währenddessen schließen und das Display ausschalten.</li>
+</ol>
+<p><strong>Das kann es:</strong> Die Dateien kommen unverändert an, samt Covern, und die Uhr prüft jede, bevor sie sie spielt. Ist die Uhr außer Reichweite, wartet die Übertragung; als ich mit der Uhr aus der Wohnung ging und zurückkam, lief sie weiter. Geht es einmal nicht von selbst weiter, öffne die App. Auch im Flugmodus klappt die Übertragung, solange Bluetooth eingeschaltet ist. Ein Gigabyte bleibt auf der Uhr immer frei. Löschen kannst du direkt auf der Uhr: Am Ende eines Albums oder einer Playlist steht <strong>Von der Uhr entfernen</strong>, einen einzelnen Titel hältst du gedrückt.</p>
+<p><strong>Das kann es nicht:</strong> OwnAmp wandelt nichts um und nutzt kein WLAN, das Tempo bestimmt also Bluetooth. Playlists auf der Uhr sind Kopien: Nach einer Änderung sendest du sie noch einmal. Im Hintergrund erlaubt Android solche Übertragungen {{ c.source('https://developer.android.com/develop/background-work/services/fgs/timeout', 'höchstens sechs Stunden pro Tag') }}, das reicht für etwa 3,6&nbsp;GB; öffnest du die App, geht es weiter. Ausprobiert habe ich es bisher mit einem Smartphone und einer Uhr. {{ t.site.availability.released if released else t.site.availability.beta }}</p>
+{{ c.shots([
+  { name: 'watch/receiving-' + lang, kind: 'watch', alt: 'Uhr-App, während Musik ankommt: Am oberen Rand steht neben der Uhrzeit „Empfängt noch 8 Dateien“, darunter die Cover', caption: 'Die Uhr zeigt, wie viele Dateien noch kommen.' },
+  { name: 'watch/playlist-' + lang, kind: 'watch', alt: 'Die Playlist „Laufen“ auf der Uhr: 12 Titel, 45 Minuten, die Taste „Playlist abspielen“ und darunter die Titel', caption: 'Eine Playlist bringt ihre Titel mit.' }
+]) }}
+{% call c.note('Welchen Weg die Daten nehmen') %}
+<p>Weder die App auf dem Smartphone noch die auf der Uhr hat eine Internetberechtigung. Die Übertragung nutzt die Verbindung, die die Google Play-Dienste zwischen Smartphone und Uhr halten. Laut Google kann diese Verbindung {{ c.source('https://developer.android.com/training/wearables/data/overview', 'über Google-Server laufen') }}, Ende-zu-Ende-verschlüsselt, wenn Bluetooth nicht verfügbar ist. OwnAmp sendet nur, solange die Uhr direkt verbunden ist. Für den Moment, in dem die Verbindung wechselt, kann die App den Umweg nicht ausschließen.</p>
+{% endcall %}
+
+<h2>Andere Player mit eigener Übertragung</h2>
+<ul>
+  <li><strong>{{ c.source('https://play.google.com/store/apps/details?id=qubin.de.wearmedia&hl=de', 'WearMedia') }}</strong> sendet Titel, Alben und Playlists, auch FLAC, und hält Playlists aktuell. Kostenlos mit Werbung, in der Bezahlversion ohne.</li>
+  <li><strong>{{ c.source('https://docs.symfonium.app/wiki/other/wear-os-application/', 'Symfonium') }}</strong> bedienst du von der Uhr aus: Öffne dort die Bibliothek des Smartphones und tippe auf die Download-Taste. Die App liest auch FLAC. Kostenlose Testphase, dann ein einmaliger Kauf.</li>
+  <li><strong>{{ c.source('https://play.google.com/store/apps/details?id=com.windkracht8.wearmusicplayer&hl=de', 'Wear Music Player') }}</strong> sendet MP3 und M4A, schneller, wenn beide Geräte im selben WLAN sind. Kostenlos und quelloffen.</li>
+</ul>

@@ -1,0 +1,110 @@
+---
+slug: cd-auf-handy-uebertragen
+group: collection
+order: 1
+short: "CDs aufs Handy übertragen"
+teaser: "Rippen, taggen, Cover ergänzen, kopieren: mit kostenlosen Programmen vom CD-Regal bis aufs Handy."
+title: "CD aufs Handy übertragen: rippen, taggen, kopieren"
+description: "So kommen deine CDs mit Titeln und Covern aufs Android-Handy: Programme für Windows, Mac und Linux, FLAC oder MP3, Platzbedarf und Kopieren per USB."
+heading: "CDs aufs Handy übertragen"
+answer: "Rippe jede CD am Computer in FLAC-Dateien, mit einem Programm, das auch die Titel nachschlägt, und kopiere die Albumordner per USB-Kabel in den Ordner „Music“ auf dem Handy. Exact Audio Copy (Windows), XLD (Mac) und whipper (Linux) sind für private Zwecke kostenlos. Eine Stunde Musik braucht als FLAC rund 330 MB, als MP3 in guter Qualität rund 110 MB."
+published: 2026-12-24
+updated: 2026-12-24
+related: [flac-player-android, offline-music-player, transfer-music-to-galaxy-watch]
+questions:
+  - q: "Warum kann ich die Titel nicht einfach im Explorer kopieren?"
+    a: "Windows zeigt eine Musik-CD als .cda-Dateien. Sie stehen nur für die Titel und <a href=\"https://support.microsoft.com/de-de/windows/apps/windowsmediaplayer/file-types-supported-by-windows-media-player\" rel=\"noopener\">enthalten keinen Ton</a>. Eine Kopie davon bleibt stumm."
+  - q: "Geht das auch ohne Computer?"
+    a: "Ja, mit einem USB-CD-Laufwerk am Handy und der App <a href=\"https://play.google.com/store/apps/details?id=com.telepheedi.discs\" rel=\"noopener\">Discs</a>, die ab Android 8 läuft. Zwei Alben sind kostenlos, danach zahlst du einmal. Manche Handys liefern dem Laufwerk zu wenig Strom, dann brauchst du einen Adapter mit eigener Stromversorgung."
+  - q: "Wie lange dauert ein ganzes Regal?"
+    a: "Liest das Laufwerk mit zehnfacher Geschwindigkeit, ist eine CD mit einer Stunde Musik in sechs Minuten fertig, 100 davon in zehn Stunden. Zerkratzte CDs dauern länger."
+  - q: "Was hilft bei einer zerkratzten CD?"
+    a: "Wisch sie mit einem sauberen Baumwolltuch <a href=\"https://nvlpubs.nist.gov/nistpubs/legacy/sp/NISTspecialpublication500-252.pdf\" rel=\"noopener\">gerade von der Mitte zum Rand</a> ab, nicht im Kreis. Exact Audio Copy liest zweifelhafte Stellen mehrmals und nennt die Position von Fehlern, die es nicht beheben konnte."
+---
+<h2>Was du brauchst</h2>
+<p>Einen Computer, ein Laufwerk, das CDs liest, und ein USB-Kabel, das Daten überträgt und nicht nur lädt. Auch ein externes DVD-Laufwerk liest Musik-CDs. <strong>Geh den ganzen Weg zuerst mit einer einzigen CD, bis aufs Handy.</strong> Danach ist der Rest des Regals dran.</p>
+
+{% call c.note('Privatkopie') %}
+<p>In Österreich und Deutschland dürfen Privatpersonen einzelne Kopien von Musik für den privaten Gebrauch anfertigen, zum Beispiel Dateien von eigenen CDs, solange das keinem kommerziellen Zweck dient und die Vorlage nicht offensichtlich rechtswidrig ist. Ein Kopierschutz darf dabei nicht umgangen werden, und die Kopien dürfen weder ins Netz gestellt noch öffentlich weitergegeben werden; in anderen Ländern gelten andere Regeln, und das hier ist keine Rechtsberatung.</p>
+{% endcall %}
+
+<h2>Welches Programm für Windows, Mac und Linux?</h2>
+<p>Exact Audio Copy für Windows, XLD für den Mac, whipper für Linux. Die offene Musikdatenbank MusicBrainz {{ c.source('https://picard-docs.musicbrainz.org/en/latest/workflows/workflow_cd.html', 'nennt dieselben drei') }}. Jedes Programm in der Tabelle kann deine Titel mit {{ c.source('https://www.accuraterip.com/', 'AccurateRip') }} abgleichen, einer Datenbank mit den Ergebnissen anderer Leute. Ein Treffer heißt: Andere haben dieselben Daten gelesen. Kein Treffer kann auch heißen, dass diese CD noch niemand eingeschickt hat.</p>
+<table>
+<caption>Kostenlose Programme, die CDs in FLAC-Dateien rippen</caption>
+<thead>
+<tr><th scope="col">System</th><th scope="col">Programm</th><th scope="col">Gut zu wissen</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>{{ c.source('https://exactaudiocopy.de/', 'Exact Audio Copy') }}</td><td>Für private Zwecke kostenlos. Titel und Cover kommen aus Online-Datenbanken.</td></tr>
+<tr><th scope="row">Windows</th><td>{{ c.source('https://github.com/gchudov/cuetools.net', 'CUERipper') }}</td><td>Quelloffen. Kann kleine Lesefehler mit einer eigenen Datenbank reparieren.</td></tr>
+<tr><th scope="row">Mac</th><td>{{ c.source('https://tmkk.undo.jp/xld/index_e.html', 'XLD') }}</td><td>Die Titel kommen von MusicBrainz.</td></tr>
+<tr><th scope="row">Linux</th><td>{{ c.source('https://github.com/whipper-team/whipper', 'whipper') }}</td><td>Quelloffen, läuft im Terminal. Die Titel kommen von MusicBrainz.</td></tr>
+<tr><th scope="row">Alle drei</th><td>{{ c.source('https://www.freac.org/', 'fre:ac') }}</td><td>Quelloffen. Schalte unter Linux in den Ripper-Einstellungen „cdparanoia-Modus aktivieren“ ein: Sonst kann es laut {{ c.source('https://github.com/enzo1982/freac/issues/327', 'einem offenen Fehlerbericht') }} zu kleinen Fehlern kommen.</td></tr>
+</tbody>
+</table>
+<p>Der Windows Media Player rippt noch, findet aber keine Titel mehr, und Apples Musik-App kann kein FLAC schreiben. Beides berichtet die {{ c.source('https://www.test.de/CDs-rippen-6273687-0/', 'Stiftung Warentest') }}.</p>
+
+<h2>FLAC oder MP3, und wie viel Platz?</h2>
+<p>Rippe in FLAC. Das Format behält alles, was auf der CD ist, und braucht nur etwa halb so viel Platz. Kleinere Kopien kannst du daraus jederzeit machen; aus einer MP3-Datei wird dagegen nie wieder eine verlustfreie. Bewahre die FLAC-Dateien auf dem Computer und auf einer zweiten Festplatte auf.</p>
+<table>
+<caption>Berechneter Platzbedarf für Musik von CDs, ohne Cover</caption>
+<thead>
+<tr><th scope="col">Format</th><th scope="col">Eine Stunde</th><th scope="col">100 CDs zu je einer Stunde</th><th scope="col">Gut für</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">FLAC</th><td>rund 330&nbsp;MB (255 bis 445)</td><td>33&nbsp;GB</td><td>das Archiv und ein Handy mit viel Speicher</td></tr>
+<tr><th scope="row">MP3 V0, rund 245&nbsp;kbit/s</th><td>110&nbsp;MB</td><td>11&nbsp;GB</td><td>wenig Speicher, Autoradio, Uhr</td></tr>
+<tr><th scope="row">AAC, 256&nbsp;kbit/s</th><td>115&nbsp;MB</td><td>11,5&nbsp;GB</td><td>Rippen mit Apples Musik-App</td></tr>
+<tr><th scope="row">WAV</th><td>635&nbsp;MB</td><td>63,5&nbsp;GB</td><td>kein Vorteil gegenüber FLAC</td></tr>
+</tbody>
+</table>
+<p>Der Wert für FLAC ist {{ c.source('http://www.audiograaf.nl/losslesstest/Lossless%20audio%20codec%20comparison%20-%20revision%206%20-%20cdda.html', 'der Durchschnitt von 64 Aufnahmen') }}: Leise Musik braucht weniger, laute mehr. Viele hören keinen Unterschied zu einer guten MP3-Datei; mehr dazu steht im Ratgeber <a href="{{ url('flac-player-android') }}">FLAC auf Android</a>.</p>
+<p>Apple Lossless (ALAC) ist dafür die falsche Wahl. Das Format fehlt in {{ c.source('https://developer.android.com/media/platform/supported-formats', 'Androids Liste der unterstützten Formate') }}: Manche Handys spielen es, andere nicht.</p>
+
+<h2>Woher kommen Titel und Cover?</h2>
+<p>Die Titel schlägt das Programm beim Rippen nach. {{ c.source('https://picard.musicbrainz.org/', 'MusicBrainz Picard') }}, kostenlos für alle drei Systeme, prüft sie und ergänzt das Cover.</p>
+<ol>
+<li>Lass dein Programm die CD nachschlagen, bevor du mit dem Rippen beginnst. Vergleiche die Liste mit der Rückseite der Hülle.</li>
+<li>Öffne in Picard die Einstellungen für das Cover und schalte einmal „Cover-Bilder als separate Dateien speichern“ ein.</li>
+<li>Öffne den Albumordner in Picard. Liegt die CD noch im Laufwerk, zeigt „Extras &gt; CD abfragen“ die passenden Ausgaben. Zieh die Dateien auf die richtige.</li>
+<li>Prüfe Titel, Album, Titelnummer und <strong>Albuminterpret</strong> (englisch „album artist“). Der Albuminterpret hält einen Sampler zusammen und muss bei jedem Titel gleich lauten, zum Beispiel „Various Artists“. Prüfe bei einem Doppelalbum auch die CD-Nummer.</li>
+<li>Wähle „Datei &gt; Speichern“. Das Cover liegt jetzt als <code>cover.jpg</code> neben den Titeln.</li>
+</ol>
+<p>Ein quadratisches JPEG mit 1.000 bis 1.200 Pixeln Kantenlänge reicht für ein Handy. Ein eingebettetes Bild steckt in jedem Titel noch einmal: 5&nbsp;MB in zwölf Titeln sind 60&nbsp;MB. Eine <code>cover.jpg</code> zählt nur einmal, aber {{ c.source('https://picard-docs.musicbrainz.org/en/latest/config/options_cover.html', 'manche Player zeigen nur Bilder in der Datei') }}. Picard kann beides.</p>
+
+<h2>Ein Ordner pro Album</h2>
+<p>Leg die Alben in den Ordner „Music“. Das Programm zum Rippen oder Picard kann sie gleich so ablegen:</p>
+<ul>
+<li><code>Music/Künstler/Album/01 Titel.flac</code></li>
+<li><code>Music/Künstler/Album/cover.jpg</code></li>
+</ul>
+<p>Nimm nicht „Download“ und nicht die oberste Ebene des Speichers: Seit Android 11 kannst du beides {{ c.source('https://developer.android.com/training/data-storage/shared/documents-files', 'keiner App freigeben, die nach einem Ordner fragt') }}. Dasselbe gilt für die oberste Ebene einer microSD-Karte: Leg auch dort einen Ordner an.</p>
+
+<h2>Wie kommen die Dateien aufs Handy?</h2>
+<h3>Windows</h3>
+<ol>
+<li>Verbinde das Handy per Kabel und entsperre es.</li>
+<li>Wisch von oben nach unten, tippe auf {{ c.source('https://support.google.com/android/answer/9064445?hl=de', '„Gerät wird über USB aufgeladen“') }} und wähle „Dateiübertragung“. Auf einem Galaxy heißt das {{ c.source('https://www.samsung.com/de/support/mobile-devices/so-findest-und-verwaltest-du-dateien-auf-deinem-samsung-galaxy-gerat/', '„Übertragen von Dateien / Android Auto“') }}.</li>
+<li>Öffne im Explorer das Handy, darin den internen Speicher und dann „Music“. Zieh die Künstlerordner hinein.</li>
+<li>Wähle in Windows „Auswerfen“ und zieh erst dann das Kabel ab.</li>
+</ol>
+<h3>Mac, Linux und Chromebook</h3>
+<p>Googles Android File Transfer für den Mac {{ c.source('https://www.android.com/filetransfer/', 'gibt es nicht mehr') }}. Ersatz ist das kostenlose {{ c.source('https://github.com/ganeshrvel/openmtp', 'OpenMTP') }}. Auf einem Chromebook und unter Linux mit GNOME oder KDE zeigt der Dateimanager das Handy, sobald du darauf „Dateiübertragung“ gewählt hast.</p>
+<p>Quick Share braucht kein Kabel, legt die Dateien aber in {{ c.source('https://support.google.com/android/answer/9286773?hl=de', '„Downloads > Quick Share“') }} ab; verschieb sie nach „Music“.</p>
+
+<h2>Ist alles angekommen?</h2>
+<p>Öffne einen Albumordner im Dateimanager des Handys und vergleiche die Zahl der Dateien mit der auf dem Computer. Ist die Verbindung abgerissen, kopiere das letzte Album noch einmal. Lass dann einen Player den Ordner einlesen, zum Beispiel das kostenlose {{ c.source('https://play.google.com/store/apps/details?id=in.krosbits.musicolet', 'Musicolet') }} oder {{ c.source('https://www.videolan.org/vlc/download-android.html', 'VLC') }}. Schau dir die schwierigen Fälle an: einen Sampler, ein Doppelalbum, einen Namen mit Umlaut.</p>
+
+<h2>Der erste Scan in OwnAmp</h2>
+<p>OwnAmp braucht Android 13 oder neuer{% if not released %} und ist noch im geschlossenen Betatest{% endif %}. Tippe beim ersten Start auf „Musikordner wählen“, wähle „Music“, lass „Schnellscan“ stehen und tippe auf „Scan starten“. Unter „Einstellungen &gt; Musikbibliothek &gt; Musikordner und Scan“ siehst du danach, wie viele Dateien und Alben die App gefunden hat, und in der Zeile „Alben mit Cover“, wie viele ein Bild haben. Das Cover kommt aus den Dateien, sonst aus einer <code>cover.jpg</code> oder <code>folder.jpg</code> daneben. Später kopierte Alben erscheinen, sobald du die App öffnest.</p>
+
+{{ c.shots([
+  { name: 'screens/nano-light-welcome-' + lang, alt: 'Willkommensseite von OwnAmp mit einer einzigen Schaltfläche: Musikordner wählen', caption: 'Der erste Start fragt nach dem Musikordner.' },
+  { name: 'screens/nano-light-albums-' + lang, alt: 'Die Ansicht „Alben“: Cover in zwei Spalten, darunter jeweils Albumtitel und Künstler', caption: 'Die Ansicht „Alben“ zeigt, welche Cover angekommen sind.' },
+  { name: 'screens/nano-light-tags-' + lang, alt: 'Der Tag-Editor mit Feldern für Titel, Künstler und Album', caption: 'Mit „Tags bearbeiten“ korrigierst du Titel, Künstler und Album.' }
+]) }}
+
+<p>Die App rippt keine CDs, schlägt keine Namen nach und lädt keine Cover herunter: Steht in einer Datei „Track 01“, zeigt sie genau das. „Tags bearbeiten“ im Menü eines Titels geht nicht bei WAV- und Opus-Dateien.</p>
+<p>In einer frühen Version der App klang meine erste gerippte CD auf meinem Galaxy S25 Edge verzerrt und lief zu schnell. Die Dateien waren in Ordnung; seit Version 1.1.1 nimmt die App den FLAC-Decoder von Android, und seither klingen sie richtig. Darum mein Rat: zuerst nur eine CD.</p>
+<p>Für den Sport ohne Handy kannst du dieselben Dateien an eine <a href="{{ url('transfer-music-to-galaxy-watch') }}">Uhr mit Wear OS</a> senden, unverändert und mit rund 10&nbsp;MB pro Minute. Ein MP3-Album braucht etwa zehn Minuten, ein FLAC-Album etwa eine halbe Stunde.</p>

@@ -1,0 +1,89 @@
+---
+slug: musik-auf-smartwatch-ohne-handy
+group: watch
+order: 9
+short: "Musik auf der Uhr, ohne Handy"
+teaser: "Handy im Spind oder zu Hause: welche Apps von der Uhr spielen, was sie kosten, wie du sie einrichtest."
+title: "Musik auf der Smartwatch hören, ohne Handy"
+description: "Musik beim Sport, und das Handy bleibt im Spind oder zu Hause: Streaming-Apps, Samsungs kostenloser Weg und Player für eigene Dateien im Vergleich."
+heading: "Musik auf der Smartwatch hören, ohne Handy"
+answer: "Eine Uhr mit Wear OS spielt Musik auch ohne Handy, wenn zwei Dinge stimmen: Die Titel liegen auf der Uhr, und die Bluetooth-Kopfhörer sind mit der Uhr selbst gekoppelt. Streamingdienste speichern Playlists dort für zahlende Kunden. Eigene Dateien kommen bei einer Galaxy Watch mit Samsungs kostenloser Übertragung auf die Uhr, sonst mit einem Player, der eine eigene Uhr-App hat."
+published: 2026-12-24
+updated: 2026-12-24
+related: [transfer-music-to-galaxy-watch, flac-player-android, cd-collection-to-android]
+questions:
+  - { q: "Kann die Uhr über ihren eigenen Lautsprecher spielen?", a: "Mit manchen Apps ja. Samsungs Musik-App spielt über den Lautsprecher der Galaxy Watch, Spotify auf ausgewählten Uhren. Google <a href='https://developer.android.com/training/wearables/apps/audio' rel='noopener'>rät App-Entwicklern</a>, Musik nur über Bluetooth-Kopfhörer und -Lautsprecher abzuspielen, und daran hält sich OwnAmp." }
+  - { q: "Brauche ich eine Uhr mit LTE?", a: "Nein. Titel, die auf der Uhr gespeichert sind, brauchen kein Netz. LTE und einen Tarif für die Uhr brauchst du nur, wenn du unterwegs streamen willst." }
+  - { q: "Läuft die Musik weiter, wenn eine Sport-App meinen Lauf aufzeichnet?", a: "Ja. Ein Musikplayer spielt im Hintergrund weiter, wenn eine andere App in den Vordergrund kommt. Starte zuerst die Musik, dann das Training." }
+  - { q: "Funktioniert das im Schwimmbad?", a: "Unter Wasser nicht. Das Wasser schwächt das 2,4-GHz-Signal von Bluetooth zu stark. Zum Schwimmen brauchst du Kopfhörer mit eigenem Speicher, wie der Kopfhörerhersteller <a href='https://shokz.com/blogs/news/why-swimming-headphones-need-storage' rel='noopener'>Shokz erklärt</a>." }
+---
+<h2>Alle Wege im Überblick</h2>
+<p>Es kommt darauf an, wo deine Musik zu Hause ist. Zahlst du ohnehin für einen Streamingdienst, ist dessen Uhr-App der einfachere Weg. Für eigene Dateien brauchst du einen Player, der sie auf der Uhr speichert.</p>
+<table>
+  <caption>Apps, die aus dem Speicher der Uhr spielen, nach Angaben der Anbieter (gelesen am 24. Dezember 2026)</caption>
+  <thead>
+    <tr><th scope="col">App</th><th scope="col">Was sie auf der Uhr speichert</th><th scope="col">Was sie kostet</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">{{ c.source('https://support.google.com/wearos/answer/11167087?hl=de', 'YouTube Music') }}</th><td>Titel und Playlists mit 128&nbsp;kbit/s AAC, Podcasts</td><td>{{ c.source('https://support.google.com/youtubemusic/answer/6313535?hl=de', 'Premium') }}, Podcasts auch ohne</td></tr>
+    <tr><th scope="row">{{ c.source('https://support.spotify.com/de/article/spotify-on-wear-os/', 'Spotify') }}</th><td>Playlists, Alben, Podcasts</td><td>Premium, Podcasts auch ohne</td></tr>
+    <tr><th scope="row">{{ c.source('https://support.deezer.com/hc/de/articles/115004423629-Deezer-auf-Wear-OS', 'Deezer') }}</th><td>Playlists, keine Alben</td><td>Premium, Duo oder Family</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.amazon.mp3&hl=de', 'Amazon Music') }}</th><td>Playlists, Alben</td><td>Music Unlimited</td></tr>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/de/support/mobile-devices/tipps-galaxy-smartwatch/', 'Samsungs Musik-App') }} (Galaxy Watch)</th><td>Eigene Dateien in MP3, M4A, AAC, OGG und WMA</td><td>Kostenlos</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=qubin.de.wearmedia&hl=de', 'WearMedia') }}</th><td>Eigene Dateien, auch FLAC, und Podcasts</td><td>Kostenlos mit Werbung, In-App-Käufe</td></tr>
+    <tr><th scope="row">{{ c.source('https://symfonium.app/', 'Symfonium') }}</th><td>Eigene Dateien, auch vom eigenen Server</td><td>Kostenlose Testphase, dann ein einmaliger Kauf</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.windkracht8.wearmusicplayer&hl=de', 'Wear Music Player') }}</th><td>Eigene Dateien in MP3 und M4A</td><td>Kostenlos, {{ c.source('https://codeberg.org/windkracht8/WearMusicPlayer', 'quelloffen') }}</td></tr>
+    <tr><th scope="row"><a href="{{ url('home#watch') }}">OwnAmp</a></th><td>Eigene Dateien, auch FLAC</td><td>Ein einmaliger Kauf, kein Abo{% if not released %}; noch im geschlossenen Betatest, nicht bei Google Play{% endif %}</td></tr>
+  </tbody>
+</table>
+
+<h2>Was du vor dem ersten Lauf brauchst</h2>
+<p>Kopfhörer, die deine Uhr kennt, genug freien Speicher und einen Akku, der durchhält.</p>
+<ul>
+  <li><strong>Kopfhörer.</strong> Es genügt nicht, dass sie mit dem Handy gekoppelt sind. Versetze sie in den Kopplungsmodus, wisch auf der Uhr nach unten und öffne <strong>Einstellungen &gt; Verbindungen &gt; Bluetooth</strong>. Dort erscheinen sie unter den {{ c.source('https://support.google.com/wearos/answer/6345084?hl=de', 'verfügbaren Geräten') }}.</li>
+  <li><strong>Speicher.</strong> Eine Stunde Musik braucht als MP3 mit 320&nbsp;kbit/s etwa 144&nbsp;MB, als FLAC von einer CD etwa 330&nbsp;MB. Die Galaxy Watch9 hat 32&nbsp;GB, davon sind laut Samsung {{ c.source('https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/', '20,1 GB verfügbar') }}. Das reicht für rund 60 Stunden FLAC.</li>
+  <li><strong>Akku.</strong> Selbst gemessen habe ich das nicht, und Samsungs Datenblätter nennen die Laufzeit bei normaler Nutzung, nicht beim Musikhören. Lass zu Hause eine Stunde lang bei ausgeschaltetem Display Musik laufen und vergleiche den Ladestand vorher und nachher. Beim Laufen kommt noch GPS dazu.</li>
+</ul>
+
+<h2>Streaming-Apps: direkt auf die Uhr herunterladen</h2>
+<p>Den Download startest du auf der Uhr, nicht auf dem Handy, am besten zu Hause im WLAN.</p>
+<ol>
+  <li>Öffne auf der Uhr den <strong>Play Store</strong>, installiere die App deines Dienstes und melde dich an. Du kannst sie auch {{ c.source('https://support.google.com/wearos/answer/7314014?hl=de', 'vom Handy aus installieren') }}.</li>
+  <li>Öffne auf der Uhr eine Playlist und starte den Download: bei YouTube Music mit dem Download-Symbol, bei Spotify mit <strong>{{ c.source('https://www.netzwelt.de/anleitung/202568-samsung-galaxy-watch-4-so-uebertragt-musik-smartwatch.html', 'Auf Watch herunterladen') }}</strong>, bei Deezer unter <strong>Offline-Modus &gt; Downloads</strong>.</li>
+  <li>Bleib im WLAN, bis die App die Playlist als heruntergeladen anzeigt. Kommt der Download kaum voran, schalte so lange Bluetooth am Handy aus; das empfiehlt auch Deezer. Ist die Uhr mit dem Handy verbunden, {{ c.source('https://developer.android.com/training/wearables/data/network-communication', 'läuft ihr Datenverkehr meist über das Handy') }}.</li>
+  <li>Teste es, bevor du losläufst: Handy aus, WLAN an der Uhr aus, Kopfhörer mit der Uhr verbinden, abspielen.</li>
+</ol>
+<p>Diese Downloads laufen nur in der App des Dienstes und sind an das Abo gebunden. YouTube Music muss außerdem {{ c.source('https://support.google.com/googlepixelwatch/answer/12662429?hl=de', 'mindestens alle 30 Tage') }} online gehen, damit sie erhalten bleiben.</p>
+
+<h2>Eigene Dateien auf der Galaxy Watch: Samsungs Player</h2>
+<p>Samsungs Übertragung ist kostenlos und steckt in der App, mit der du die Uhr eingerichtet hast.</p>
+<ol>
+  <li>Kopiere die Titel auf das Smartphone.</li>
+  <li>Öffne <strong>Galaxy Wearable</strong>, tippe auf das Symbol für die Uhreneinstellungen, dann auf <strong>Inhalt verwalten &gt; Titel auf der Uhr</strong>.</li>
+  <li>Tippe auf das Hinzufügen-Symbol, wähle die Titel aus und tippe auf <strong>Der Uhr hzfg.</strong></li>
+  <li>Öffne auf der Uhr <strong>Musik</strong>, zieh das Symbol <strong>Warteschlange und Einstellungen</strong> nach oben und tippe auf <strong>Bibliothek</strong>.</li>
+</ol>
+<p>So heißen die Menüs in Samsungs {{ c.source('https://downloadcenter.samsung.com/content/UM/202607/20260729103422328/SM-L34X_L35X_L715F_UG_Open_Android_Ger_Rev.1.0_260625.pdf', 'Handbuch für Galaxy Watch9 und Watch Ultra2') }} (PDF, Seiten 102 und 103). FLAC fehlt unter den Formaten. Was dann hilft, wie lange es dauert und was du tust, wenn die Übertragung stehen bleibt, liest du im <a href="{{ url('transfer-music-to-galaxy-watch') }}">Ratgeber zur Galaxy Watch</a>.</p>
+
+<h2>Eigene Dateien auf jeder Uhr mit Wear OS: ein Player aus zwei Apps</h2>
+<p>Diese Player sind für Wear OS gemacht, egal von welchem Hersteller die Uhr ist. Für die Pixel Watch nennt Googles {{ c.source('https://support.google.com/googlepixelwatch/answer/12662429?hl=de', 'Hilfeseite') }} YouTube Music, Spotify und weitere Apps aus dem Play Store, aber keine Übertragung für eigene Dateien.</p>
+<ol>
+  <li>Installiere den Player auf dem Handy und auf der Uhr. WearMedia, Symfonium und Wear Music Player bestehen alle aus zwei Apps.</li>
+  <li>Wähle die Musik aus. WearMedia sendet Titel, Alben und Playlists vom Handy. Bei Symfonium {{ c.source('https://docs.symfonium.app/wiki/other/wear-os-application/', 'öffnest du auf der Uhr die Bibliothek des Handys') }} und tippst dort auf die Download-Taste.</li>
+  <li>Lass beide Geräte beieinander, bis alles angekommen ist. Wear Music Player überträgt schneller, wenn beide im selben WLAN sind.</li>
+  <li>Teste es auch hier mit ausgeschaltetem Handy.</li>
+</ol>
+
+<h2>Was OwnAmp auf der Uhr kann und was nicht</h2>
+<p>Auch OwnAmp besteht aus zwei Apps. Auf dem Smartphone suchst du aus, was du zum Sport dabeihaben willst: einzelne Titel, Playlists oder ganze Alben. Du sendest sie an die Uhr, und die spielt sie allein, während das Smartphone im Spind oder zu Hause bleibt.</p>
+<p><strong>Das kann es:</strong> OwnAmp übernimmt die Dateien unverändert, auch FLAC, und zeigt deine Alben als Cover, durch die du mit Lünette oder Krone blätterst. Auf der Uhr kannst du abspielen, überspringen, mischen und wiederholen, die ersten beiden auch über eine Kachel. Beide Apps kommen ohne Konto und ohne Internetberechtigung aus.</p>
+<p><strong>Das kann es nicht:</strong> OwnAmp streamt nicht und spielt nicht über den Lautsprecher der Uhr. Auf der Uhr kannst du nicht suchen, keine Favoriten setzen und keine Playlists anlegen. Du brauchst mindestens Wear OS 5.1 und ein Smartphone mit Android 13. Ausprobiert habe ich es bisher auf einem einzigen Modell, einer Galaxy Watch Ultra2.</p>
+{{ c.shots([
+  { name: 'watch/deck-' + lang, kind: 'watch', alt: 'Rundes Uhrendisplay mit dem Cover des Albums „Overnight to Lisbon“ in der Mitte, die Nachbarcover sind zur Seite gedreht', caption: 'Alben als Cover, eines pro Schritt der Lünette' },
+  { name: 'watch/playlists-' + lang, kind: 'watch', alt: 'Liste auf der Uhr: die Playlists „Krafttraining“ mit 10 Titeln und „Laufen“ mit 12 Titeln, darunter „Alle Titel“', caption: 'Playlists, die vom Smartphone kamen' },
+  { name: 'watch/player-' + lang, kind: 'watch', alt: 'Player auf der Uhr: Titel und Künstler, die Pausetaste zwischen zwei Sprungtasten, ein Ring für den Fortschritt, darunter Zufallswiedergabe, Wiederholen und Audioausgabe', caption: 'Der Player mit seinem Fortschrittsring' }
+]) }}
+
+<h2>Wo es noch hakt</h2>
+<p><strong>Kopfhörer mit zwei Verbindungen.</strong> Meine waren gleichzeitig mit Handy und Uhr verbunden, und die Uhr hielt die Musik jedes Mal an, wenn das Handy ein Geräusch machte, selbst beim Sperrton. Im Protokoll der Uhr stand, dass die Kopfhörer selbst den Befehl zur Pause geschickt hatten und 3 bis 30 Sekunden später den zum Weiterspielen. Bleibt das Handy zu Hause, kann das nicht passieren. Liegt es im Spind nebenan, stell es stumm oder schalte in seinen Bluetooth-Einstellungen die Medienwiedergabe für diese Kopfhörer aus.</p>
+<p><strong>Das Übertragen dauert.</strong> Von einem Galaxy S25 Edge zu einer Galaxy Watch Ultra2 habe ich über Bluetooth rund 10&nbsp;MB pro Minute gemessen. Eine Stunde MP3 mit 320&nbsp;kbit/s braucht etwa 14 Minuten, eine Stunde FLAC etwa eine halbe Stunde. Erledige das am Abend vorher.</p>

@@ -1,0 +1,110 @@
+---
+slug: cd-collection-to-android-phone
+group: collection
+order: 1
+short: "From CD to Android phone"
+teaser: "Rip, tag, add covers, copy: every step from the shelf to the phone, with file sizes and menu names."
+title: "How to Transfer CDs to an Android Phone: Rip, Tag, Copy"
+description: "Move your CDs to an Android phone with titles and covers: which program to use, FLAC or MP3, how much space you need, and how to copy by USB."
+heading: "How to transfer CDs to an Android phone"
+answer: "Rip each CD to FLAC on a computer, with a program that also looks up the titles, and copy the album folders to the phone’s Music folder over a USB cable. Exact Audio Copy (Windows), XLD (Mac) and whipper (Linux) are free for private use. One hour of music takes about 330\u00a0MB as FLAC and about 110\u00a0MB as a good MP3."
+published: 2026-12-24
+updated: 2026-12-24
+related: [flac-player-android, offline-music-player, transfer-music-to-galaxy-watch]
+questions:
+  - q: "Why can’t I just copy the tracks in File Explorer?"
+    a: 'Windows shows a music CD as .cda files. They stand for the tracks but <a href="https://support.microsoft.com/en-us/windows/apps/windowsmediaplayer/file-types-supported-by-windows-media-player" rel="noopener">contain no sound</a>, so a copy stays silent.'
+  - q: "Can I rip a CD without a computer?"
+    a: 'Yes, with a USB CD drive on the phone and the app <a href="https://play.google.com/store/apps/details?id=com.telepheedi.discs" rel="noopener">Discs</a>, which needs Android&nbsp;8 or later. Two albums are free, then it’s a one-time purchase. Some phones give the drive too little power and need an adapter with its own supply.'
+  - q: "How long does a whole shelf take?"
+    a: "At ten times playback speed, a one-hour CD takes six minutes, and 100 of them take ten hours. Scratched discs take longer."
+  - q: "What helps with a scratched CD?"
+    a: 'Wipe it with a clean cotton cloth <a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/NISTspecialpublication500-252.pdf" rel="noopener">in a straight line from the center to the edge</a>, not in circles. Exact Audio Copy reads doubtful spots several times and reports the position of errors it couldn’t correct.'
+---
+<h2>What you need</h2>
+<p>You need a computer, a drive that reads CDs, and a USB cable that carries data as well as power. An external DVD drive reads music CDs too. <strong>Take one CD through every step first, all the way to the phone.</strong> Then rip the rest.</p>
+
+{% call c.note('Private copies') %}
+<p>In Austria and Germany, private individuals may make single copies of music for their own private use, for example files from CDs they own, as long as this serves no commercial purpose and the source is not obviously illegal. Copy protection must not be bypassed, and the copies must not be put online or passed on to the public; other countries have other rules, and this is not legal advice.</p>
+{% endcall %}
+
+<h2>Which program for Windows, Mac and Linux?</h2>
+<p>Use Exact Audio Copy on Windows, XLD on a Mac and whipper on Linux. MusicBrainz, the open music database, {{ c.source('https://picard-docs.musicbrainz.org/en/latest/workflows/workflow_cd.html', 'mentions the same three') }}. Every program in the table can check your tracks against {{ c.source('https://www.accuraterip.com/', 'AccurateRip') }}, a database of other people’s results. A match means that others have read the same data. No match can also mean that nobody has submitted that disc yet.</p>
+<table>
+<caption>Free programs that rip CDs to FLAC</caption>
+<thead>
+<tr><th scope="col">System</th><th scope="col">Program</th><th scope="col">Good to know</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>{{ c.source('https://exactaudiocopy.de/', 'Exact Audio Copy') }}</td><td>Free for private use. Gets titles and covers from online databases.</td></tr>
+<tr><th scope="row">Windows</th><td>{{ c.source('https://github.com/gchudov/cuetools.net', 'CUERipper') }}</td><td>Open source. Its own database can repair small read errors.</td></tr>
+<tr><th scope="row">Mac</th><td>{{ c.source('https://tmkk.undo.jp/xld/index_e.html', 'XLD') }}</td><td>Gets titles from MusicBrainz.</td></tr>
+<tr><th scope="row">Linux</th><td>{{ c.source('https://github.com/whipper-team/whipper', 'whipper') }}</td><td>Open source, runs in the terminal. Gets titles from MusicBrainz.</td></tr>
+<tr><th scope="row">Windows, Mac and Linux</th><td>{{ c.source('https://www.freac.org/', 'fre:ac') }}</td><td>Open source. On Linux, turn on “Activate cdparanoia mode” in the ripper settings. {{ c.source('https://github.com/enzo1982/freac/issues/327', 'An open bug report') }} describes small errors without it.</td></tr>
+</tbody>
+</table>
+<p>Windows Media Player still rips CDs but {{ c.source('https://learn.microsoft.com/en-us/answers/questions/5722976/how-do-i-rip-a-cd-to-computer-to-include-the-song', 'no longer finds the titles') }}. Apple’s Music app {{ c.source('https://www.test.de/CDs-rippen-6273687-0/', 'can’t write FLAC') }}.</p>
+
+<h2>FLAC or MP3, and how much space?</h2>
+<p>Rip to FLAC. It keeps everything on the CD in about half the space, and you can make smaller copies from it at any time. An MP3 never becomes lossless again. Keep the FLAC files on the computer and on a second drive.</p>
+<table>
+<caption>Calculated space for music from CDs, without covers</caption>
+<thead>
+<tr><th scope="col">Format</th><th scope="col">One hour</th><th scope="col">100 CDs of one hour</th><th scope="col">Good for</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">FLAC</th><td>About 330&nbsp;MB (255 to 445)</td><td>33&nbsp;GB</td><td>The archive, and a phone with enough storage</td></tr>
+<tr><th scope="row">MP3 V0, about 245&nbsp;kbit/s</th><td>110&nbsp;MB</td><td>11&nbsp;GB</td><td>Little storage, car stereo, watch</td></tr>
+<tr><th scope="row">AAC, 256&nbsp;kbit/s</th><td>115&nbsp;MB</td><td>11.5&nbsp;GB</td><td>Ripping with Apple’s Music app</td></tr>
+<tr><th scope="row">WAV</th><td>635&nbsp;MB</td><td>63.5&nbsp;GB</td><td>No advantage over FLAC</td></tr>
+</tbody>
+</table>
+<p>The FLAC figure is {{ c.source('http://www.audiograaf.nl/losslesstest/Lossless%20audio%20codec%20comparison%20-%20revision%206%20-%20cdda.html', 'an average of 64 recordings') }}. Quiet music needs less, loud music more. Many people can’t tell FLAC from a good MP3. <a href="{{ url('flac-player-android') }}">FLAC on Android</a> has the listening tests.</p>
+<p>Avoid Apple Lossless (ALAC). It’s missing from {{ c.source('https://developer.android.com/media/platform/supported-formats', 'Android’s list of supported formats') }}. Some phones play it, others don’t.</p>
+
+<h2>Where do titles and covers come from?</h2>
+<p>The ripping program looks up the titles. {{ c.source('https://picard.musicbrainz.org/', 'MusicBrainz Picard') }}, free for all three systems, checks them and adds the cover.</p>
+<ol>
+<li>Let the ripping program look up the disc before you start. Compare the list with the back of the case.</li>
+<li>In Picard’s cover art options, turn on “Save cover images as separate files.” Once is enough.</li>
+<li>Open the album folder in Picard. With the CD still in the drive, Tools &gt; Lookup CD shows the matching editions. Drag the files onto the right one.</li>
+<li>Check the title, album, track number and <strong>album artist</strong>. The album artist holds a compilation together and must be the same on every track, for example “Various Artists.” On a double album, check the disc number too.</li>
+<li>Choose File &gt; Save. The cover is now next to the tracks as cover.jpg.</li>
+</ol>
+<p>A square JPEG of 1,000 to 1,200 pixels is enough for a phone. {{ c.source('https://picard-docs.musicbrainz.org/en/latest/config/options_cover.html', 'Some players show only pictures inside the file') }}, and Picard can embed the cover as well. <a href="{{ url('browse-albums-by-cover') }}">Browse albums by cover</a> shows how much space that takes, and how to add covers to an older collection.</p>
+
+<h2>Which folders to use</h2>
+<p>Put the albums in the Music folder, each in a folder of its own. The ripping program or Picard can create these names:</p>
+<ul>
+<li><code>Music/Artist/Album/01 Title.flac</code></li>
+<li><code>Music/Artist/Album/cover.jpg</code></li>
+</ul>
+<p>Don’t use the Download folder, or the top level of the storage or of a microSD card. Since Android&nbsp;11, {{ c.source('https://developer.android.com/training/data-storage/shared/documents-files', 'apps that ask you for a folder') }} can’t get access to any of these.</p>
+
+<h2>How do the files get onto the phone?</h2>
+<h3>Windows</h3>
+<ol>
+<li>Connect the phone with the cable and unlock it.</li>
+<li>Swipe down, tap the notification {{ c.source('https://support.google.com/android/answer/9064445?hl=en', '“Charging this device via USB”') }} and choose “File Transfer.” On a Galaxy phone, the option is called {{ c.source('https://www.samsung.com/uk/support/mobile-devices/how-do-i-load-music-files-onto-my-samsung-galaxy-device-from-my-windows-pc/', '“Transferring files.”') }}</li>
+<li>In File Explorer, open the phone, then its internal storage, then Music. Drag the artist folders there.</li>
+<li>Eject the phone, then unplug it.</li>
+</ol>
+<h3>Mac, Linux and Chromebook</h3>
+<p>Google’s Android File Transfer for the Mac {{ c.source('https://www.android.com/filetransfer/', 'is gone') }}. The free {{ c.source('https://github.com/ganeshrvel/openmtp', 'OpenMTP') }} can take its place. On a Chromebook, and on Linux with GNOME or KDE, the file manager shows the phone once “File Transfer” is chosen.</p>
+<p>Quick Share works without a cable but puts files into {{ c.source('https://support.google.com/android/answer/9286773?hl=en', 'Downloads > Quick Share') }}. Move them to Music.</p>
+
+<h2>Did everything arrive?</h2>
+<p>Open an album folder in the phone’s file manager and compare the number of files with the computer. If the connection dropped, copy the last album again. Then let a player scan the folder, for example the free {{ c.source('https://play.google.com/store/apps/details?id=in.krosbits.musicolet', 'Musicolet') }} or {{ c.source('https://www.videolan.org/vlc/download-android.html', 'VLC') }}. Check the hard cases: a compilation, a double album, a name with an accent.</p>
+
+<h2>The first scan in OwnAmp</h2>
+<p>You need Android&nbsp;13 or later for OwnAmp{% if not released %}, which is still in closed beta{% endif %}. The first time you open it, tap “Choose music folder” and select Music. Leave “Quick Scan” as it is and tap “Start scan.” Settings &gt; Music library &gt; Music folders and scan then shows the number of files, albums and “Albums with cover.” Covers come from the files, or else from a cover.jpg or folder.jpg next to them. Albums you copy later appear when you open the app.</p>
+
+{{ c.shots([
+  { name: 'screens/nano-light-welcome-' + lang, alt: 'Welcome page of OwnAmp with a single button: Choose music folder', caption: 'The first start asks for the music folder.' },
+  { name: 'screens/nano-light-albums-' + lang, alt: 'The Albums view: covers in two columns, each with album title and artist', caption: 'The Albums view shows which covers arrived.' },
+  { name: 'screens/nano-light-tags-' + lang, alt: 'The tag editor with fields for title, artist and album', caption: '“Edit tags” corrects title, artist and album.' }
+]) }}
+
+<p>The app doesn’t rip CDs, look up names or download covers. A file tagged “Track 01” shows up as just that. “Edit tags” in a track’s menu doesn’t work on WAV and Opus files.</p>
+<p>An early version of the app played my own first rip distorted and too fast, although the files were fine. How that was fixed is in <a href="{{ url('flac-player-android') }}">FLAC on Android</a>.</p>
+<p>For a run or the gym, the same files can go on to a Wear OS watch and play there <a href="{{ url('music-on-wear-os-without-phone') }}">without the phone</a>. Sending an MP3 album takes <a href="{{ url('transfer-music-to-galaxy-watch') }}">about ten minutes</a>, a FLAC album about half an hour.</p>

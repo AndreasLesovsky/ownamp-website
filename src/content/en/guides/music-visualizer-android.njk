@@ -1,0 +1,112 @@
+---
+slug: music-visualizer-android
+group: visual
+order: 7
+short: "Music visualizers for Android"
+teaser: "Why some need the microphone, why others ignore streaming apps, and what bass and treble do to the picture."
+title: "Music Visualizer for Android That Follows Your Own Files"
+description: "Find the visualizer that fits your music: which ones need the microphone, why some ignore streaming apps, and what to know about battery and flashing."
+heading: "A music visualizer for Android that follows your own files"
+answer: "If your music is on the phone as files, use a player with a built-in visualizer. It draws from the signal it is decoding anyway, so it needs neither the microphone nor a screen capture. For a streaming app, you need one that listens through the microphone or captures the sound of other apps, and some streaming apps block that capture."
+published: 2026-12-24
+updated: 2026-12-24
+related: [milk-presets-android, offline-music-player, winamp-alternative]
+questions:
+  - q: "Does a visualizer work with Bluetooth headphones?"
+    a: "Yes, if it’s built into the player or captures the playback. Through the microphone it hears nothing, because no sound reaches the room. In OwnAmp, the picture stayed in time with the beat over Bluetooth with the one pair of headphones I’ve tried, the Soundcore Liberty 5."
+  - q: "Can a visualizer run as a live wallpaper?"
+    a: "Yes, in the paid versions of Cometfly and projectM Music Visualizer. OwnAmp has no live wallpaper."
+  - q: "Is there something like this for the TV?"
+    a: 'Yes. <a href="https://github.com/johnneerdael/ProjectM-Android" rel="noopener">ProjectM TV</a> is free and made for Android TV and Google TV, and Eyedrop and Cometfly run there as well. OwnAmp has no TV version and can’t cast to a TV.'
+  - q: "Does a visualizer change the sound?"
+    a: "No. It reads a copy of the signal, so playback isn’t affected."
+---
+<h2>Which kind fits your music</h2>
+<p>There are two kinds. One is built into a player and follows the tracks it plays, even with headphones on. The other listens from the outside. You need it for a streaming app, a video or a record player.</p>
+
+<h2>What each kind hears, and what you have to allow</h2>
+<p>A visualizer can get the music in four ways. For the three that listen from the outside, Android requires the microphone permission, even if the app never listens to the room.</p>
+<table>
+  <caption>Four ways a visualizer gets the music on Android</caption>
+  <thead>
+    <tr><th scope="col">Way</th><th scope="col">Hears</th><th scope="col">You allow</th><th scope="col">Weak spot</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Microphone</th><td>The room, including voices</td><td>Microphone</td><td>Hears nothing from headphones</td></tr>
+    <tr><th scope="row">Playback capture, Android&nbsp;10 or later</th><td>Other apps, if they allow it</td><td>Microphone, plus Android’s capture prompt for every session</td><td>The other app can refuse</td></tr>
+    <tr><th scope="row">Android’s visualizer interface</th><td>All sound on the phone, or one player</td><td>Microphone</td><td>8&nbsp;bits, mono. Google calls the data partial and low quality.</td></tr>
+    <tr><th scope="row">Inside the player</th><td>The track the player is decoding</td><td>Nothing for the picture</td><td>Shows only what this player plays</td></tr>
+  </tbody>
+</table>
+<p>The first three rows follow Android’s documentation on {{ c.source('https://developer.android.com/media/platform/av-capture', 'playback capture') }} and on its {{ c.source('https://developer.android.com/reference/android/media/audiofx/Visualizer', 'visualizer interface') }}.</p>
+
+<h2>Why some visualizers don’t react to a streaming app</h2>
+<p>The streaming app can block the capture. Every Android app decides whether others may record its playback. If it says no, the visualizer hears only silence. {{ c.source('https://github.com/timschneeb/RootlessJamesDSP', 'RootlessJamesDSP') }} is an equalizer that captures sound the same way. Its documentation lists Spotify, Chrome and SoundCloud as blocked, and YouTube Music, Deezer and Apple Music as working. Some visualizers have another way in. Cometfly says that its sound source “Phone playback” {{ c.source('https://comettea.com/cometfly/help/', 'works with any music app') }}, while the capture gets a fuller sound.</p>
+<p>If nothing moves, try this:</p>
+<ol>
+  <li>Confirm Android’s capture prompt again. Your consent covers only one session.</li>
+  <li>If the visualizer offers more than one sound source, try another. With the microphone, play the music through a speaker.</li>
+  <li>If you have the album as files, play it in a player with its own visualizer.</li>
+</ol>
+
+<h2>Which visualizer apps to try</h2>
+<h3>For streaming and for sound in the room</h3>
+<ul>
+  <li>{{ c.source('https://f-droid.org/en/packages/nl.neerdael.projectm/', 'ProjectM Android') }} (F-Droid): free and open source. Microphone or playback capture, landscape only, 20 presets included and about 9,600 more as an optional download.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.hyphen05.cometfly', 'Cometfly') }}: free without ads, extras paid once. Reacts to other apps or the microphone, in portrait and landscape.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=net.protyposis.android.eyedrop', 'Eyedrop') }}: free without ads, more than 80 presets.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.psperl.prjM', 'projectM Music Visualizer') }}: free without ads. A paid upgrade adds 9,500 presets and a live wallpaper.</li>
+</ul>
+<h3>For your own files</h3>
+<ul>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=org.xbmc.kodi', 'Kodi') }}: free and open source. Plays local music and shows visualizers through {{ c.source('https://github.com/xbmc/visualization.projectm', 'add-ons') }}. Its developers don’t recommend it for smaller phones.</li>
+  <li>{{ c.source('https://play.google.com/store/apps/details?id=com.maxmpz.audioplayer', 'Poweramp') }}: 15 days free, then paid. Plays local files and radio streams, with .milk presets and a spectrum.</li>
+</ul>
+<p>These details come from the developers’ pages, not from a test.</p>
+
+<h2>How to save battery</h2>
+<p>A visualizer keeps the display on, and the graphics chip draws 30 to 120 frames per second, depending on the app. Google {{ c.source('https://developer.android.com/develop/background-work/background-tasks/awake/screen-on', 'warns developers') }} that keeping the screen on can drain the battery quickly. Three things help:</p>
+<ul>
+  <li>Set the display to 60&nbsp;Hz. On a Galaxy phone, that’s Settings &gt; Display &gt; Motion smoothness &gt; Standard, the option with the {{ c.source('https://www.samsung.com/us/support/answer/ANS10003396/', 'best battery life') }} according to Samsung.</li>
+  <li>Turn the brightness down.</li>
+  <li>Close the visualizer when you stop watching. In a player, the music keeps playing.</li>
+</ul>
+
+<h2>Flashing images and photosensitive epilepsy</h2>
+<p>Many presets flash with the beat, and flashing light can trigger seizures in people with photosensitive epilepsy. The UK’s {{ c.source('https://epilepsysociety.org.uk/understanding-epilepsy/photosensitive-epilepsy', 'Epilepsy Society') }} puts their share at about 3 percent of all people with epilepsy. The usual triggers are 3 to 30 flashes per second, especially 16 to 25. Seizures from small handheld screens are rare but possible.</p>
+<p>For websites, the {{ c.source('https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html', 'W3C limit') }} is three flashes in any one second. Presets make no such promise. ProjectM Android has an option called “No strobe,” and says itself that it’s no guarantee.</p>
+{% call c.note('If flashing light affects you or a guest') %}
+<p>Watch in a lit room, from a distance and with breaks. If a trigger catches you by surprise, the Epilepsy Society advises you to turn away and cover one eye completely with your hand. Don’t close your eyes, because that can add a flicker of its own.</p>
+{% endcall %}
+
+<h2>What OwnAmp does, and what it doesn’t</h2>
+<p>The visualizer in OwnAmp is part of the player. It draws from the music the app plays, without the microphone. The wave button opens it. Tap the picture for the controls, then the name of the preset for the list. A preset you pick there stays. With shuffle on, another one comes every 30 seconds.</p>
+<h3>What bass, mids and treble move</h3>
+<p>The 31 included presets were written for the app. Twenty-five of them split the music into 28 bands from 42&nbsp;Hz to 16&nbsp;kHz. Sixteen group these bands into bass, mids and treble, and find the beat in the bass.</p>
+{{ c.shots([
+  { name: 'visualizer/aurora', alt: 'Green curtains of northern lights in a starry sky above a dark lake', caption: 'Aurora: bass brightens the curtains, mids make them taller.' },
+  { name: 'visualizer/pulse-city', alt: 'Skyline at night with lit windows and two searchlights, mirrored in the water', caption: 'Pulse City: each tower is a part of the spectrum.' },
+  { name: 'visualizer/neon-horizon', alt: 'Striped yellow sun between wire mountains above a plain of glowing pink lines', caption: 'Neon Horizon: the mountains are the frequencies.' }
+]) }}
+<table>
+  <caption>What the music moves in four of the presets</caption>
+  <thead>
+    <tr><th scope="col">Preset</th><th scope="col">Bass, 42 to 150&nbsp;Hz</th><th scope="col">Mids, 350&nbsp;Hz to 2.4&nbsp;kHz</th><th scope="col">Treble, 3.6 to 16&nbsp;kHz</th><th scope="col">Beat</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Aurora</th><td>Brightness of the curtains</td><td>Height of the rays</td><td>Flicker in the rays</td><td>A wave of light runs along them</td></tr>
+    <tr><th scope="row">Pulse City</th><td>Glow and the towers in the middle</td><td>Searchlights</td><td>Flickering windows, towers at the edges</td><td>A wave of light through the streets</td></tr>
+    <tr><th scope="row">Neon Horizon</th><td>Lines of the plain, outer mountains</td><td>Mountains in between</td><td>Stars, mountains next to the sun</td><td>The sun pulses, a line of light crosses the plain</td></tr>
+    <tr><th scope="row">Fireflies</th><td>The nearest fireflies</td><td>Those behind them</td><td>The farthest ones</td><td>All light up at once</td></tr>
+  </tbody>
+</table>
+<p>In silence, the presets dim and come to rest. On a Galaxy S25 Edge I measured 119.8 to 119.9 frames per second for each of them. You can add presets by others, and the guide to <a href="{{ url('milk-presets-android') }}">.milk files</a> shows how.</p>
+<h3>Limits of this visualizer</h3>
+<ul>
+  <li>It shows only what OwnAmp plays. Nothing moves for Spotify, YouTube or a game.</li>
+  <li>There is no visualizer in the widgets, in Android Auto or in the Wear OS app, which is there for <a href="{{ url('music-on-wear-os-without-phone') }}">music without the phone</a>.</li>
+  <li>With power-saving playback on, the phone’s audio processor decodes the music and the visualizer gets no signal. The app says so. The switch is under Settings &gt; Playback and audio &gt; Audio and preamp.</li>
+  <li>The app does declare the <a href="{{ url('app-privacy') }}">microphone permission</a>. It’s for voice search, and the app asks for it only there.</li>
+  <li>I haven’t measured its battery use yet.</li>
+  <li>Sixteen of the 31 presets react to the beat, up to four times a second. None has been tested against the limit for flashes. Spectrum Line, Spectrum Bars, Scope, Twin Meters and Waterfall have no beat effect. That doesn’t make them safe for everyone.</li>
+</ul>

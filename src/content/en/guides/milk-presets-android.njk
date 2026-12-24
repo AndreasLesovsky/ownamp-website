@@ -1,0 +1,114 @@
+---
+slug: milk-presets-android
+group: visual
+order: 8
+short: "MilkDrop presets on Android"
+teaser: "Which Android apps read .milk files, what is inside them, and how to import a folder or a ZIP file."
+title: "MilkDrop Presets on Android: How to Use .milk Files"
+description: "Use your .milk presets on Android: which apps read them, how to import them with their textures, and why some look different or don’t load."
+heading: "MilkDrop presets on Android: how to use .milk files"
+answer: "A .milk file is a text file with the formulas for one animation, made for MilkDrop, the visualizer known from Winamp. On Android, you need an app that runs such files: ProjectM Android, Cometfly, projectM Music Visualizer, Kodi and Poweramp do. Keep the presets and their textures together in one folder or ZIP file, and import everything at once."
+published: 2026-12-24
+updated: 2026-12-24
+related: [music-visualizer-android, winamp-alternative]
+questions:
+  - q: "Do .milk2 files work on Android?"
+    a: 'Not in OwnAmp. They belong to <a href="https://github.com/milkdrop2077/MilkDrop3" rel="noopener">MilkDrop 3</a>, a later Windows program by another author, and show two presets at once. For the other apps, check the developer’s page.'
+  - q: "Why does the screen stay black?"
+    a: "First check whether the visualizer gets any sound, because a preset can stay dark in silence. If only some presets stay black, a texture is missing or the app couldn’t translate the shader."
+  - q: "How much storage do presets take?"
+    a: "Very little. The 552 files of the original collection add up to 5&nbsp;MB, and the 67 images of projectM’s texture pack to 4&nbsp;MB."
+  - q: "Can I change a preset?"
+    a: "Yes, in a text editor. In MilkDrop for Windows, the M key opens a menu for changing a preset while it runs. Save it under a new name and import it like any other."
+---
+<h2>What a .milk file is</h2>
+<p>It’s plain text: settings, formulas and often small programs for the graphics chip, called shaders. There is no picture in it. The app computes every frame from the music and the frame before, so a few kilobytes are enough. The 552 presets of the original collection average 9&nbsp;KB each.</p>
+{{ c.shot('visualizer/fractal-bloom', 'A flower of glowing petals, white and yellow in the middle, blue and violet toward the edge', 'Fractal Bloom, a preset from OwnAmp. Behind it is a .milk file of 10 KB and no image.') }}
+<p>Ryan Geiss {{ c.source('https://www.geisswerks.com/about_milkdrop.html', 'wrote MilkDrop') }} in 2001 as a visualizer for Winamp. Version 2, from 2007, added the shaders and still plays the older presets. {{ c.source('https://github.com/projectM-visualizer/projectm', 'projectM') }}, a free library that recreates MilkDrop, brought the format to other systems, including Android.</p>
+
+<h2>Where presets come from, and who owns them</h2>
+<p>Most presets were passed on without a license, the original collection among them, so their legal status is unclear. The projectM project {{ c.source('https://github.com/projectM-visualizer/presets-cream-of-the-crop/blob/master/LICENSE.md', 'says about its largest pack') }} that in theory every author holds the copyright. It treats the presets as public domain because they have circulated freely for two decades, and removes one if its author asks. That is an assumption, not a license. So this guide recommends no collection, and OwnAmp comes without the original one.</p>
+<p>Ways to get presets:</p>
+<ul>
+  <li>Some apps offer a collection of their own, for example ProjectM Android and Cometfly.</li>
+  <li>If you still have Winamp with MilkDrop on a Windows PC, look in its program folder under Plugins\Milkdrop2. The folders are called presets and textures. What else you can bring over is in the guide to <a href="{{ url('winamp-alternative') }}">Winamp alternatives</a>.</li>
+  <li>If an author publishes presets, look for a license or ask.</li>
+  <li>Write your own. Any text editor will do, and Geiss explains the variables in his {{ c.source('https://www.geisswerks.com/milkdrop/milkdrop_preset_authoring.html', 'authoring guide') }}.</li>
+</ul>
+
+<h2>Which Android apps read .milk files</h2>
+<table>
+  <caption>Apps that run your own .milk presets, according to their developers in December 2026</caption>
+  <thead>
+    <tr><th scope="col">App</th><th scope="col">Reacts to</th><th scope="col">Your own presets</th><th scope="col">Price</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">{{ c.source('https://projectm-android.neerdael.nl/custom-packs/', 'ProjectM Android') }}</th><td>Microphone or other apps</td><td>One ZIP file, sent from a second device on the same network</td><td>Free, open source (F-Droid)</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.hyphen05.cometfly', 'Cometfly') }}</th><td>Other apps or microphone</td><td>.milk and ZIP files</td><td>Free, extras paid once</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.psperl.prjM', 'projectM Music Visualizer') }}</th><td>Other apps or microphone</td><td>With the paid upgrade</td><td>Free, paid upgrade</td></tr>
+    <tr><th scope="row">{{ c.source('https://github.com/xbmc/visualization.projectm', 'Kodi with the projectM add-on') }}</th><td>Music played in Kodi</td><td>A folder, chosen in the add-on’s settings</td><td>Free, open source</td></tr>
+    <tr><th scope="row">{{ c.source('https://github.com/maxmpz/powerampapi/blob/master/poweramp_vis_presets_example/readme.md', 'Poweramp') }}</th><td>Music played in Poweramp</td><td>Packaged as an add-on app. Since Android&nbsp;10, file managers can’t open its preset folder.</td><td>15 days free, then paid</td></tr>
+  </tbody>
+</table>
+<p>All of them build on projectM except Poweramp, which translates presets with its own code. Its developer says openly that not every preset loads or looks right. How the first three get at the sound of other apps is explained in the guide to <a href="{{ url('music-visualizer-android') }}">visualizers</a>.</p>
+
+<h2>Why you need the textures too</h2>
+<p>Some presets draw with image files, called textures, and can look flat or dark without them. In the original collection, that’s 70 of 552. A preset names its image without the extension, so copy the textures together with the presets and don’t rename them. If one is missing, projectM uses an empty image in its place and says nothing.</p>
+
+<h2>Why a preset looks different or doesn’t load</h2>
+<p>None of these apps runs the original MilkDrop. Each one translates the presets, and that’s where the differences come from:</p>
+<ul>
+  <li>The shaders were written for DirectX, while phones draw them with OpenGL ES. What the translation doesn’t understand is simplified or left out.</li>
+  <li>Some presets pick a random image, so they look different every time.</li>
+  <li>The old presets were made for PC monitors. Turn the phone to landscape before you judge one.</li>
+  <li>Many count frames instead of seconds. At 120 frames per second they run twice as fast as at 60.</li>
+</ul>
+<p>In my test with projectM on the Android emulator, 11 of the 552 original presets didn’t load, which is 2 percent. There is no figure for a real phone yet.</p>
+
+<h2>Safety: presets are small programs</h2>
+<p>Treat a .milk file like a program, not like a picture. Its {{ c.source('https://github.com/projectM-visualizer/projectm-eval/blob/master/docs/Expression-Syntax.md', 'language') }} can calculate and store values, but it has no commands for files or the network. The risk is a flaw in the app that reads it. A broken preset can crash the app, and a malicious one could try to exploit such a flaw.</p>
+{% call c.note('Before you import') %}
+<p>Use presets only from sources you trust. Some presets also flash strongly, which is a risk for people with photosensitive epilepsy.</p>
+{% endcall %}
+
+<h2>How to import presets into OwnAmp</h2>
+<p>OwnAmp reads .milk presets and their textures from a folder or a ZIP file on the phone. It downloads nothing. You add them under Settings &gt; Visualizer &gt; Presets.</p>
+<h3>From a folder</h3>
+<ol>
+  <li>Put the presets and textures into one folder on the phone, for example Documents/Presets. Subfolders are fine.</li>
+  <li>Tap “From a folder” and open that folder in Android’s picker. Android {{ c.source('https://developer.android.com/training/data-storage/shared/documents-files', 'refuses') }} the Download folder itself and the top level of the storage. A folder inside Download works.</li>
+  <li>Tap “Use this folder,” then “Allow.”</li>
+  <li>Read the result. It says, for example, “Presets” added: 120 presets, 14 textures. A second line says how many files were left out, and why.</li>
+</ol>
+<h3>From a ZIP file</h3>
+<ol>
+  <li>Copy the ZIP file to the phone. The Download folder is fine here.</li>
+  <li>Tap “From a ZIP file” and choose it.</li>
+  <li>The collection gets the name of the ZIP file, and the result appears as above.</li>
+</ol>
+<h3>How to show the new presets</h3>
+<p>Play a track and tap the wave button in the player. Tap the picture, then the name of the preset, and the list opens. “Added,” below the search field, limits it to your own presets. The trash icon on the Presets page removes a collection from the app. Your folder or ZIP file stays as it is.</p>
+{{ c.shots([
+  { name: 'screens/hifi-dark-presets-' + lang, alt: 'Visualizer presets in the Hi-Fi theme: 31 presets are included, below them are the buttons “From a folder” and “From a ZIP file”', caption: 'Both ways to import are on this page.' },
+  { name: 'screens/hifi-dark-player-' + lang, alt: 'OwnAmp’s player in the dark Hi-Fi theme: cover, amber display, playback buttons and a row of small buttons at the bottom', caption: 'The wave button in the bottom row opens the visualizer.' }
+]) }}
+<h3>What the import accepts</h3>
+<table>
+  <caption>Files the import takes, and files it leaves out</caption>
+  <thead>
+    <tr><th scope="col">Part</th><th scope="col">Accepted</th><th scope="col">Not accepted</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Presets</th><td>.milk text files up to 1&nbsp;MB</td><td>.milk2</td></tr>
+    <tr><th scope="row">Textures</th><td>JPG, PNG and BMP up to 32&nbsp;MB, reduced to at most 2,048 pixels per side</td><td>TGA and DDS</td></tr>
+    <tr><th scope="row">Archives</th><td>ZIP</td><td>RAR, 7z, ZIP with a password</td></tr>
+    <tr><th scope="row">Number</th><td>Up to 50,000 files at a time</td><td>With more files, nothing is added</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>If your textures are TGA or DDS files, ProjectM Android reads them. For OwnAmp, convert them to PNG and keep the names.</li>
+  <li>Presets by others run at 60 frames per second, the app’s own at up to 120.</li>
+  <li>A preset that doesn’t load is skipped. If the app crashes or is stopped while one is on the screen, that preset stays out until you choose it from the list.</li>
+  <li>Every image is decoded and rewritten before a preset can use it. There is no separate sandbox for presets.</li>
+  <li>OwnAmp has no preset editor, and it reacts only to the music it plays itself.</li>
+</ul>
