@@ -1,0 +1,71 @@
+---
+slug: fehlende-albumcover-android-ergaenzen
+group: collection
+order: 5
+short: "Fehlende Albumcover ergänzen"
+teaser: "Warum Cover auf dem Handy fehlen und wie du sie für die ganze Sammlung auf einmal ergänzt."
+title: "Albumcover fehlen auf Android? So ergänzt du sie alle"
+description: "Warum Albumcover auf Android fehlen und wie du sie kostenlos für die ganze Sammlung ergänzt: richtige Größe, richtiger Dateiname, Schritt für Schritt."
+heading: "Albumcover fehlen auf Android? So ergänzt du sie für die ganze Sammlung"
+answer: "Meist ist das Bild nie aufs Handy gekommen, oder der Player findet es dort nicht. Gegen beides hilft ein quadratisches JPEG mit rund 1.000 Pixeln pro Album, eingebettet in die Titel und als cover.jpg daneben. Kostenlose Programme wie Mp3tag und MusicBrainz Picard ergänzen es in einem Durchgang für die ganze Sammlung. Danach hat jeder Player etwas zu zeigen, als Raster oder als Reihe von Covern zum Blättern."
+published: 2026-12-24
+updated: 2026-12-24
+related: [classic-album-view, cd-collection-to-android, offline-music-player]
+questions:
+  - q: "Kann ein Player fehlende Cover selbst laden?"
+    a: "Manche können es. Poweramp und NostalgicPod geben in ihren Store-Einträgen an, dass sie fehlende Cover herunterladen, und brauchen dafür das Internet. OwnAmp hat keine Internetberechtigung und zeigt nur, was in deinen Dateien oder daneben liegt."
+  - q: "Warum sehe ich das falsche Cover?"
+    a: "Meist steckt noch ein altes Bild in der Datei, und das nehmen Android und OwnAmp zuerst. Ersetze es mit einem Tag-Editor. Liegen mehrere Alben in einem Ordner, gilt eine cover.jpg dort für alle; gib deshalb jedem Album einen eigenen Ordner."
+  - q: "Was mache ich bei Alben mit zwei CDs?"
+    a: "Leg eine cover.jpg in den Ordner CD1 und eine in CD2, denn Androids eigene Funktion sucht nur im Ordner des Titels. OwnAmp findet die Datei auch im Albumordner darüber."
+  - q: "Kommen die Cover mit auf die Uhr?"
+    a: "Bei OwnAmp ja. Eingebettete Bilder reisen in den Titeln mit, und Cover-Dateien daneben werden mitgesendet."
+---
+<h2>Warum Cover fehlen</h2>
+<p>Entweder ist das Bild nie aufs Handy gekommen, oder der Player findet es dort nicht.</p>
+<ul>
+  <li>Es blieb auf dem PC. Der Windows Media Player legt Cover als {{ c.source('https://mskb.pkisolutions.com/kb/2501774', 'versteckte Dateien wie Folder.jpg') }} neben die Titel. Hast du nur die Titel kopiert, sind sie zurückgeblieben.</li>
+  <li>Der Player darf deine Musik lesen, aber nicht deine Bilder. {{ c.source('https://developer.android.com/about/versions/13/behavior-changes-13#granular-media-permissions', 'Seit Android 13 sind das zwei Berechtigungen') }}, und eine cover.jpg zählt als Bild.</li>
+  <li>Die Musik liegt im Ordner „Download“. {{ c.source('https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/media/java/android/media/ThumbnailUtils.java', 'Androids eigene Funktion für Cover') }} nimmt das Bild in der Datei, sonst ein JPG oder PNG aus demselben Ordner. In „Download“ sucht sie nicht danach.</li>
+  <li>Das Bild ist zu groß. {{ c.source('https://picard-docs.musicbrainz.org/en/latest/troubleshooting/no_coverart.html', 'Manche Player haben Probleme') }} mit eingebetteten Bildern ab einer gewissen Größe.</li>
+</ul>
+
+<h2>So bekommt eine ganze Sammlung ihre Cover</h2>
+<p>Erledige das einmal am Computer, für alle Alben zusammen, und kopiere das Ergebnis aufs Handy.</p>
+<ol>
+  <li><strong>Leg eine Kopie deines Musikordners an.</strong> Die nächsten Schritte ändern die Dateien.</li>
+  <li>Finde die Lücken. Drück in {{ c.source('https://www.mp3tag.de/', 'Mp3tag') }} (Windows, kostenlos) auf F3 und gib %_covers% MISSING ein. Die Liste zeigt dann {{ c.source('https://community.mp3tag.de/t/tags-werden-auf-android-geraten-nicht-oder-falsch-angezeigt/43956', 'alle Titel ohne eingebettetes Bild') }}.</li>
+  <li>Nutze, was schon da ist. Liegt in deinen Albumordnern eine folder.jpg, markiere alle Titel und starte „Aktionen &gt; Aktionen (Quick) &gt; {{ c.source('https://docs.mp3tag.de/actions/import-cover/', 'Album-Cover aus Datei importieren') }}“ mit diesem Namen. Jeder Titel holt sich das Bild aus seinem eigenen Ordner, ein Durchgang reicht also für alle Alben. Der Windows Media Player hat seine Cover {{ c.source('https://www.thewelltemperedcomputer.com/SW/WMP12/AlbumArt.htm', 'mit nur 200 Pixeln') }} gespeichert; ersetze solche im nächsten Schritt.</li>
+  <li>Lade den Rest. Öffne in {{ c.source('https://picard.musicbrainz.org/', 'MusicBrainz Picard') }} (Windows, macOS, Linux, kostenlos) die Einstellungen, geh zu {{ c.source('https://picard-docs.musicbrainz.org/en/latest/config/options_cover.html', '„Cover-Art“') }} und setz die Häkchen bei „Cover-Bilder in Tags einbetten“ und „Cover-Bilder als separate Dateien speichern“. Beim „Cover-Art Archiv“ wählst du 1200&nbsp;px. Zieh den Ordner ins Fenster. Dann der Reihe nach: „Extras &gt; Gruppieren“, „Extras &gt; Abfragen“, Treffer prüfen, „Datei &gt; Speichern“.</li>
+  <li>Scanne, was keine Datenbank kennt. Ein CD-Booklet ist 12&nbsp;cm breit, das ergibt bei 300&nbsp;dpi rund 1.400 Pixel. Schneide den Scan quadratisch zu und speichere ihn als cover.jpg im Albumordner.</li>
+  <li>Kopiere die Alben in den Ordner „Music“ auf dem Handy und lass den Player neu scannen.</li>
+</ol>
+{% call c.note('Picard ändert auch deine Tags') %}<p>Das Programm schreibt Titel und Namen aus seiner Datenbank in die Dateien. Sollen deine bleiben, wie sie sind, nimm in den Einstellungen unter „Tags“ das Häkchen bei „Tags in Dateien schreiben“ weg. Dann speichert Picard nur die cover.jpg.</p>{% endcall %}
+<h3>Wie groß, und wohin damit</h3>
+<p>Rund 1.000 Pixel genügen, denn die meisten Displays sind 1.080 bis 1.440 Pixel breit. So ein JPEG belegt im Schnitt 230&nbsp;KB, gemessen an 16 Covern mit Qualität 90. {{ c.source('https://picard-docs.musicbrainz.org/en/latest/config/options_cover.html', 'Manche Player zeigen nur eingebettete Bilder') }}, bei dieser Größe lohnt sich also beides.</p>
+<table>
+  <caption>Platzbedarf bei einem Album mit zwölf Titeln</caption>
+  <thead>
+    <tr><th scope="col">Bild</th><th scope="col">Eingebettet in jeden Titel</th><th scope="col">Einmal als cover.jpg</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">1.000 × 1.000 Pixel, 0,23&nbsp;MB</th><td>2,8&nbsp;MB</td><td>0,23&nbsp;MB</td></tr>
+    <tr><th scope="row">Großer Scan, 5&nbsp;MB</th><td>60&nbsp;MB</td><td>5&nbsp;MB</td></tr>
+  </tbody>
+</table>
+
+<h2>Wozu gute Cover da sind</h2>
+<p>In einer Liste von Dateinamen sieht jedes Album gleich aus. Mit Covern suchst du Musik wieder mit den Augen aus. Mehrere Android-Player haben dafür <a href="{{ url('classic-album-view') }}">die Albumansicht der alten iPods</a>, eine Reihe von Covern, durch die du blätterst. Sie ist nur so gut wie ihre Bilder.</p>
+
+<h2>So findet OwnAmp deine Cover</h2>
+<p>OwnAmp öffnet sich mit einer solchen Reihe, sie heißt CoverDeck. {{ t.site.availability.released if released else t.site.availability.beta }}</p>
+<ul>
+  <li>Die App nimmt das Bild in der Datei, sonst cover.jpg, folder.jpg oder einen anderen eindeutigen Namen wie front.jpg, auch als PNG oder WebP. Dafür genügt der Ordner, den du auswählst; eine Berechtigung für Bilder braucht sie nicht.</li>
+  <li>Sie zählt die Lücken. Geh zu „Einstellungen &gt; Musikbibliothek &gt; Musikordner und Scan“, tippe auf „Jetzt scannen“ und lies die Zeile „Alben mit Cover“.</li>
+  <li>Sie zeigt höchstens 1.024 Pixel pro Seite. Ein größerer Scan sieht nicht besser aus.</li>
+  <li>Sie lädt keine Cover herunter, und der Tag-Editor ändert sie nicht. Ein Album ohne Bild bekommt einen Platzhalter.</li>
+</ul>
+{{ c.shots([
+  { name: 'screens/nano-dark-albums-' + lang, alt: 'Die Ansicht „Alben“ in OwnAmp: Cover in zwei Spalten, jeweils mit Albumtitel und Künstler', caption: 'Jedes Album mit seinem Bild' },
+  { name: 'screens/nano-dark-folders-' + lang, alt: 'Die Seite „Musikordner“ nach einem Scan, mit der Zahl der Dateien, Titel und Alben und der Alben mit Cover', caption: 'Nach dem Scan sagt OwnAmp, wie viele Alben ein Cover haben.' }
+]) }}

@@ -1,0 +1,88 @@
+---
+slug: music-player-with-album-view-android
+group: core
+order: 1
+short: "The album view of the old iPods"
+teaser: "Choose music by its cover again: the Android players that can do it, and what makes the view feel right."
+title: "Cover Flow on Android: Players With the Old iPod Album View"
+description: "Flick through your albums cover by cover on Android, as on an iPod classic or nano: five players compared, a one-minute test, and the setup in three steps."
+heading: "Looking for the album view of the old iPods on Android?"
+answer: "It exists, and you have a choice. ClassiPod, NostalgicPod, o-Player, SkeuoMusic and OwnAmp show the albums on your phone as a row of covers that you flick through, the way Cover Flow did on the iPod classic and the iPod nano. Three of them bring back the click wheel as well. OwnAmp keeps the covers, gives them weight, and builds a player for today’s phones and watches around them."
+published: 2026-12-24
+updated: 2026-12-24
+related: [album-covers-missing, dedicated-music-player, wear-os-music-player]
+questions:
+  - q: "Can I get Apple’s Cover Flow itself on Android?"
+    a: "No. Cover Flow belonged to Apple’s own software, and Apple has retired it. The players on this page have cover views of their own."
+  - q: "How do I get the music from my old iPod onto the phone?"
+    a: "Take it from where the iPod got it: the music folder on the computer it was synced with, or the CDs. OwnAmp plays files and can’t read an iPod."
+  - q: "Do I need covers for every album?"
+    a: "The view is only as good as its pictures, and an album without one gets a placeholder. Free programs add the missing covers to a whole collection in one go."
+  - q: "Is OwnAmp connected with Apple?"
+    a: "No. OwnAmp is made by one developer in Austria. iPod and Cover Flow are trademarks of Apple Inc., and I use the names only to say which view is meant."
+---
+<h2>What people miss about it</h2>
+<p>OwnAmp began when I unpacked my old iPod nano, looked at my CD collection and asked myself how to bring that feeling to the devices I use today. The charm of that view is simple: you choose music by looking at it. You don’t type a name and you don’t read a list. You flick, you see a cover you had forgotten, and you stop.</p>
+<p>Apple brought that view {{ c.source('https://www.apple.com/newsroom/2006/09/12Apple-Announces-iTunes-7-with-Amazing-New-Features/', 'to iTunes in 2006') }} and {{ c.source('https://www.apple.com/newsroom/2007/09/05Apple-Introduces-All-New-iPod-nano/', 'to the iPod in September 2007') }}, where the click wheel moved it. It {{ c.source('https://www.macstories.net/stories/macos-mojave-the-macstories-review/2/', 'disappeared from macOS') }}, its last home, in 2018. The idea is older. The artist Andrew Coulter Enright {{ c.source('https://512pixels.net/2023/10/the-history-of-cover-flow/', 'described it in December 2004') }}, with the flipping cards of a jukebox in mind.</p>
+
+<h2>Five Android players with a cover view</h2>
+<p>All five play the files on your phone. They differ in how much of the old device they bring back.</p>
+<table>
+  <caption>Cover views on Android, according to the store pages on December 24, 2026</caption>
+  <thead>
+    <tr><th scope="col">Player</th><th scope="col">Cover view</th><th scope="col">Price and extras</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.adeeteya.classipod', 'ClassiPod') }}</th><td>Two layouts with reflections, moved with an on-screen wheel or by touch</td><td>Free and open source, also on {{ c.source('https://f-droid.org/en/packages/com.adeeteya.classipod/', 'F-Droid') }}. Streams from your own Subsonic server.</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.nostalgicpod.app', 'NostalgicPod') }}</th><td>3D covers, moved with an on-screen wheel</td><td>Regular price €3.99, paid once. Downloads missing covers. Also plays from Apple Music, Plex and Jellyfin.</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.oplayer', 'o-Player') }}</th><td>Two kinds, moved with an on-screen wheel or by touch</td><td>Free. Also plays from SMB, WebDAV and Subsonic servers.</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.vokki.skeuomusic', 'SkeuoMusic') }}</th><td>Covers with reflections, in landscape</td><td>Free, with in-app purchases. Casts to Chromecast.</td></tr>
+    <tr><th scope="row"><a href="{{ url('home#coverdeck') }}">OwnAmp</a></th><td>CoverDeck: the first screen of the app, moved by touch, in portrait, in landscape and on a round watch</td><td>One-time purchase, no ads, no internet permission{% if not released %}. In closed beta, not on Google Play yet.{% endif %}</td></tr>
+  </tbody>
+</table>
+<p>If you want the whole device back, wheel included, start with ClassiPod, which costs nothing. If you want the covers without the costume, in a player with an equalizer, playlists, widgets and Android Auto, that is what OwnAmp is for. And if a grid of covers is enough, the player you already have probably has one.</p>
+
+<h2>How to tell a good cover view</h2>
+<p>Six quick tests will tell you within a minute, in any player.</p>
+<ul>
+  <li>Flick gently, then hard. The hard flick should travel much farther.</li>
+  <li>Let go at any point. An album should end up in the middle, never a gap.</li>
+  <li>Stop the row with a finger. It should stand still at once and not open an album.</li>
+  <li>Rotate the phone while the row is still. The same album should stay in the middle. Then rotate it while the covers are moving. The row shouldn’t stop between two albums. OwnAmp got both wrong at first, and I fixed them in versions 1.1.2 and 1.7.1.</li>
+  <li>Look away. A tick for every album lets you feel the speed. You should be able to adjust its strength.</li>
+  <li>Look for one particular album. At ten covers per second, 1,000 albums take 100 seconds. A large collection also needs sorting and a search.</li>
+</ul>
+
+<h2>CoverDeck: covers with weight</h2>
+<p>In OwnAmp the view is called CoverDeck. You can <a href="{{ url('home#coverdeck') }}">try it here in your browser</a>, with the angles, the momentum and the snapping of the app.</p>
+{{ c.shot('screens/nano-dark-deck-wide-' + lang, 'CoverDeck in landscape: one album cover facing you in the middle, tilted covers on both sides, all of them reflected on a dark floor', 'In landscape, more albums fit next to the one in the middle.', 'wide') }}
+<ul>
+  <li><strong>It has momentum.</strong> A light flick moves one to three albums, a hard one fifteen and more. The row slows down by itself and always comes to rest on an album.</li>
+  <li><strong>You feel it.</strong> Every cover that passes the middle gives a short tick, in five strengths or not at all.</li>
+  <li><strong>It opens like a case.</strong> Tap the front cover and it flies to its place above the track list. Going back returns it to the row.</li>
+  <li><strong>It changes with the theme.</strong> The side covers stand at 62 degrees in the theme Nano, at 55 in Retro 2000, at 48 in Hi-Fi and at 38 in Ambient, each with a reflection of its own.</li>
+  <li><strong>It leaves the music alone.</strong> Browsing never changes what’s playing, and the app remembers the last album.</li>
+  <li><strong>It works for everyone.</strong> With TalkBack or reduced animations, it moves one album at a time.</li>
+</ul>
+{{ c.shots([
+  { name: 'screens/retro-dark-deck-' + lang, alt: 'CoverDeck in the Retro 2000 theme: a green tab bar, dark metal and steeply tilted covers', caption: 'Retro 2000' },
+  { name: 'screens/hifi-dark-deck-' + lang, alt: 'CoverDeck in the Hi-Fi theme: an amber tab bar and covers in thin metal frames', caption: 'Hi-Fi' },
+  { name: 'screens/ambient-dark-deck-' + lang, alt: 'CoverDeck in the Ambient theme: a green room in the colors of the playing album, covers with round corners', caption: 'Ambient, colored by the album that is playing' }
+]) }}
+<h3>The same view on the wrist</h3>
+<p>On a Wear OS watch, CoverDeck is the first screen too. The bezel or crown moves one album per step, and the music plays <a href="{{ url('wear-os-music-player') }}">from the watch itself</a>.</p>
+
+<h2>Set it up in three steps</h2>
+<ol>
+  <li>Copy your albums into the Music folder of the phone, one folder per album. If they are still on the shelf, <a href="{{ url('cd-collection-to-android') }}">From CD to Android phone</a> shows the whole way.</li>
+  <li>Open OwnAmp and choose that folder. It needs Android&nbsp;13 or later. The app reads the titles and covers and opens CoverDeck.</li>
+  <li>Look for placeholders. If covers are missing, the guide to <a href="{{ url('album-covers-missing') }}">missing album covers</a> adds them to the whole collection at once.</li>
+</ol>
+
+<h2>What CoverDeck doesn’t do</h2>
+<ul>
+  <li>It has no click wheel and doesn’t imitate an iPod. You move it with your finger.</li>
+  <li>It can’t jump to a letter. It sorts by title, artist, year or date added, and the search finds the rest.</li>
+  <li>It never downloads covers, because the app can’t go online.</li>
+  <li>It hasn’t been tried with a very large collection. Mine has about 65 albums, and 1,000 have run only in automated tests.</li>
+</ul>

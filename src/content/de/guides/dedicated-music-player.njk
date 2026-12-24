@@ -1,7 +1,7 @@
 ---
 slug: altes-android-handy-als-musikplayer
 group: player
-order: 5
+order: 9
 short: "Altes Handy als Musikplayer"
 teaser: "Aus dem Handy in der Schublade wird ein Player für deine Alben: offline, ohne SIM-Karte und Nachrichten."
 title: "Altes Android-Handy als MP3-Player nutzen: So geht es"
@@ -10,7 +10,7 @@ heading: "Altes Android-Handy als MP3-Player nutzen"
 answer: "Aus dem Android-Handy in der Schublade kann ein Musikplayer werden, der sonst nichts tut: Setz es zurück, lass die SIM-Karte draußen, schalte den Flugmodus und danach Bluetooth ein, kopiere deine Musik darauf und leg ein Player-Widget auf den sonst leeren Startbildschirm. Ein Google-Konto brauchst du nur, wenn die Player-App aus Google Play kommt. Verzichten musst du auf die kleine Größe und auf echte Tasten."
 published: 2026-12-24
 updated: 2026-12-24
-related: [cd-collection-to-android, browse-albums-by-cover, music-on-wear-os-without-phone]
+related: [classic-album-view, cd-collection-to-android, run-with-own-music]
 questions:
   - q: "Laufen Downloads von Spotify oder YouTube Music auf einem Offline-Handy?"
     a: "Eine Zeit lang. <a href=\"https://support.spotify.com/at/article/listen-offline/\" rel=\"noopener\">Spotify</a> und <a href=\"https://support.google.com/youtubemusic/answer/6313535?hl=de\" rel=\"noopener\">YouTube Music</a> verlangen beide, dass das Handy mindestens alle 30 Tage online ist, sonst sind die Downloads weg. Deine eigenen Dateien kennen keine solche Frist."
@@ -100,7 +100,9 @@ questions:
 
 <h2>OwnAmp auf einem alten Handy</h2>
 <p>OwnAmp braucht Android 13 oder neuer: Das Galaxy S20 ist neu genug, das S10 nicht. {% if released %}Die App kommt aus Google Play{% else %}Die App ist noch im geschlossenen Betatest und kommt dann zu Google Play{% endif %}, zum Installieren brauchst du also ein Google-Konto. Sie selbst kommt ohne Konto, Werbung und Internetberechtigung aus und läuft im Flugmodus.</p>
-<p>Zwei Dinge passen gut zu diesem Zweck. Das Widget „Ganze Seite“ ist ein vollständiger Player mit Cover, Fortschrittsbalken, Zufallswiedergabe und Wiederholen. CoverDeck, die Startansicht, führt Cover für Cover durch deine Alben, mit einem Ticken, das du spürst. Beim Sport kann auch dieses Handy zu Hause bleiben: Die App für Uhren ab Wear OS 5.1 spielt die Titel, Playlists und Alben, die du ausgesucht hast, allein.</p>
+<p>Zwei Dinge passen gut zu diesem Zweck. Das Widget „Ganze Seite“ ist ein vollständiger Player mit Cover, Fortschrittsbalken, Zufallswiedergabe und Wiederholen. CoverDeck, die Startansicht, führt <a href="{{ url('classic-album-view') }}">Cover für Cover</a> durch deine Alben, mit einem Ticken, das du spürst. Beim Sport kann auch dieses Handy zu Hause bleiben: Die App für Uhren ab Wear OS 5.1 spielt die Titel, Playlists und Alben, die du ausgesucht hast, allein.</p>
+
+{{ c.shot('screens/hifi-dark-player-wide-' + lang, 'Der Player im Theme Hi-Fi im Querformat: links das Cover, rechts ein bernsteinfarbenes Display mit Zeit und Pegelanzeige, darunter Metalltasten', 'Quer hingestellt wird das Handy zum Teil der Anlage: der Player im Theme Hi-Fi.', 'wide') }}
 
 {{ c.shots([
   { name: 'screens/widget-dark-' + lang, alt: 'Startbildschirm eines Handys mit dem ganzseitigen Widget von OwnAmp: Cover, Titel, Fortschrittsbalken und Tasten', caption: 'Das Widget „Ganze Seite“ macht den Startbildschirm zum Player.' },

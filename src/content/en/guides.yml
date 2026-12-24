@@ -1,14 +1,15 @@
 # Guide hub, frame of every guide, error page.
 hub:
   title: "Guides: Your Own Music on Android and Wear OS"
-  description: "Practical answers on local music on Android: ripping CDs, FLAC, gapless playback, visualizers, and getting your albums onto a Wear OS watch."
+  description: "Your own music on Android and Wear OS: the album view of the old iPods, a watch player for your files, running without a phone, CDs, FLAC and visualizers."
   heading: Your own music, on your own devices
   lead: These guides answer what comes up when you own your music instead of renting it. Written by the developer of OwnAmp, with other solutions named where they are the better fit.
   groups:
+    - { id: core, title: What OwnAmp was built for }
     - { id: collection, title: From the shelf to the phone }
     - { id: player, title: Choosing a player }
     - { id: watch, title: Music on the watch }
-    - { id: visual, title: Covers and visualizers }
+    - { id: visual, title: Visualizers }
 by: "Written by {name}, who makes OwnAmp."
 checked: "Checked on {date}."
 questions: Questions that come up
@@ -17,6 +18,7 @@ side: A music player for the files you own, for Android phones and Wear OS watch
 # What the stills from the 3D stage show.
 pictures:
   shelf: A row of CD spines on a mirroring floor
+  opening: A shelf of CDs opens in the middle, and the covers turn to face the viewer
   disc: A CD that catches the light in all colors
   deck: Album covers side by side like on a shelf, the front one facing the viewer
   nano: "OwnAmp on a phone, in the Nano theme"
@@ -26,6 +28,8 @@ pictures:
   worlds: "A visualizer preset seen through the seven covers of the OwnAmp mark"
   bloom: "The visualizer preset Fractal Bloom, a flower of blue and green petals"
   watch: "A round watch with album covers on its display"
+  wrist: "A round watch in close-up, with an album cover on its display"
+  leave: "A watch in front, and the phone staying behind"
   transfer: "Album covers fly from a phone to a watch"
 missing:
   title: This track does not exist

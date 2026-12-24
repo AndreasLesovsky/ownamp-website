@@ -1,0 +1,81 @@
+---
+slug: wear-os-music-player-local-files
+group: core
+order: 2
+short: "A Wear OS player for your own files"
+teaser: "Your albums, tracks and playlists, stored on the watch and played without the phone."
+title: "Wear OS Music Player for Your Own Files and Playlists"
+description: "Play your own MP3 and FLAC files on a Wear OS watch, albums and playlists included: what a player needs, five apps compared, and how to fill the watch."
+heading: "A Wear\u00a0OS music player for your own files and playlists"
+answer: "What you need is a player that stores your files on the watch and plays them from there. Samsung’s Music app does that on a Galaxy Watch. On any recent Wear OS watch, WearMedia, Symfonium, Wear Music Player and OwnAmp do. They differ in whether they take FLAC, in how playlists reach the watch, and in whether you see ads, pay once or pay nothing."
+published: 2026-12-24
+updated: 2026-12-24
+related: [run-with-own-music, transfer-music-to-galaxy-watch, music-on-wear-os-without-phone]
+questions:
+  - q: "Do I have to keep the phone nearby?"
+    a: "Only while you send music. After that the watch plays on its own, with the phone turned off or somewhere else."
+  - q: "What happens when I change a playlist on the phone?"
+    a: "That depends on the player. WearMedia and Samsung keep chosen lists in sync. OwnAmp sends a copy: after a change, send the playlist again and the watch has the new version."
+  - q: "Can I copy files to the watch with a cable?"
+    a: "No. A Galaxy Watch or a Pixel Watch has no port you could plug a cable into. The way leads through the phone, or from a PC over Wi-Fi with the developer options."
+  - q: "Can I build a playlist on the watch?"
+    a: "Not in OwnAmp. You make it on the phone, where there is room for it, and send it over."
+---
+<h2>What a player for your own files has to do</h2>
+<p>Many music apps for the watch only control the phone. These points separate a real player from a remote control. You can check most of them in ten minutes.</p>
+<ul>
+  <li><strong>It plays from the watch’s storage.</strong> Turn off the phone and press play. If the music stops, the app was only a remote control.</li>
+  <li><strong>It takes your files as they are.</strong> MP3 and M4A are the safe choice. FLAC isn’t taken everywhere, and then you have to convert a copy first.</li>
+  <li><strong>It knows playlists and albums.</strong> The tracks should arrive with their order and their covers, not as one long list.</li>
+  <li><strong>It survives an interruption.</strong> Bluetooth carries about 10&nbsp;MB a minute, so an album takes a while. Walk out of range once. The transfer should go on by itself when you come back.</li>
+  <li><strong>You can use it without looking.</strong> The bezel or crown should set the volume, and a tile should play, pause and skip.</li>
+  <li><strong>It tells you what is on the watch.</strong> You need to see how much space is left and to remove an album without the phone.</li>
+</ul>
+
+<h2>Five players compared</h2>
+<table>
+  <caption>Players that keep your own files on a Wear OS watch, as their developers describe them (read on December 24, 2026)</caption>
+  <thead>
+    <tr><th scope="col">Player</th><th scope="col">Your files</th><th scope="col">Playlists</th><th scope="col">Price</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">{{ c.source('https://www.samsung.com/us/support/answer/ANS10002898/', 'Samsung Music') }} (Galaxy Watch)</th><td>MP3, M4A, AAC, OGG and WMA, no FLAC</td><td>Chosen lists from Samsung Music on the phone, synced every six hours</td><td>Free</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=qubin.de.wearmedia&hl=en', 'WearMedia') }}</th><td>MP3, M4A, AAC, FLAC, WAV, OGG and more</td><td>Stay in sync by themselves</td><td>Free with ads. A paid version removes them and lifts the limit on playlists.</td></tr>
+    <tr><th scope="row">{{ c.source('https://docs.symfonium.app/wiki/other/wear-os-application/', 'Symfonium') }}</th><td>Your own files, also from your own server</td><td>Open the phone’s library on the watch and download them there</td><td>Free trial, then a one-time purchase</td></tr>
+    <tr><th scope="row">{{ c.source('https://play.google.com/store/apps/details?id=com.windkracht8.wearmusicplayer&hl=en', 'Wear Music Player') }}</th><td>MP3 and M4A</td><td>Not mentioned</td><td>Free and {{ c.source('https://codeberg.org/windkracht8/WearMusicPlayer', 'open source') }}</td></tr>
+    <tr><th scope="row"><a href="{{ url('home#watch') }}">OwnAmp</a></th><td>MP3, FLAC, WAV, AAC and M4A, Ogg Vorbis and Opus, unchanged</td><td>Copies of your lists, in their order</td><td>One-time purchase for phone and watch, no ads{% if not released %}. In closed beta, not on Google Play yet.{% endif %}</td></tr>
+  </tbody>
+</table>
+<p>If you also want podcasts, internet radio or lyrics on your wrist, WearMedia does more than OwnAmp. If your music lives on a server at home, look at Symfonium. OwnAmp is for people who want their albums and playlists on the watch exactly as they are, with their covers, and nothing else.</p>
+
+<h2>How to fill the watch with OwnAmp</h2>
+<ol>
+  <li>Install OwnAmp on the phone (Android&nbsp;13 or later) and on the watch (Wear&nbsp;OS&nbsp;5.1 or later).</li>
+  <li>On the phone, open the menu of an album, a track or a playlist and tap “Send to the watch.”</li>
+  <li>Leave both devices in the same room. An album of 62&nbsp;MB took 6 minutes 29 seconds, a playlist of 44&nbsp;MB 4 minutes 4 seconds. You can close the app and turn off the display.</li>
+  <li>Pair your Bluetooth headphones with the watch, under Settings &gt; Connections &gt; Bluetooth. Pairing them with the phone isn’t enough.</li>
+  <li>Open OwnAmp on the watch, choose an album or a list and press play.</li>
+</ol>
+<p>The files arrive unchanged. The watch checks every single one and never plays half a file. If the connection drops, the transfer continues at the same place later. One gigabyte always stays free for the watch itself.</p>
+<p>How long other formats take, and how much fits on which Galaxy Watch, is in the guide to <a href="{{ url('transfer-music-to-galaxy-watch') }}">transferring music to a Galaxy Watch</a>.</p>
+
+<h2>What you see on the watch</h2>
+<p>The app opens with your albums as covers, <a href="{{ url('classic-album-view') }}">as on the phone</a>. The bezel or crown moves one album per step. The note at the bottom leads to all tracks, and above them stand the playlists you sent.</p>
+{{ c.shots([
+  { name: 'watch/deck-' + lang, kind: 'watch', alt: 'Round watch screen with the cover of the album Overnight to Lisbon in the middle and the neighboring covers turned to the side', caption: 'Albums as covers' },
+  { name: 'watch/playlists-' + lang, kind: 'watch', alt: 'List on the watch with the playlists Gym, 10 tracks, and Running, 12 tracks, above all tracks', caption: 'Playlists from the phone' },
+  { name: 'watch/tile-' + lang, kind: 'watch', alt: 'Tile on the watch with cover, title and artist, and buttons for previous, pause and next', caption: 'The tile for quick control' }
+]) }}
+<p>While music plays, the bezel or crown sets the volume and a ring shows the progress. Shuffle, repeat and the choice of headphones are one tap away. The four themes of the phone app are there as well, and so are the equalizer with its 17 presets and the preamp that measures every track. The watch does that measuring on its charger, so it costs no battery on the road.</p>
+
+<h2>What OwnAmp leaves out on the watch</h2>
+<ul>
+  <li>It doesn’t stream, and it has no podcasts and no radio. It has no internet permission at all.</li>
+  <li>It isn’t a remote control for the phone.</li>
+  <li>You can’t search, mark favorites or edit playlists on the watch.</li>
+  <li>It plays only through Bluetooth headphones, not through the watch’s speaker.</li>
+  <li>I have measured no battery times yet, and I have tried it on one model, a Galaxy Watch Ultra2.</li>
+</ul>
+
+<h2>Which watches it runs on</h2>
+<p>OwnAmp needs Wear&nbsp;OS&nbsp;5.1 or later and is built for round displays. By their system versions, that includes the Galaxy Watch4 and every later Galaxy Watch, and the Pixel Watches, each with current updates. It doesn’t run on Samsung’s older watches with Tizen, on an Apple Watch, or on watches from Garmin and Fitbit. For those there are <a href="{{ url('run-with-own-music') }}">other ways to run with your own files</a>.</p>

@@ -3,6 +3,7 @@
     <header class="deck-head">
       <h2 class="section-title" id="deck-title">{{ t.home.deck.title }}</h2>
       <p class="section-lead">{{ t.home.deck.lead }}</p>
+      <p class="deck-more"><a class="quiet-link" href="{{ url('classic-album-view') }}">{{ guide_short['classic-album-view'] }}{{ ui.icon('arrow-right') }}</a></p>
     </header>
     <div class="deck-view" role="group" aria-roledescription="{{ t.home.deck.title }}" aria-label="{{ t.home.deck.region }}" tabindex="0" data-deck data-albums="{{ assets['albums.json'] }}">
       <ul class="deck-shelf">

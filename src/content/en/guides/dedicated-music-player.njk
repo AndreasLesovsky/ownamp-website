@@ -1,7 +1,7 @@
 ---
 slug: dedicated-music-player-old-android-phone
 group: player
-order: 5
+order: 9
 short: "An old phone as a music player"
 teaser: "Turn the phone in your drawer into a player for your own albums: offline, no SIM card, no messages."
 title: "Turn an Old Android Phone Into a Dedicated Music Player"
@@ -10,7 +10,7 @@ heading: "Turn an old Android phone into a dedicated music player"
 answer: "To turn an old Android phone into a music player, reset it, leave out the SIM card, turn on airplane mode and then Bluetooth, copy your music onto it, and put one player widget on an otherwise empty home screen. You need a Google account only if the player app comes from Google Play. What you won’t get is the small size and real buttons."
 published: 2026-12-24
 updated: 2026-12-24
-related: [cd-collection-to-android, browse-albums-by-cover, music-on-wear-os-without-phone]
+related: [classic-album-view, cd-collection-to-android, run-with-own-music]
 questions:
   - q: "Do downloads from Spotify or YouTube Music work on an offline phone?"
     a: 'For a while. <a href="https://support.spotify.com/us/article/listen-offline/" rel="noopener">Spotify</a> and <a href="https://support.google.com/youtubemusic/answer/6313535?hl=en" rel="noopener">YouTube Music</a> both want the phone online at least once every 30 days, or the downloads are gone. Your own files have no such limit.'
@@ -100,7 +100,9 @@ questions:
 
 <h2>OwnAmp on an old phone</h2>
 <p>OwnAmp needs Android&nbsp;13 or later. A Galaxy S20 is new enough, an S10 isn’t. {% if released %}The app is sold on Google Play{% else %}The app is still in closed beta and will be sold on Google Play{% endif %}, so installing it takes a Google account. It has no account of its own, no ads and no internet permission, and it runs in airplane mode.</p>
-<p>Two parts of it suit this purpose. The “Full page” widget is a whole player with cover, progress bar, shuffle and repeat. CoverDeck, the start view, takes you through your albums <a href="{{ url('browse-albums-by-cover') }}">cover by cover</a>, with a tick you can feel. For sports, there is a watch app that plays your selection without any phone, on watches with Wear OS&nbsp;5.1 or later.</p>
+<p>Two parts of it suit this purpose. The “Full page” widget is a whole player with cover, progress bar, shuffle and repeat. CoverDeck, the start view, takes you through your albums <a href="{{ url('classic-album-view') }}">cover by cover</a>, with a tick you can feel. For sports, there is a watch app that plays your selection without any phone, on watches with Wear OS&nbsp;5.1 or later.</p>
+
+{{ c.shot('screens/hifi-dark-player-wide-' + lang, 'The player in the Hi-Fi theme in landscape: the cover on the left, an amber display with time and level meters on the right, metal buttons below it', 'Lying on its side, the phone becomes part of the stereo: the player in the Hi-Fi theme.', 'wide') }}
 
 {{ c.shots([
   { name: 'screens/widget-dark-' + lang, alt: 'Home screen of a phone with OwnAmp’s full-page widget: cover, title, progress bar and playback buttons', caption: 'The “Full page” widget turns the home screen into the player.' },
