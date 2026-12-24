@@ -26,6 +26,11 @@ async function copyAssets() {
   return assets;
 }
 
+/** What the 3D stage needs of every album; it fetches the file when it opens. */
+const writeAlbums = (albums, images) => writeHashed('assets/data/albums.json', JSON.stringify(albums.map(({ artist, album, tracks, colors, slug }) => ({
+  artist, album, colors, tracks: tracks.map(({ title, length }) => [title, length]), texture: images[`covers/${slug}`].textures,
+}))));
+
 /** Facts about the operator. The real file is not in the repository; the example marks what is missing. */
 async function loadLegal() {
   const real = path.join(root, 'config/legal.json');
@@ -39,8 +44,8 @@ async function build() {
   const [{ texts, pages }, legal] = await Promise.all([loadContent(), loadLegal()]);
 
   const [copied, icons, images, scripts] = await Promise.all([copyAssets(), buildBrand(), buildMedia(), buildScripts()]);
-  const assets = { ...copied, ...scripts };
   const albums = JSON.parse(await fs.readFile(path.join(src, 'content/albums.json'), 'utf8'));
+  const assets = { ...copied, ...scripts, 'albums.json': await writeAlbums(albums, images) };
   const render = createRenderer({ texts, pages, images, assets, icons, legal, albums });
 
   // Pages are rendered with placeholders first: the stylesheets are reduced to what the pages use.

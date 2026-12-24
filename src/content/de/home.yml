@@ -36,6 +36,7 @@ deck:
   close: Zurück zu den Covern
   position: "Album {n} von {total}: {album} von {artist}"
   tracks: Titel
+  cover: "Cover von {album}, {artist}"
 
 themes:
   title: Ein Player, vier Charaktere

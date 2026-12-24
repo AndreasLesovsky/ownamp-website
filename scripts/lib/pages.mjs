@@ -44,11 +44,6 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
   // Anchor ids from headings: "Gapless, explained" -> gapless-explained
   env.addFilter('anchor', (text) => String(text).toLowerCase().replace(/<[^>]+>/g, '').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 
-  // What the script of the CoverDeck needs of every album.
-  const albumsData = albums.map(({ slug, artist, album, year, tracks, colors }) => ({
-    slug, artist, album, year, colors, tracks: tracks.map(({ title, length }) => [title, length]), texture: images[`covers/${slug}`]?.textures,
-  }));
-
   /** One page in one language. `styles` maps style names to their addresses. */
   function render(page, code, styles) {
     const language = languageOf(code);
@@ -61,7 +56,7 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
       return hash ? `${address}#${hash}` : address;
     };
     const context = {
-      site, lang: code, language, t, page, guide, legal, assets, icons, styles, albums, albums_data: albumsData,
+      site, lang: code, language, t, page, guide, legal, assets, icons, styles, albums,
       released: site.release.status === 'released',
       url, image, meta: guide ?? page.meta(t),
       hasPage: (id) => Boolean(pageOf(id)?.slugs[code] !== undefined),

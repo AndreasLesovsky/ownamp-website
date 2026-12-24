@@ -4,10 +4,10 @@
       <h2 class="section-title" id="deck-title">{{ t.home.deck.title }}</h2>
       <p class="section-lead">{{ t.home.deck.lead }}</p>
     </header>
-    <div class="deck-view" role="group" aria-roledescription="{{ t.home.deck.title }}" aria-label="{{ t.home.deck.region }}" tabindex="0" data-deck>
+    <div class="deck-view" role="group" aria-roledescription="{{ t.home.deck.title }}" aria-label="{{ t.home.deck.region }}" tabindex="0" data-deck data-albums="{{ assets['albums.json'] }}">
       <ul class="deck-shelf">
         {% for album in albums %}
-        <li>{{ ui.picture('covers/' + album.slug, album.alt[lang], '(width < 768px) 40vw, 200px') }}</li>
+        <li>{{ ui.picture('covers/' + album.slug, t.home.deck.cover | fill({ album: album.album, artist: album.artist }), '(width < 768px) 40vw, 200px') }}</li>
         {% endfor %}
       </ul>
     </div>
@@ -24,6 +24,5 @@
       <p class="deck-album-artist"></p>
       <ol class="deck-tracks" aria-label="{{ t.home.deck.tracks }}" tabindex="0"></ol>
     </section>
-    <script type="application/json" data-albums>{{ albums_data | json }}</script>
   </div>
 </section>

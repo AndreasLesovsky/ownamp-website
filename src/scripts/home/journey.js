@@ -110,8 +110,7 @@ async function addScenes(stage, looks) {
 }
 
 async function addShelf(stage) {
-  const albums = JSON.parse(document.querySelector('[data-albums]').textContent);
-  await document.fonts.ready;
+  const [albums] = await Promise.all([fetch(document.querySelector('[data-albums]').dataset.albums).then((response) => response.json()), document.fonts.ready]);
   let deck = null;
   const shelf = new ShelfScene(albums, { onIndex: (index) => deck?.show(index) });
   await stage.add('shelf', shelf);
