@@ -1,5 +1,5 @@
 // Materials of the stage. Each is one small shader; none of three's lit materials is used.
-import { DoubleSide, ShaderMaterial, Vector2, Vector3 } from 'three';
+import { DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three';
 import { groundGlsl, placeGlsl, shared, showGlsl, studioGlsl } from './shaders.js';
 import { CASE_RADIUS, MARK_RADIUS, PLAY, plateGlsl } from './geometry.js';
 
@@ -181,6 +181,16 @@ export const discMaterial = () => material({
     }`,
 });
 
+// The soft shadow of a cover that hovers in front of a display. uCast: its centre, its edge and its softness.
+const castUniforms = () => ({ uCast: { value: new Vector4(0, 0, 0, 0.01) }, uCastDepth: { value: 0 } });
+const castGlsl = /* glsl */ `
+uniform vec4 uCast;
+uniform float uCastDepth;
+float lightAt(vec2 p) {
+  vec2 inside = 1.0 - smoothstep(vec2(0.5 * uCast.z - uCast.w), vec2(0.5 * uCast.z + uCast.w), abs(p - uCast.xy));
+  return 1.0 - uCastDepth * inside.x * inside.y;
+}`;
+
 /** The phone of the stage; `screen` is the visible part of its glass. */
 export const PHONE = { width: 0.476, height: 1, depth: 0.046, border: 0.0125, screen: { width: 0.451, z: 0.023 } };
 
@@ -199,6 +209,7 @@ export const phoneMaterial = () => material({
     uMix: { value: 0 },
     uPower: { value: 0 }, // brightness of the screen
     uPresence: { value: 1 },
+    ...castUniforms(),
   },
   vertex: /* glsl */ `
     ${placeGlsl} ${plateGlsl}
@@ -209,7 +220,7 @@ export const phoneMaterial = () => material({
       gl_Position = place(modelMatrix * vec4(p, 1.0));
     }`,
   fragment: /* glsl */ `
-    ${groundGlsl} ${studioGlsl} ${showGlsl} ${metalGlsl}
+    ${groundGlsl} ${studioGlsl} ${showGlsl} ${metalGlsl} ${castGlsl}
     uniform sampler2D uFirst, uSecond;
     uniform float uMix, uPower, uPresence, uRadius;
     uniform vec3 uSize;
@@ -237,7 +248,7 @@ export const phoneMaterial = () => material({
         if (uv.y > 0.972) uv.x = (uv.x - 0.5) * 1.13 + 0.5;
         vec3 first = texture2D(uFirst, uv).rgb;
         vec3 second = texture2D(uSecond, uv).rgb;
-        vec3 screen = mix(first, second, smoothstep(0.0, 0.12, uMix * 1.12 - (1.0 - uv.y))) * uPower;
+        vec3 screen = mix(first, second, smoothstep(0.0, 0.12, uMix * 1.12 - (1.0 - uv.y))) * uPower * lightAt(vPoint);
         float eye = length(vPoint - vec2(0.0, half_.y - 0.024));
         screen = mix(vec3(0.004), screen, smoothstep(0.0085, 0.0095, eye));
         vec3 glass = mix(screen, vec3(0.008), smoothstep(-0.0008, 0.0008, d));
@@ -357,19 +368,19 @@ export const WATCH_GLASS = { width: 0.86, z: 0.1 };
 
 /** The round glass of the watch with the picture of the watch app and a black border. */
 export const watchFaceMaterial = () => material({
-  uniforms: { uPicture: { value: null }, uPower: { value: 0 }, uPresence: { value: 1 } },
+  uniforms: { uPicture: { value: null }, uPower: { value: 0 }, uPresence: { value: 1 }, ...castUniforms() },
   vertex: /* glsl */ `
     ${placeGlsl}
     varying vec2 vPoint; varying vec3 vUp;
     void main() { vPoint = position.xy; vUp = mat3(modelMatrix) * normal; gl_Position = place(modelMatrix * vec4(position, 1.0)); }`,
   fragment: /* glsl */ `
-    ${groundGlsl} ${studioGlsl} ${showGlsl}
+    ${groundGlsl} ${studioGlsl} ${showGlsl} ${castGlsl}
     uniform sampler2D uPicture;
     uniform float uPower, uPresence;
     varying vec2 vPoint; varying vec3 vUp;
     void main() {
       float r = length(vPoint);
-      vec3 screen = texture2D(uPicture, vPoint / ${WATCH_GLASS.width.toFixed(2)} + 0.5).rgb * uPower * (1.0 - smoothstep(0.424, 0.43, r));
+      vec3 screen = texture2D(uPicture, vPoint / ${WATCH_GLASS.width.toFixed(2)} + 0.5).rgb * uPower * lightAt(vPoint) * (1.0 - smoothstep(0.424, 0.43, r));
       vec3 view = viewDir();
       vec3 up = normalize(vUp);
       up *= -sign(dot(view, up));

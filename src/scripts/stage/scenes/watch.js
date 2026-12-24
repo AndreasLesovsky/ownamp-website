@@ -220,5 +220,21 @@ export class WatchScene {
       uniforms.uRadius.value = lerp(lerp(layouts.phone.cover.corner, layouts.watch.cover.corner, s), CASE_RADIUS, solid);
       uniforms.uGloss.value = solid;
     });
+    this.#cast(this.phone, PHONE.screen.z, this.phone.material.uniforms);
+    this.#cast(this.watch, WATCH_GLASS.z, this.face.uniforms);
+  }
+
+  /** The cover nearest to a display throws a shadow on it: the higher it hovers, the softer and lower. */
+  #cast(device, glass, { uCast, uCastDepth }) {
+    uCastDepth.value = 0;
+    for (const { visible, position, scale } of this.#flying) {
+      if (!visible) continue;
+      const place = device.worldToLocal(position.clone());
+      const height = place.z - glass;
+      const depth = 0.55 * smoothstep(height, 0, 0.04) * (1 - smoothstep(height, 0.04, 0.5));
+      if (depth <= uCastDepth.value) continue;
+      uCastDepth.value = depth;
+      uCast.value.set(place.x, place.y - height * 0.45, scale.x / device.scale.x, 0.012 + height * 0.3);
+    }
   }
 }
