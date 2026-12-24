@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+.cache/
+
+# Facts about the operator and credentials stay out of the repository
+config/legal.json
+config/mail.php
+
+# Test artifacts, logs, editors
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

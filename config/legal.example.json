@@ -1,0 +1,13 @@
+{
+  "name": "[[First name Family name]]",
+  "street": "[[Street and number]]",
+  "city": "[[Postcode and town]]",
+  "country": { "en": "Austria", "de": "Österreich" },
+  "email": "hello@example.com",
+  "phone": "",
+  "trade": "",
+  "vat": "",
+  "logDays": 7,
+  "host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen",
+  "updated": "2026-12-24"
+}

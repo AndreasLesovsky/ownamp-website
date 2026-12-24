@@ -1,0 +1,11 @@
+{
+  "name": "ownamp/website",
+  "description": "Website of OwnAmp: the contact form sends mail with PHPMailer",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "phpmailer/phpmailer": "^7.0"
+  },
+  "config": { "sort-packages": true }
+}

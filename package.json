@@ -1,0 +1,43 @@
+{
+  "name": "ownamp-website",
+  "version": "1.0.0",
+  "description": "Website of OwnAmp, a local music player for Android and Wear OS",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "stills": "node scripts/stills.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "bootstrap": "6.0.0-alpha.2",
+    "gsap": "3.15.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "html-validate": "11.30.0",
+    "js-beautify": "2.0.3",
+    "lightningcss": "1.33.0",
+    "lucide-static": "1.96.0",
+    "nunjucks": "3.2.4",
+    "playwright-core": "1.66.1",
+    "purgecss": "9.1.0",
+    "sass": "1.103.1",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "15.0.10",
+      "editorconfig": "4.0.3"
+    },
+    "minimatch": "11.0.22"
+  }
+}
