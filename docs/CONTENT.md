@@ -7,6 +7,7 @@ Every language has a folder in `src/content/`. The files in it have the same key
 | File | Content |
 | --- | --- |
 | `site.yml` | Navigation, footer, availability, texts of all pages |
+| `app.yml` | Texts of the app itself, for the displays of the devices on the 3D stage. Copy them from the app's `strings.xml`, never translate them anew |
 | `home.yml` | Landing page |
 | `guides.yml` | Overview of the guides, their frame, the 404 page |
 | `legal.yml`, `legal/*.njk` | Imprint and privacy policies |
@@ -66,7 +67,7 @@ Addresses, language links, `hreflang`, sitemap and the language switch follow by
 | --- | --- | --- |
 | `src/media/covers/` | Covers of the invented albums | by hand |
 | `src/media/screens/` | Screenshots `<theme>-<dark or light>-<screen>-<language>` | the app in an emulator |
-| `src/media/watch/` | Screenshots of the watch app. `deck-step-0` to `7` are one turn of the covers; these, `receiving` and `player` are twice as large, because the watch on the 3D stage shows them | the watch app in an emulator |
+| `src/media/watch/` | Screenshots of the watch app. `interface` is the CoverDeck as the watch on the 3D stage needs it: the website clears its covers and its text and draws its own in their place | the watch app in an emulator |
 | `src/media/visualizer/`, `src/files/visualizer/` | Stills and loops of the visualizer presets, `wide` for windows, `tall` for phones | the drawing engine of the app |
 | `src/media/stage/`, `src/files/mark-*.avif`, `src/files/og.jpg` | Stills from the 3D stage | `npm run stills` |
 | `src/files/demo.m4a` | The piece in the equalizer | `node scripts/demo-track.mjs` |

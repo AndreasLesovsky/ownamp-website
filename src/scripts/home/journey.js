@@ -178,8 +178,8 @@ async function addVisualizer(stage) {
 
 async function addWatch(stage, shelf) {
   await near('.watch');
-  const size = stage.state.small || devicePixelRatio < 1.2 ? 498 : 996;
-  const scene = new WatchScene(JSON.parse(document.querySelector('[data-watch]').dataset.watch), shelf.covers([7, 6, 5, 3, 11]), size);
+  const albums = shelf.albums.map(({ album, artist, tracks }, i) => ({ album, artist, tracks: tracks.length, cover: shelf.covers([i])[0] }));
+  const scene = new WatchScene(JSON.parse(document.querySelector('[data-watch]').dataset.watch), albums, { first: shelf.start, small: stage.state.small });
   await stage.add('watch', scene);
   document.addEventListener('finishchange', ({ detail }) => scene.load(stage.renderer, detail.silver));
   await scene.load(stage.renderer, isSilver());

@@ -33,7 +33,9 @@ test('every internal address leads somewhere', () => {
   const ids = new Map(pages.map(({ url, html }) => [url, new Set(all(html, /\sid="([^"]+)"/g))]));
   const problems = [];
   for (const { file, html } of pages) {
-    const addresses = [...all(html, /\s(?:href|src|action)="([^"]+)"/g), ...all(html, /\ssrcset="([^"]+)"/g).flatMap((set) => set.split(',').map((part) => part.trim().split(' ')[0])), ...all(html, /\sdata-(?:wide|tall|texture|source)="([^"]+)"/g)];
+    const addresses = [...all(html, /\s(?:href|src|action)="([^"]+)"/g), ...all(html, /\ssrcset="([^"]+)"/g).flatMap((set) => set.split(',').map((part) => part.trim().split(' ')[0])), ...all(html, /\sdata-(?:wide|tall|texture|source)="([^"]+)"/g),
+      // Addresses in the settings of a scene, which are JSON in an attribute.
+      ...all(html, /&quot;(\/assets\/[^&]+)&quot;/g)];
     for (const address of addresses.map(decode)) {
       if (/^(?:https?:|mailto:|tel:|data:)/.test(address)) continue;
       const [target, hash] = address.split('#');

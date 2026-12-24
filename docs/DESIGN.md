@@ -19,7 +19,7 @@ Bootstrap 6 is built from its Sass sources with only the parts in use (`_bootstr
 
 `site.css` belongs to every page, `home.css` to the landing page. The build removes selectors that no page uses.
 
-Type: Archivo, one variable file (weight 400 to 700, width 88 to 100 %), reduced to Western European characters with fontTools. DSEG14 draws the segment digits. Both are served from this website.
+Type: Archivo, one variable file (weight 400 to 700, width 88 to 100 %), reduced to Western European characters with fontTools. DSEG14 draws the segment digits. Roboto, the font of Android, appears only on the displays of the devices on the 3D stage. All of them are served from this website.
 
 ## The 3D stage
 
@@ -32,6 +32,17 @@ One canvas stays in the window while the sections scroll over it. `src/scripts/s
 - Light and reflections are computed in a few lines of GLSL (`shaders.js`); there are no environment maps to load.
 
 CoverDeck uses the geometry and the physics of the app (`deck/`), and the equalizer its filters (`sound/equalizer.js`). `npm test` checks both against the app's rules.
+
+The phone and the watch in the section about Wear OS show no recording. `deckDisplay.js` draws the CoverDeck of the app into the texture of each display: a screenshot of the interface, cleared where the covers stand, then covers, reflections and text. Sizes and places are measured from screenshots; when the app changes them, change `layouts` there. That is why an album can leave one display and land on the other at exactly the right place.
+
+### From one section to the next
+
+Nothing may switch or pop up at a border between two sections:
+
+- Every scene sets its own light on wall and floor. When another scene takes over, `Stage` blends the two for a second.
+- An object fades in with `uPresence` while it rises, and fades out while it leaves.
+- A quiet section covers the stage with a soft shade above and below it instead of an edge.
+- Links within the landing page travel (`home/travel.js`), so the scenes pass by. GSAP moves the page, because `scroll-behavior: smooth` in the CSS bends the positions that ScrollTrigger sets. With reduced motion they jump.
 
 ### Without 3D
 

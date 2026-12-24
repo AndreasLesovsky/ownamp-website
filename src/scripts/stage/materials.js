@@ -80,7 +80,7 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
   fragment: /* glsl */ `
     ${groundGlsl} ${studioGlsl} ${showGlsl} ${metalGlsl}
     uniform sampler2D uCover, uSpines;
-    uniform float uSpine, uReady, uMetal, uPlay, uDim, uPresence, uGloss, uRadius;
+    uniform float uSpine, uReady, uMetal, uPlay, uDim, uPresence, uGloss, uRadius, uBevel;
     uniform vec3 uSize;
     uniform vec2 uFrame;
     varying vec2 vFace;
@@ -94,7 +94,9 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
     void main() {
       vec3 n = normalize(vNormalLocal);
       vec2 p = vFace - 0.5;
-      float front = smoothstep(0.6, 0.95, n.z);
+      // Where the round edge is thinner than a pixel or two it belongs to the picture, or it would look dashed.
+      float pixels = uBevel / max(length(vec2(dFdx(vFace.x), dFdy(vFace.x))), 1e-5);
+      float front = max(smoothstep(0.6, 0.95, n.z), (1.0 - smoothstep(1.0, 2.5, pixels)) * smoothstep(0.02, 0.1, n.z));
       float side = smoothstep(0.6, 0.95, abs(n.x));
 
       float cut = 0.0;
@@ -179,13 +181,16 @@ export const discMaterial = () => material({
     }`,
 });
 
+/** The phone of the stage; `screen` is the visible part of its glass. */
+export const PHONE = { width: 0.476, height: 1, depth: 0.046, border: 0.0125, screen: { width: 0.451, z: 0.023 } };
+
 /**
  * A phone: metal around, black glass in front, a dark back with the mark. The screen shows one of two
  * pictures; uMix wipes from the first to the second.
  */
 export const phoneMaterial = () => material({
   uniforms: {
-    uSize: { value: new Vector3(0.476, 1, 0.046) },
+    uSize: { value: new Vector3(PHONE.width, PHONE.height, PHONE.depth) },
     uRadius: { value: 0.066 },
     uBevel: { value: 0.009 },
     uPillow: { value: new Vector2(0.05, 0.3) },
@@ -209,7 +214,7 @@ export const phoneMaterial = () => material({
     uniform float uMix, uPower, uPresence, uRadius;
     uniform vec3 uSize;
     varying vec2 vPoint;
-    const float BEZEL = 0.0125;
+    const float BEZEL = ${PHONE.border.toFixed(4)};
 
     // Distance to a rounded box, negative inside.
     float round_(vec2 p, vec2 half_, float r) { vec2 d = abs(p) - half_ + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
@@ -347,36 +352,29 @@ export const visualMaterial = () => material({
     }`,
 });
 
-/** The round watch: polished case, black glass, and the picture of the watch app inside the bezel. */
+/** The display of the watch: its width in the model, and how far it stands out. The glass is flat there. */
+export const WATCH_GLASS = { width: 0.86, z: 0.1 };
+
+/** The round glass of the watch with the picture of the watch app and a black border. */
 export const watchFaceMaterial = () => material({
-  uniforms: {
-    uFirst: { value: null }, uSecond: { value: null }, uMix: { value: 0 }, uPower: { value: 0 }, uRing: { value: 0 },
-  },
+  uniforms: { uPicture: { value: null }, uPower: { value: 0 }, uPresence: { value: 1 } },
   vertex: /* glsl */ `
     ${placeGlsl}
     varying vec2 vPoint; varying vec3 vUp;
-    void main() { vPoint = position.xy; vUp = mat3(modelMatrix) * vec3(0.0, 0.0, 1.0); gl_Position = place(modelMatrix * vec4(position, 1.0)); }`,
+    void main() { vPoint = position.xy; vUp = mat3(modelMatrix) * normal; gl_Position = place(modelMatrix * vec4(position, 1.0)); }`,
   fragment: /* glsl */ `
     ${groundGlsl} ${studioGlsl} ${showGlsl}
-    uniform sampler2D uFirst, uSecond;
-    uniform float uMix, uPower, uRing;
+    uniform sampler2D uPicture;
+    uniform float uPower, uPresence;
     varying vec2 vPoint; varying vec3 vUp;
     void main() {
       float r = length(vPoint);
-      vec2 uv = vPoint / 0.86 + 0.5;
-      vec4 a = texture2D(uFirst, uv);
-      vec4 b = texture2D(uSecond, uv);
-      vec3 screen = mix(a.rgb * a.a, b.rgb * b.a, uMix) * uPower * (1.0 - smoothstep(0.424, 0.43, r));
+      vec3 screen = texture2D(uPicture, vPoint / ${WATCH_GLASS.width.toFixed(2)} + 0.5).rgb * uPower * (1.0 - smoothstep(0.424, 0.43, r));
       vec3 view = viewDir();
       vec3 up = normalize(vUp);
+      up *= -sign(dot(view, up));
       float rim = pow(1.0 - abs(dot(view, up)), 4.0);
-      vec3 color = vec3(0.004) + screen + developed(studio(reflect(view, up), 0.004)) * (0.02 + 0.45 * rim);
-      // Transfer: a ring that fills around the glass.
-      float angle = atan(vPoint.x, vPoint.y) / 6.2831853;
-      angle = angle < 0.0 ? angle + 1.0 : angle;
-      float ring = smoothstep(0.449, 0.452, r) * (1.0 - smoothstep(0.463, 0.466, r)) * step(angle, uRing) * step(0.001, uRing);
-      color = mix(color, mix(vec3(1.0, 0.71, 0.16), uAccent, step(0.5, uAccentGain)), ring);
-      show(color, 1.0);
+      show(vec3(0.004) + screen + developed(studio(reflect(view, up), 0.004)) * (0.02 + 0.45 * rim), uPresence);
     }`,
 });
 

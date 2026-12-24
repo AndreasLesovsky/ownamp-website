@@ -1,77 +1,68 @@
 // The music moves to the watch, the phone stays behind.
-// Beat 1: the phone shows the album, the covers leave its screen. Beat 2: they fly to the watch, a ring
-// around its glass counts them in. Beat 3: the phone sinks into the dark, the watch comes to the front and
-// its covers turn with the bezel.
-import { CatmullRomCurve3, CylinderGeometry, CircleGeometry, ExtrudeGeometry, Group, LatheGeometry, MathUtils, Mesh, Shape, Vector2, Vector3 } from 'three';
-import { plateGeometry } from '../geometry.js';
-import { phoneMaterial, platinumMaterial, recordMaterial, strapMaterial, watchFaceMaterial } from '../materials.js';
-import { loadTexture, upload } from '../textures.js';
+//
+// Both displays are live. The phone turns to an album, a copy of its cover lifts off the glass, flies over and comes
+// to rest exactly where the deck of the watch has made room for it. When all albums have arrived, the phone sinks
+// into the dark, the watch comes to the front, and its bezel turns the covers.
+import { Group, MathUtils, Mesh, Quaternion, Vector3 } from 'three';
+import { DeckDisplay, layouts } from '../deckDisplay.js';
+import { CASE_RADIUS, plateGeometry } from '../geometry.js';
+import { loadLettering } from '../lettering.js';
+import { PHONE, phoneMaterial, recordMaterial, WATCH_GLASS, watchFaceMaterial } from '../materials.js';
+import { buildWatch } from '../models/watch.js';
 import { shared } from '../shaders.js';
+import { loadTexture, upload } from '../textures.js';
 
 const { lerp, smoothstep, clamp } = MathUtils;
 const RADIANS = Math.PI / 180;
 
-function caseGeometry() {
-  // Half profile of the case, from the glass over a coin-edged bezel to the back.
-  const profile = [[0.44, 0.1], [0.472, 0.108], [0.5, 0.1], [0.512, 0.078], [0.512, 0.052], [0.528, 0.044], [0.536, 0.02], [0.536, -0.05], [0.516, -0.088], [0.44, -0.108], [0.001, -0.112]];
-  const geometry = new LatheGeometry(profile.map(([r, z]) => new Vector2(r, z)), 96);
-  geometry.rotateX(Math.PI / 2);
-  return geometry;
-}
+// The albums that travel: how many, when each one leaves, how long it flies (in progress of the section).
+const COUNT = 5;
+const START = 0.19;
+const INTERVAL = 0.062;
+const FLIGHT = 0.105;
+const leaves = (i) => START + i * INTERVAL;
+const lands = (i) => leaves(i) + FLIGHT;
+const LAST = lands(COUNT - 1);
+// The phone goes, the watch comes to the front, the bezel turns back through the albums.
+const GO = [LAST + 0.008, LAST + 0.125];
+const TURN = [LAST + 0.11, LAST + 0.31];
+const CLICK = 15 * RADIANS; // the bezel moves one album per step, as on the watch
 
-function strapGeometry(direction) {
-  // A flat band that leaves the case and bends backwards around the wrist.
-  const width = 0.4;
-  const shape = new Shape();
-  shape.moveTo(-width / 2, -0.028);
-  shape.lineTo(width / 2, -0.028);
-  shape.quadraticCurveTo(width / 2 + 0.012, 0, width / 2, 0.028);
-  shape.lineTo(-width / 2, 0.028);
-  shape.quadraticCurveTo(-width / 2 - 0.012, 0, -width / 2, -0.028);
-  const path = new CatmullRomCurve3([[0, 0.44, -0.02], [0, 0.62, -0.05], [0, 0.86, -0.2], [0, 1.0, -0.5], [0, 0.98, -0.86], [0, 0.8, -1.16]].map(([x, y, z]) => new Vector3(x, y * direction, z)));
-  return new ExtrudeGeometry(shape, { steps: 40, extrudePath: path, curveSegments: 4 });
-}
+const ease = (value, from, to) => smoothstep(value, from, to);
 
 export class WatchScene {
   root = new Group();
   sections = ['watch'];
   #flying = [];
-  #steps = [];
-  #screens = {};
+  #interfaces = {};
 
   /**
-   * `pictures`: phone { black, silver }, watch { receiving, player, steps[] }, those of the watch per `size`;
-   * `covers`: textures shared with the shelf.
+   * `pictures`: addresses of the interfaces: phone { black, silver }, watch; `fonts` per weight; `texts` of the app.
+   * `albums`: [{ cover, album, artist, tracks }], `first` is the one the phone shows at the beginning.
    */
-  constructor(pictures, covers, size) {
-    this.pictures = pictures;
-    this.size = size;
-    this.covers = covers;
+  constructor({ pictures, fonts, texts }, albums, { first, small }) {
+    Object.assign(this, { pictures, fonts, texts, albums, first, small });
+    this.travellers = albums.slice(first, first + COUNT);
+    this.files = this.travellers.reduce((sum, { tracks }) => sum + tracks, 0);
   }
 
   async build() {
     this.phone = new Mesh(plateGeometry(10, 3), phoneMaterial());
     this.phone.frustumCulled = false;
+    this.face = watchFaceMaterial();
+    this.model = buildWatch({ face: this.face });
+    this.watch = this.model.group;
 
-    this.watch = new Group();
-    const metal = platinumMaterial({ pillow: [0, 0] });
-    this.face = new Mesh(new CircleGeometry(0.474, 72), watchFaceMaterial());
-    this.face.position.z = 0.1;
-    const crown = new Mesh(new CylinderGeometry(0.052, 0.052, 0.06, 28), metal);
-    crown.rotation.z = Math.PI / 2;
-    crown.position.set(0.562, 0.12, -0.01);
-    const button = new Mesh(new CylinderGeometry(0.036, 0.036, 0.036, 20), metal);
-    button.rotation.z = Math.PI / 2;
-    button.position.set(0.545, -0.16, -0.01);
-    this.crown = crown;
-    const strap = strapMaterial();
-    this.watch.add(new Mesh(caseGeometry(), metal), this.face, crown, button, new Mesh(strapGeometry(1), strap), new Mesh(strapGeometry(-1), strap));
+    this.phoneDeck = new DeckDisplay(layouts.phone, this.albums, this.small ? 540 : 810);
+    this.watchDeck = new DeckDisplay(layouts.watch, this.travellers, this.small ? 540 : 900);
+    this.phone.material.uniforms.uFirst.value = this.phone.material.uniforms.uSecond.value = this.phoneDeck.texture;
+    this.face.uniforms.uPicture.value = this.watchDeck.texture;
 
-    const shape = plateGeometry(4, 2);
-    for (let i = 0; i < 5; i++) {
+    const shape = plateGeometry(4, 3);
+    for (const { cover } of this.travellers) {
       const material = recordMaterial();
-      material.uniforms.uSize.value.set(1, 1, 0.05);
-      material.uniforms.uFrame.value.set(0.008, 0);
+      material.uniforms.uCover = cover;
+      material.uniforms.uReady.value = 1;
       const mesh = new Mesh(shape, material);
       mesh.frustumCulled = false;
       this.#flying.push(mesh);
@@ -86,22 +77,23 @@ export class WatchScene {
       this.stage?.wake();
       return texture;
     };
-    const key = silver ? 'silver' : 'black';
-    this.#screens[key] ??= await take(this.pictures.phone[key]);
-    if (this.#steps.length) return;
-    const { receiving, steps, player } = this.pictures.watch;
-    this.#steps = [await take(receiving[this.size])];
-    for (const step of steps) this.#steps.push(await take(step[this.size]));
-    this.player = await take(player[this.size]);
+    const finish = silver ? 'silver' : 'black';
+    this.#interfaces[finish] ??= await take(this.pictures.phone[finish]);
+    const { black, silver: bright } = this.#interfaces;
+    if (black ?? bright) this.phoneDeck.setInterface(black ?? bright, bright ?? black);
+    if (this.#interfaces.watch) return;
+    const [picture] = await Promise.all([take(this.pictures.watch), loadLettering(this.fonts).catch(() => {})]);
+    this.#interfaces.watch = picture;
+    this.watchDeck.setInterface(picture);
+    this.stage?.wake();
   }
 
   update(progress, state, stage) {
     this.stage = stage;
     const { camera } = stage;
     const { portrait, pointer } = state;
-    const enter = smoothstep(progress, 0, lerp(0.16, 0.1, portrait));
-    const send = smoothstep(progress, 0.22, 0.52);
-    const go = smoothstep(progress, 0.52, 0.66);
+    const enter = ease(progress, 0, lerp(0.16, 0.14, portrait));
+    const go = ease(progress, ...GO);
 
     const fov = 26;
     const tangent = Math.tan((fov / 2) * RADIANS);
@@ -112,7 +104,7 @@ export class WatchScene {
     // Height of the window at which the devices are centred. They rise into the picture from its lower edge;
     // on a tall window they first stand below the headline, then above the texts.
     const { top, bottom, headline } = stage.frames.watch ?? { top: 0, bottom: state.height, headline: 0 };
-    const tall = lerp(headline + state.height, top + bottom, smoothstep(progress, 0.12, 0.2)) / 2 / state.height;
+    const tall = lerp(headline + state.height, top + bottom, ease(progress, 0.13, 0.2)) / 2 / state.height;
     const centre = lerp(0.545, tall, portrait) + lerp(0.8, 0, enter);
     camera.setViewOffset(state.width, state.height, 0, (0.5 - centre) * state.height, state.width, state.height);
     const half = tangent * distance * state.aspect;
@@ -122,48 +114,17 @@ export class WatchScene {
     this.phone.position.set(lerp(phoneX, phoneX - lerp(0.9, 0.5, portrait), go), -go * 0.25, go * -2.6);
     this.phone.rotation.set(0, 0.42 + pointer.x * 0.08 - go * 0.9, 0);
     this.phone.scale.setScalar(lerp(1.24, 1.12, portrait));
-    const phone = this.phone.material.uniforms;
-    phone.uPresence.value = 1 - smoothstep(progress, 0.55, 0.68);
-    phone.uPower.value = smoothstep(progress, 0.06, 0.16) * (1 - go);
-    phone.uFirst.value = phone.uSecond.value = this.#screens[state.finish > 0.5 ? 'silver' : 'black'] ?? Object.values(this.#screens)[0] ?? null;
-    this.phone.visible = phone.uPresence.value > 0.004;
-
     const rest = lerp(half * 0.66, 0.345, portrait);
     const front = lerp(half * 0.3, 0, portrait);
-    const arrive = smoothstep(progress, 0.02, 0.22);
+    const arrive = ease(progress, 0.02, 0.18);
     // The watch stands on its band, as in a shop window, until it comes to the front.
     this.watch.position.set(lerp(rest, front, go), lerp(0.14, 0, portrait) - go * lerp(0.1, 0, portrait), lerp(-0.6, 0.2, arrive) + go * 0.7);
     this.watch.rotation.set(-0.12 + pointer.y * -0.05, -0.5 + go * 0.3 + pointer.x * 0.14 + Math.sin(progress * 14) * 0.05, 0.02);
     this.watch.scale.setScalar(lerp(lerp(0.76, 0.6, portrait), lerp(1.16, 0.92, portrait), go));
 
-    // Its display: receiving, then the covers that the bezel turns, step by step.
-    const face = this.face.material.uniforms;
-    const count = this.#steps.length;
-    const turn = smoothstep(progress, 0.58, 0.8) * Math.max(0, count - 2);
-    const index = send < 0.98 || count < 2 ? 0 : 1 + Math.min(Math.floor(turn), count - 2);
-    face.uFirst.value = this.#steps[index] ?? null;
-    face.uSecond.value = this.#steps[Math.min(index + 1, count - 1)] ?? null;
-    face.uMix.value = index === 0 ? 0 : smoothstep(turn % 1, 0.25, 0.75) * (index < count - 1 ? 1 : 0);
-    face.uPower.value = count ? smoothstep(progress, 0.14, 0.24) : 0;
-    face.uRing.value = send * (1 - smoothstep(progress, 0.54, 0.6));
-    this.crown.rotation.x = turn * 1.4;
-
-    // Covers on their way: from the middle of the CoverDeck on the screen, over an arc, into the glass.
-    this.#flying.forEach((mesh, i) => {
-      const t = clamp((progress - 0.2 - i * 0.045) / 0.16, 0, 1);
-      const texture = this.covers[i]?.value ?? null;
-      mesh.visible = t > 0 && t < 1 && texture !== null;
-      if (!mesh.visible) return;
-      const s = t * t * (3 - 2 * t);
-      const { uniforms } = mesh.material;
-      uniforms.uCover.value = texture;
-      uniforms.uReady.value = 1;
-      const from = this.phone.position;
-      const to = this.watch.position;
-      mesh.position.set(lerp(from.x, to.x, s), lerp(from.y + 0.03, to.y, s) + Math.sin(s * Math.PI) * lerp(0.5, 0.42, portrait), lerp(from.z + 0.08, to.z + 0.16, s) + Math.sin(s * Math.PI) * 0.7);
-      mesh.rotation.set(Math.sin(s * Math.PI) * -0.35, lerp(0.42, -0.5, s) + Math.sin(s * Math.PI * 2) * 0.55, Math.sin(s * Math.PI) * 0.16);
-      mesh.scale.setScalar(lerp(0.36, 0.2, s) * smoothstep(t, 0, 0.14) * (1 - smoothstep(t, 0.9, 1) * 0.8));
-    });
+    this.#showPhone(progress, state, stage, enter, go);
+    this.#showWatch(progress, stage, enter);
+    this.#fly(progress, portrait);
 
     shared.uFloorY.value = lerp(lerp(-0.624, -0.6, portrait), -1.4, go);
     shared.uMirrorReach.value = 0.7;
@@ -174,5 +135,90 @@ export class WatchScene {
     shared.uPool.value.set(shared.uSpot.value.x, shared.uHorizon.value, lerp(0.42, 0.8, portrait), 0.3);
     shared.uShade.value = lerp(0, 0.35, go) * (1 - state.finish);
     return false;
+  }
+
+  #showPhone(progress, state, stage, enter, go) {
+    const { uniforms } = this.phone.material;
+    uniforms.uPresence.value = ease(enter, 0.1, 0.7) * (1 - ease(go, 0.25, 0.95));
+    uniforms.uPower.value = ease(progress, 0.05, 0.14) * (1 - go);
+    this.phone.visible = uniforms.uPresence.value > 0.004;
+    if (!this.phone.visible) return;
+    // As soon as a cover has lifted off, the deck turns to the next album.
+    let position = this.first;
+    for (let i = 0; i < COUNT - 1; i++) position += ease(progress, leaves(i) + 0.02, leaves(i + 1) - 0.004);
+    const finish = this.#interfaces.silver && this.#interfaces.black ? state.finish : Number(Boolean(this.#interfaces.silver));
+    this.phoneDeck.draw(stage.renderer, { position, finish });
+  }
+
+  #showWatch(progress, stage, enter) {
+    const presence = ease(enter, 0.1, 0.7);
+    this.model.setPresence(presence);
+    this.face.uniforms.uPresence.value = presence;
+    this.face.uniforms.uPower.value = this.#interfaces.watch ? ease(progress, 0.1, 0.17) : 0;
+
+    // Before a cover lands, the deck moves on and leaves the place in the middle free for it.
+    let position = 0;
+    for (let i = 1; i < COUNT; i++) position += ease(progress, lands(i) - 0.05, lands(i) - 0.012);
+    const turned = ease(progress, ...TURN) * (COUNT - 1);
+    position -= turned;
+    if (this.model.bezel) this.model.bezel.rotation.z = turned * CLICK;
+
+    const waiting = this.travellers.reduce((sum, { tracks }, i) => sum + tracks * (1 - clamp((progress - leaves(i)) / FLIGHT, 0, 1)), 0);
+    const files = Math.ceil(waiting - 1e-6);
+    const receiving = files > 0 && files < this.files;
+    const { time, one, other } = this.texts;
+    this.watchDeck.say(receiving ? `${(files === 1 ? one : other).replace('{n}', files)} · ${time}` : time);
+    this.watchDeck.draw(stage.renderer, {
+      position,
+      there: (i) => Number(progress >= lands(i)),
+      mirrored: (i) => ease(progress, lands(i) - 0.022, lands(i)), // it already lies below a cover that comes down
+      titled: (i) => ease(progress, lands(i) - 0.002, lands(i) + 0.012),
+    });
+  }
+
+  /** Where the front cover of a display lies in the room: its centre, its turn, and its edge. */
+  #berth(device, { height, cover }, { width, z }) {
+    device.updateWorldMatrix(true, false);
+    const quaternion = device.getWorldQuaternion(new Quaternion());
+    return {
+      quaternion,
+      position: new Vector3(0, (height / 2 - cover.centre) * width, z).applyMatrix4(device.matrixWorld),
+      normal: new Vector3(0, 0, 1).applyQuaternion(quaternion),
+      edge: cover.edge * width * device.scale.x,
+    };
+  }
+
+  #fly(progress, portrait) {
+    const from = this.#berth(this.phone, layouts.phone, PHONE.screen);
+    const to = this.#berth(this.watch, layouts.watch, WATCH_GLASS);
+    const up = new Vector3(0, 1, 0);
+    // Straight off one glass, over an arc, straight onto the other.
+    const lift = from.position.clone().addScaledVector(from.normal, 0.75).addScaledVector(up, lerp(0.42, 0.34, portrait));
+    const drop = to.position.clone().addScaledVector(to.normal, 0.85).addScaledVector(up, lerp(0.3, 0.24, portrait));
+
+    this.#flying.forEach((mesh, i) => {
+      const t = (progress - leaves(i)) / FLIGHT;
+      mesh.visible = t > 0 && t < 1 && mesh.material.uniforms.uCover.value !== null;
+      if (!mesh.visible) return;
+      const s = t * t * (3 - 2 * t);
+      const r = 1 - s;
+      // On the glass it is a flat picture, in the air a record case.
+      const solid = smoothstep(s, 0, 0.1) * (1 - smoothstep(s, 0.9, 1));
+      const depth = lerp(0.002, 0.05, solid);
+      const edge = lerp(from.edge, to.edge, s);
+      const normal = from.normal.clone().lerp(to.normal, s).normalize();
+      mesh.position.copy(from.position).multiplyScalar(r * r * r)
+        .addScaledVector(lift, 3 * r * r * s).addScaledVector(drop, 3 * r * s * s).addScaledVector(to.position, s * s * s)
+        .addScaledVector(normal, (depth / 2) * edge + 0.001);
+      mesh.quaternion.slerpQuaternions(from.quaternion, to.quaternion, s);
+      mesh.rotateX(Math.sin(s * Math.PI) * -0.3);
+      mesh.rotateZ(Math.sin(s * Math.PI * 2) * 0.09);
+      mesh.scale.setScalar(edge);
+      const { uniforms } = mesh.material;
+      uniforms.uSize.value.z = depth;
+      uniforms.uBevel.value = Math.min(0.008, depth * 0.4);
+      uniforms.uRadius.value = lerp(lerp(layouts.phone.cover.corner, layouts.watch.cover.corner, s), CASE_RADIUS, solid);
+      uniforms.uGloss.value = solid;
+    });
   }
 }

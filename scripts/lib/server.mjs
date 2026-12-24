@@ -41,6 +41,7 @@ export async function writeLicenses() {
     ['PHPMailer', 'vendor/phpmailer/phpmailer/LICENSE'],
     ['Archivo (font, subset)', 'src/fonts/licenses/Archivo-OFL.txt'],
     ['DSEG (font)', 'src/fonts/licenses/DSEG-OFL.txt'],
+    ['Roboto (font, subset)', 'src/fonts/licenses/Roboto-OFL.txt'],
   ];
   const texts = await Promise.all(parts.map(async ([name, file]) => `${name}\n${'='.repeat(name.length)}\n\n${(await fs.readFile(path.join(root, file), 'utf8')).trim()}\n`));
   await write('licenses.txt', `Open-source software and fonts on this website\n\nGSAP is used under the GSAP Standard License: https://gsap.com/standard-license/\n\n${pictures}\n\n\n${texts.join('\n\n')}`);

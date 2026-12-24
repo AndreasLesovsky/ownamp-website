@@ -12,11 +12,10 @@
       </li>
       {% endfor %}
     </ol>
-    {% set steps = [] %}
-    {% for i in range(0, 8) %}{% set steps = (steps.push(image('watch/deck-step-' + i + '-en').textures), steps) %}{% endfor %}
     <figure class="watch-still" data-watch="{{ {
-      phone: { black: image('screens/nano-dark-deck-' + lang).textures[720], silver: image('screens/nano-light-deck-' + lang).textures[720] },
-      watch: { receiving: image('watch/receiving-' + lang).textures, player: image('watch/player-' + lang).textures, steps: steps }
+      pictures: { phone: { black: image('screens/nano-dark-deck-' + lang).textures[720], silver: image('screens/nano-light-deck-' + lang).textures[720] }, watch: image('watch/interface').textures[900] },
+      fonts: { '400': assets['roboto-400.woff2'], '500': assets['roboto-500.woff2'] },
+      texts: t.app.watch
     } | dump }}">{{ ui.picture('watch/deck-' + lang, t.home.watch.alt, '240px') }}</figure>
     <footer class="watch-foot">
       <p>{{ t.home.watch.note }}</p>
