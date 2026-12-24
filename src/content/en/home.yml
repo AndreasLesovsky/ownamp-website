@@ -45,7 +45,7 @@ themes:
     nano: { name: Nano, text: "Silver controls, light type, covers that float above their reflection. The quiet one, and the default.", alt: "Now Playing in the Nano theme: a large cover, thin type and silver transport buttons" }
     retro: { name: Retro 2000, text: "Charcoal metal, a green LCD, segment digits. The desktop players of the turn of the millennium, rethought for touch.", alt: "Now Playing in the Retro 2000 theme: a green LCD with segment digits and a level meter" }
     hifi: { name: Hi-Fi, text: "Polished chrome, engraved lettering, amber displays. The front panel of a big amplifier.", alt: "Now Playing in the Hi-Fi theme: chrome keys and an amber display with the preamp's gain" }
-    ambient: { name: Ambient, text: "No frame, no ornament. The cover that is playing sets the colours.", alt: "Now Playing in the Ambient theme: colours taken from the album cover" }
+    ambient: { name: Ambient, text: "No frame, no ornament. The cover that is playing sets the colors.", alt: "Now Playing in the Ambient theme: colors taken from the album cover" }
 
 sound:
   title: Loud, but never too loud
@@ -91,7 +91,7 @@ visualizer:
   presets:
     - { id: neon-horizon, name: Neon Horizon, alt: "A striped sun over glowing mountains and a violet grid that runs to the horizon" }
     - { id: aurora, name: Aurora, alt: "Green northern lights over dark hills" }
-    - { id: fractal-bloom, name: Fractal Bloom, alt: "A flower of blue and violet petals that grows from a bright centre" }
+    - { id: fractal-bloom, name: Fractal Bloom, alt: "A flower of blue and violet petals that grows from a bright center" }
     - { id: pulse-city, name: Pulse City, alt: "A skyline at night, its towers as high as the frequencies, mirrored in water" }
     - { id: ocean-at-sunset, name: Ocean at Sunset, alt: "A low sun over a glittering sea" }
 
@@ -113,8 +113,8 @@ everyday:
     gapless: { title: Gapless, text: "Live albums and mixes run through, without a pause between the tracks of an album." }
     formats: { title: The formats you have, text: "MP3, FLAC, WAV, AAC and M4A, Ogg Vorbis and Opus, high-resolution files included." }
     car: { title: Android Auto, text: "Albums, artists and playlists in the car, with covers and search." }
-    search: { title: Search by voice, text: "One search over everything. Speech is recognised on the device, never in a cloud." }
-    lists: { title: Playlists that write themselves, text: "Favourites, recently added, recently played, most played, next to your own lists." }
+    search: { title: Search by voice, text: "One search over everything. Speech is recognized on the device, never in a cloud." }
+    lists: { title: Playlists that write themselves, text: "Favorites, recently added, recently played, most played, next to your own lists." }
     statistics: { title: Statistics for you alone, text: "Play time, plays, how much of your library you have really heard. It stays on the phone." }
     tags: { title: Fix a tag, text: "Correct title, artist and album right in the file, with a backup until it is written." }
     timer: { title: Sleep timer, text: "Stops the music after the time you set." }
@@ -142,7 +142,7 @@ specs:
     - { name: Preamp, value: "Original, Manual, Auto-Maximum up to −1 dBTP, at most +12 dB" }
     - { name: Equalizer, value: "10 bands, 31 Hz to 16 kHz, ±12 dB in steps of 0.5 dB, 17 presets" }
     - { name: True Peak, value: "16-times oversampling after ITU-R BS.1770" }
-    - { name: Visualizer, value: "31 presets, up to 120 pictures a second, import of .milk presets" }
+    - { name: Visualizer, value: "31 presets, up to 120 frames per second, import of .milk presets" }
     - { name: Themes, value: "Nano, Retro 2000, Hi-Fi, Ambient, each in light and dark" }
     - { name: Widgets, value: "Compact, medium and full page" }
     - { name: Watch, value: "Plays on its own over Bluetooth headphones; about 10 MB a minute from the phone" }
@@ -158,7 +158,7 @@ guides:
 faq:
   title: Questions and answers
   items:
-    - { q: Does OwnAmp stream music?, a: "No. It plays the audio files that are stored on your phone or watch. There is no catalogue, no account and no download of songs." }
+    - { q: Does OwnAmp stream music?, a: "No. It plays the audio files that are stored on your phone or watch. There is no catalog, no account and no download of songs." }
     - { q: Which devices does it run on?, a: "Phones with Android 13 or later. The watch app needs Wear OS 5.1 or later and is built for round displays." }
     - { q: Does the watch app work without the phone?, a: "Yes. Once the music is on the watch, it plays on its own through Bluetooth headphones. The phone is only needed to send new music." }
     - { q: "Is music changed or converted, on the phone or for the watch?", a: "No. Files are played and transferred as they are. The only edit OwnAmp can make is the one you ask for: title, artist and album in the tag editor." }
