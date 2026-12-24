@@ -1,0 +1,40 @@
+<section class="sound" id="sound" aria-labelledby="sound-title">
+  <div class="container">
+    <header class="sound-head">
+      <h2 class="section-title" id="sound-title">{{ t.home.sound.title }}</h2>
+      <p class="section-lead">{{ t.home.sound.lead }}</p>
+      <p>{{ t.home.sound.original }}</p>
+    </header>
+    <form class="faceplate equalizer" data-equalizer data-demo="{{ assets['demo.m4a'] }}" data-none="{{ t.home.sound.unchanged }}" data-gain="{{ t.home.sound.gain }}">
+      <h3 class="visually-hidden">{{ t.home.sound.try }}</h3>
+      <div class="glass eq-display">
+        <svg class="eq-curve" viewBox="0 0 1000 240" preserveAspectRatio="none" role="img" aria-label="{{ t.home.sound.curve }}"><path class="eq-grid" d="M0 120H1000"/><path class="eq-fill" data-eq-fill/><path class="eq-line" data-eq-line/></svg>
+        <canvas class="eq-spectrum" width="1000" height="240" aria-hidden="true" data-eq-spectrum></canvas>
+        <p class="eq-readout"><output class="glass-digits" data-eq-digits>AUTO</output><output data-eq-gain>{{ t.home.sound.idle }}</output></p>
+      </div>
+      <div class="eq-controls">
+        <button class="key" type="button" data-demo data-label-play="{{ t.home.sound.play }}" data-label-pause="{{ t.home.sound.pause }}">{{ ui.icon('play') }}<span>{{ t.home.sound.play }}</span></button>
+        <label class="eq-power"><input class="toggle" type="checkbox" role="switch" name="power" checked>{{ t.home.sound.power }}</label>
+        <label class="eq-preset">{{ t.home.sound.preset }}
+          <select class="form-control" name="preset">
+            {% for id, name in t.home.sound.presets %}
+            <option value="{{ id }}"{% if id == 'rock' %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+            <option value="custom" hidden>{{ t.home.sound.custom }}</option>
+          </select>
+        </label>
+        <button class="btn-text" type="reset">{{ ui.icon('rotate-ccw') }}{{ t.home.sound.reset }}</button>
+      </div>
+      <div class="eq-bands">
+        {% for band in ['31', '63', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'] %}
+        <p class="fader">
+          <output class="fader-value" for="band-{{ band }}">0</output>
+          <input class="fader-input" id="band-{{ band }}" type="range" min="-12" max="12" step="0.5" value="0" name="band">
+          <label class="fader-name" for="band-{{ band }}">{{ band }}<span class="visually-hidden">Hz</span></label>
+        </p>
+        {% endfor %}
+      </div>
+      <p class="eq-note">{{ t.home.sound.note }}</p>
+    </form>
+  </div>
+</section>
