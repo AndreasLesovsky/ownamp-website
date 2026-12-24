@@ -15,6 +15,16 @@ Every language has a folder in `src/content/`. The files in it have the same key
 
 `src/content/albums.json` holds the invented albums that the CoverDeck, the screenshots and the 3D stage show. No real covers, artists or labels.
 
+## Tone
+
+| Where | How |
+| --- | --- |
+| Landing page, guides | In German the reader is "du". The maker of OwnAmp speaks as "ich" and "I", modestly |
+| Legal pages | Impersonal: no "du" and no "ich" in German, no "I" and no "my" in English. The GDPR's own terms (controller, "betroffene Personen") and "the developer" take their place |
+| Everywhere | Never that OwnAmp is developed by one person alone. That sounds like boasting |
+
+A test in `tests/site.test.mjs` checks the last two.
+
 ## A guide
 
 The file name is the id and the same in every language. The front matter:

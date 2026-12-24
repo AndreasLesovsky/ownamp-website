@@ -195,5 +195,5 @@
   .guide-group-title, .guide-related h2 { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); font-stretch: 92%; font-weight: 640; letter-spacing: -.02em; }
   .guide-related { margin-top: var(--amp-space); }
 
-  .legal { max-width: 46rem; .address { font-style: normal; } }
+  .legal { max-width: 46rem; .address { font-style: normal; } .domain { white-space: nowrap; } }
 }

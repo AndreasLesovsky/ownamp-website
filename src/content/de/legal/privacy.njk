@@ -3,114 +3,115 @@
 {# A mailbox at Google is one more recipient, with a link to the USA. With an address at the site's own host these passages change by themselves. #}
 {% set mailboxAtGoogle = '@gmail.com' in legal.email %}
 <p>Stand: <time datetime="{{ legal.updated }}">{{ legal.updated | longdate(lang) }}</time></p>
-<p>Diese Erklärung gilt für die Website own-amp.app. Für die App gibt es eine <a href="{{ url('app-privacy') }}">eigene Datenschutzerklärung</a>.</p>
+<p>Diese Erklärung gilt für die Website <span class="domain">own-amp.app</span>. Für die App gibt es eine <a href="{{ url('app-privacy') }}">eigene Datenschutzerklärung</a>.</p>
 
 <h2>Kurz gesagt</h2>
 <ul>
   <li>Diese Website setzt keine Cookies, verfolgt keine Besucher und zeigt keine Werbung anderer Anbieter.</li>
-  <li>Alle Dateien kommen vom eigenen Server. Andere Anbieter erfahren erst von deinem Besuch, wenn du einen Link zu ihnen anklickst.</li>
+  <li>Alle Dateien kommen vom eigenen Server. Andere Anbieter erfahren erst dann von einem Besuch, wenn ein Link zu ihnen angeklickt wird.</li>
   <li>Der Server führt ein Protokoll mit gekürzter IP-Adresse und löscht es nach {{ legal.logDays }}&nbsp;Tagen.</li>
-  <li>Wenn du mir schreibst oder beim Betatest mitmachst, verwende ich deine Angaben nur dafür.</li>
+  <li>Angaben aus Nachrichten werden nur für die jeweilige Anfrage verwendet, Angaben für den Betatest nur für den Test.</li>
 </ul>
 
-<h2>1. Wer verantwortlich ist</h2>
+<h2>1. Verantwortlicher</h2>
+<p>Verantwortlicher im Sinn der Datenschutz-Grundverordnung (DSGVO) ist:</p>
 <address class="address">
   {{ legal.name }}<br>
   {{ legal.street }}<br>
   {{ legal.city }}, {{ legal.country[lang] }}<br>
   E-Mail: <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>
 </address>
-<p>Ich betreibe diese Website allein und bin der Verantwortliche im Sinn der Datenschutz-Grundverordnung (DSGVO). Bei Fragen zum Datenschutz schreib mir bitte an diese Adresse.</p>
+<p>Fragen zum Datenschutz können an diese E-Mail-Adresse gerichtet werden.</p>
 
-<h2>2. Wenn du die Website aufrufst</h2>
-<p>Dein Browser schickt bei jedem Aufruf deine IP-Adresse und einige technische Angaben an den Server. Ohne sie kann der Server dir die Seite nicht liefern. Im Protokoll des Servers stehen danach:</p>
+<h2>2. Aufruf der Website</h2>
+<p>Der Browser schickt bei jedem Aufruf die IP-Adresse und einige technische Angaben an den Server. Ohne sie kann der Server die Seite nicht ausliefern. Im Protokoll des Servers stehen danach:</p>
 <ul>
   <li>Datum und Uhrzeit,</li>
   <li>die aufgerufene Adresse, das Ergebnis (Statuscode) und die Datenmenge,</li>
-  <li>die zuvor besuchte Seite und die Kennung deines Browsers, falls dein Browser sie mitschickt,</li>
-  <li>deine IP-Adresse in gekürzter Form. Bei IPv4 wird die letzte Zahl durch einen Zufallswert ersetzt, bei IPv6 werden die letzten 88 von 128&nbsp;Bit unkenntlich gemacht.</li>
+  <li>die zuvor besuchte Seite und die Kennung des Browsers, falls der Browser sie mitschickt,</li>
+  <li>die IP-Adresse in gekürzter Form. Bei IPv4 wird die letzte Zahl durch einen Zufallswert ersetzt, bei IPv6 werden die letzten 88 von 128&nbsp;Bit unkenntlich gemacht.</li>
 </ul>
 <dl>
   <dt>Zweck</dt>
   <dd>Die Website ausliefern, Fehler finden und Angriffe erkennen.</dd>
   <dt>Rechtsgrundlage</dt>
-  <dd>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Mein berechtigtes Interesse ist eine sichere und funktionierende Website.</dd>
+  <dd>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Das berechtigte Interesse ist eine sichere und funktionierende Website.</dd>
   <dt>Empfänger</dt>
-  <dd>{{ legal.host }}, Deutschland. Hetzner betreibt den Server als mein Auftragsverarbeiter (Art.&nbsp;28 DSGVO). Der Server steht in Nürnberg, und die Daten bleiben in der EU.</dd>
+  <dd>{{ legal.host }}, Deutschland. Hetzner betreibt den Server als Auftragsverarbeiter (Art.&nbsp;28 DSGVO). Der Server steht in Nürnberg, und die Daten bleiben in der EU.</dd>
   <dt>Speicherdauer</dt>
   <dd>Das Protokoll wird nach {{ legal.logDays }}&nbsp;Tagen gelöscht. Soweit Hetzner Protokolle mit vollständiger IP-Adresse führt, löscht Hetzner sie nach 7&nbsp;Tagen.</dd>
 </dl>
 
 <h2>3. Keine Cookies, kein Tracking</h2>
 <p>Diese Website setzt keine Cookies. Sie enthält keine Analysedienste, keine Werbung anderer Anbieter und keine Schriften, Karten oder Videos von anderen Servern. Deshalb gibt es auch kein Cookie-Banner.</p>
-<p>Eine einzige Einstellung kann in deinem Browser gespeichert werden, und das bestimmst du selbst: Wenn du zwischen hell und dunkel umschaltest, merkt sich dein Browser deine Wahl. Gespeichert wird nur der gewählte Wert, hell oder dunkel, keine Kennung. Er bleibt in deinem Browser, bis du „{{ t.site.finish.auto }}“ wählst oder die Websitedaten im Browser löschst. An mich wird er nicht geschickt. Eine Einwilligung ist dafür nicht nötig, weil du die Funktion selbst eingeschaltet hast (§&nbsp;165 Abs.&nbsp;3 Telekommunikationsgesetz 2021).</p>
+<p>Eine einzige Einstellung kann im Browser gespeichert werden: Wird zwischen Hell und Dunkel umgeschaltet, merkt sich der Browser diese Wahl. Gespeichert wird nur der gewählte Wert, hell oder dunkel, keine Kennung. Er bleibt im Browser, bis „{{ t.site.finish.auto }}“ gewählt wird oder die Websitedaten im Browser gelöscht werden. An den Server wird er nicht geschickt. Eine Einwilligung ist dafür nicht nötig: Die Einstellung wird ausdrücklich gewählt, und ohne das Speichern könnte der Browser sie sich nicht merken (§&nbsp;165 Abs.&nbsp;3 Telekommunikationsgesetz 2021).</p>
 
-<h2 id="contact">4. Wenn du mir schreibst</h2>
-<p>Über das <a href="{{ url('home#contact') }}">Kontaktformular</a> bekomme ich den Betreff, deine E-Mail-Adresse, deine Nachricht, den Zeitpunkt und die Sprache der Seite, dazu deinen Namen, wenn du ihn angibst. Was beim Betatest dazukommt, steht unter <a href="#beta-test">Punkt&nbsp;5</a>. Wenn du mir direkt eine E-Mail schickst, gilt für sie dasselbe.</p>
-<p>Zum Schutz vor Spam trägt das Formular einen signierten Zeitstempel, und der Server speichert dabei nichts über dich.</p>
+<h2 id="contact">4. Nachrichten und Anfragen</h2>
+<p>Über das <a href="{{ url('home#contact') }}">Kontaktformular</a> werden der Betreff, die E-Mail-Adresse, die Nachricht, der Zeitpunkt und die Sprache der Seite übermittelt, dazu der Name, wenn er angegeben wird. Was beim Betatest dazukommt, steht unter <a href="#beta-test">Punkt&nbsp;5</a>. Für direkt gesendete E-Mails gilt dasselbe.</p>
+<p>Zum Schutz vor Spam trägt das Formular einen signierten Zeitstempel. Der Server speichert dabei nichts über die Person, die es ausfüllt.</p>
 <dl>
   <dt>Zweck</dt>
-  <dd>Deine Anfrage beantworten.</dd>
+  <dd>Die Anfrage beantworten.</dd>
   <dt>Rechtsgrundlage</dt>
-  <dd>Geht es um den Kauf, die Verwendung oder den Test der App, ist es Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Vertrag oder Schritte davor). Sonst ist es Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Mein berechtigtes Interesse ist, Anfragen zu beantworten.</dd>
+  <dd>Geht es um den Kauf, die Verwendung oder den Test der App, ist es Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Vertrag oder Schritte davor). Sonst ist es Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Das berechtigte Interesse ist, Anfragen zu beantworten.</dd>
   <dt>Empfänger</dt>
   {% if mailboxAtGoogle %}
-  <dd>Das Formular schickt deine Nachricht verschlüsselt als E-Mail an mein Postfach. Auf dieser Website wird sie nicht gespeichert. Den Versand übernimmt Hetzner (Anschrift wie oben) und protokolliert ihn für höchstens sieben Tage. Mein Postfach liegt bei Google: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google ist für seine Verarbeitung selbst verantwortlich, siehe die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>, und kann Daten auch in den USA verarbeiten. Dafür gilt, was unter <a href="#beta-test">Punkt&nbsp;5</a> über die USA steht.</dd>
+  <dd>Das Formular schickt die Nachricht verschlüsselt als E-Mail an das Postfach des Verantwortlichen. Auf dieser Website wird sie nicht gespeichert. Den Versand übernimmt Hetzner (Anschrift wie oben) und protokolliert ihn für höchstens sieben Tage. Das Postfach liegt bei Google: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google ist für seine Verarbeitung selbst verantwortlich, siehe die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>, und kann Daten auch in den USA verarbeiten. Dafür gilt, was unter <a href="#beta-test">Punkt&nbsp;5</a> über die USA steht.</dd>
   {% else %}
-  <dd>Das Formular schickt deine Nachricht verschlüsselt als E-Mail an mein Postfach bei Hetzner (Anschrift wie oben). Auf dieser Website wird sie nicht gespeichert. Versand und Empfang von E-Mails protokolliert Hetzner für höchstens sieben Tage.</dd>
+  <dd>Das Formular schickt die Nachricht verschlüsselt als E-Mail an das Postfach des Verantwortlichen bei Hetzner (Anschrift wie oben). Auf dieser Website wird sie nicht gespeichert. Versand und Empfang von E-Mails protokolliert Hetzner für höchstens sieben Tage.</dd>
   {% endif %}
   <dt>Speicherdauer</dt>
-  <dd>Ich lösche Anfragen spätestens sechs Monate nach der letzten Nachricht. Länger behalte ich sie nur, wenn das Gesetz es verlangt (steuerlich wichtige Unterlagen: sieben Jahre, §&nbsp;132 Bundesabgabenordnung) oder solange ich sie in einem Streitfall brauche.</dd>
+  <dd>Anfragen werden spätestens sechs Monate nach der letzten Nachricht gelöscht. Länger bleiben sie nur gespeichert, wenn das Gesetz es verlangt (steuerlich wichtige Unterlagen: sieben Jahre, §&nbsp;132 Bundesabgabenordnung) oder solange sie in einem Streitfall gebraucht werden.</dd>
   <dt>Freiwillig</dt>
-  <dd>Du musst mir nichts schicken. Ohne E-Mail-Adresse kann ich dir aber nicht antworten. Schick mir bitte keine Passwörter und keine Zahlungsdaten.</dd>
+  <dd>Es besteht keine Pflicht, Daten anzugeben. Ohne E-Mail-Adresse ist aber keine Antwort möglich. Passwörter und Zahlungsdaten gehören nicht in eine Nachricht.</dd>
 </dl>
 
-<h2 id="beta-test">5. Wenn du beim Betatest mitmachst</h2>
-<p>Ich teste die App über Google Play mit Freiwilligen. Wenn du mitmachen willst, brauche ich:</p>
+<h2 id="beta-test">5. Teilnahme am Betatest</h2>
+<p>Die App wird über Google Play mit Freiwilligen getestet. Für die Teilnahme sind nötig:</p>
 <ul>
-  <li>eine E-Mail-Adresse, unter der ich dich erreiche,</li>
-  <li>die E-Mail-Adresse des Google-Kontos, das du in Google Play verwendest, wenn es eine andere ist,</li>
-  <li>deine Rückmeldungen zur App.</li>
+  <li>eine E-Mail-Adresse für den Kontakt,</li>
+  <li>die E-Mail-Adresse des Google-Kontos, das in Google Play verwendet wird, falls sie davon abweicht,</li>
+  <li>Rückmeldungen zur App.</li>
 </ul>
-<p>Deinen Namen, deine Geräte und eine Nachricht kannst du dazuschreiben, musst es aber nicht.</p>
-<p>Von Google bekomme ich außerdem technische Angaben zur Testversion, zum Beispiel Gerätemodell, Android-Version und Abstürze, sowie Rückmeldungen, die du mir über Google Play schickst.</p>
+<p>Name, Geräte und eine Nachricht können freiwillig ergänzt werden.</p>
+<p>Von Google erhält der Verantwortliche außerdem technische Angaben zur Testversion, zum Beispiel Gerätemodell, Android-Version und Abstürze, sowie Rückmeldungen, die über Google Play geschickt werden.</p>
 <dl>
   <dt>Zweck</dt>
-  <dd>Dich für den Test freischalten, Fehler finden und Google das Ergebnis des Tests beschreiben, wenn Google danach fragt. In dieser Beschreibung nenne ich keine Namen.</dd>
+  <dd>Teilnehmer für den Test freischalten, Fehler finden und Google das Ergebnis des Tests beschreiben, wenn Google danach fragt. Diese Beschreibung enthält keine Namen.</dd>
   <dt>Rechtsgrundlage</dt>
-  <dd>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, deine Teilnahme am Test.</dd>
+  <dd>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, die Teilnahme am Test.</dd>
   <dt>Empfänger</dt>
-  <dd>Ich trage die Adresse deines Google-Kontos in die Testerliste bei Google Play ein. Empfänger ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google ist für seine Verarbeitung selbst verantwortlich, siehe die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>. Andere Tester sehen deine Adresse nicht.</dd>
+  <dd>Die Adresse des Google-Kontos wird in die Testerliste bei Google Play eingetragen. Empfänger ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google ist für seine Verarbeitung selbst verantwortlich, siehe die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>. Andere Tester sehen die Adresse nicht.</dd>
   <dt>USA</dt>
   <dd>Google kann Daten auch in den USA verarbeiten. Dafür gibt es einen Angemessenheitsbeschluss der EU-Kommission (EU-US Data Privacy Framework), und Google LLC ist danach zertifiziert. Zusätzlich verwendet Google Standardvertragsklauseln. Google beschreibt beides auf seiner <a href="https://policies.google.com/privacy/frameworks?hl=de">Seite über Datenübermittlungen</a>.</dd>
   <dt>Speicherdauer</dt>
-  <dd>Ich lösche deine Adressen, wenn du aussteigst, spätestens drei Monate nach dem Ende des Tests. Rückmeldungen behalte ich danach nur ohne deinen Namen und deine Adresse.</dd>
+  <dd>Die Adressen werden beim Ausstieg aus dem Test gelöscht, spätestens drei Monate nach dem Ende des Tests. Rückmeldungen bleiben danach nur ohne Namen und Adresse gespeichert.</dd>
   <dt>Freiwillig</dt>
-  <dd>Ohne die Adresse deines Google-Kontos kann ich dich nicht freischalten. Aussteigen kannst du jederzeit, bei Google Play oder mit einer E-Mail an mich. Mitmachen kannst du ab 18&nbsp;Jahren.</dd>
+  <dd>Die Teilnahme ist freiwillig, das Mindestalter beträgt 18&nbsp;Jahre. Ohne die Adresse des Google-Kontos ist keine Freischaltung möglich. Aussteigen kann man jederzeit, bei Google Play oder per E-Mail.</dd>
 </dl>
 
 <h2>6. Links zu anderen Websites</h2>
 <p>Links, zum Beispiel zu Google Play, führen zu anderen Anbietern. Dort gilt deren Datenschutzerklärung.</p>
 
-<h2>7. Was ich nicht mache</h2>
-<p>Ich gebe deine Daten nur an die Empfänger weiter, die hier stehen. {% if mailboxAtGoogle %}In Länder außerhalb der EU können sie nur über Google gelangen, wie unter <a href="#contact">Punkt&nbsp;4</a> und <a href="#beta-test">Punkt&nbsp;5</a> beschrieben.{% else %}In Länder außerhalb der EU können sie nur beim Betatest gelangen, wie unter <a href="#beta-test">Punkt&nbsp;5</a> beschrieben.{% endif %} Ich verkaufe keine Daten, verschicke keinen Newsletter, bilde keine Profile und treffe keine automatisierten Entscheidungen.</p>
+<h2>7. Weitergabe von Daten</h2>
+<p>Die Daten gehen nur an die Empfänger, die in dieser Erklärung genannt sind. {% if mailboxAtGoogle %}In Länder außerhalb der EU können sie nur über Google gelangen, wie unter <a href="#contact">Punkt&nbsp;4</a> und <a href="#beta-test">Punkt&nbsp;5</a> beschrieben.{% else %}In Länder außerhalb der EU können sie nur beim Betatest gelangen, wie unter <a href="#beta-test">Punkt&nbsp;5</a> beschrieben.{% endif %} Es werden keine Daten verkauft. Es gibt keinen Newsletter, keine Profile und keine automatisierten Entscheidungen.</p>
 
-<h2>8. Deine Rechte</h2>
-<p>Du kannst von mir verlangen:</p>
+<h2>8. Rechte der betroffenen Personen</h2>
+<p>Betroffene Personen haben ein Recht auf:</p>
 <ul>
-  <li>Auskunft über deine Daten (Art.&nbsp;15 DSGVO),</li>
+  <li>Auskunft über ihre Daten (Art.&nbsp;15 DSGVO),</li>
   <li>Berichtigung falscher Daten (Art.&nbsp;16),</li>
   <li>Löschung (Art.&nbsp;17),</li>
   <li>Einschränkung der Verarbeitung (Art.&nbsp;18),</li>
-  <li>Herausgabe deiner Daten in einem gängigen Format, wenn die Rechtsgrundlage ein Vertrag ist (Art.&nbsp;20).</li>
+  <li>Herausgabe ihrer Daten in einem gängigen Format, wenn die Rechtsgrundlage ein Vertrag ist (Art.&nbsp;20).</li>
 </ul>
-<p>Eine E-Mail genügt. Ich antworte innerhalb eines Monats.</p>
+<p>Eine E-Mail genügt. Die Antwort kommt innerhalb eines Monats.</p>
 
-<h2>9. Dein Recht auf Widerspruch</h2>
-<p><strong>Verarbeite ich Daten wegen eines berechtigten Interesses (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO), kannst du dem jederzeit widersprechen, aus Gründen, die sich aus deiner besonderen Situation ergeben (Art.&nbsp;21 DSGVO). Das betrifft das Serverprotokoll und allgemeine Anfragen. Eine E-Mail genügt.</strong></p>
+<h2>9. Recht auf Widerspruch</h2>
+<p><strong>Werden Daten wegen eines berechtigten Interesses verarbeitet (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO), können betroffene Personen dem jederzeit aus Gründen widersprechen, die sich aus ihrer besonderen Situation ergeben (Art.&nbsp;21 DSGVO). Das betrifft das Serverprotokoll und allgemeine Anfragen. Eine E-Mail genügt.</strong></p>
 
 <h2>10. Beschwerde bei der Behörde</h2>
-<p>Wenn du meinst, dass ich deine Daten nicht richtig behandle, kannst du dich bei der Österreichischen Datenschutzbehörde beschweren: Barichgasse 40-42, 1030 Wien, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://dsb.gv.at/">dsb.gv.at</a>. Lebst oder arbeitest du in einem anderen EU-Land, kannst du dich auch an die Behörde dort wenden.</p>
+<p>Wer der Meinung ist, dass die eigenen Daten nicht richtig verarbeitet werden, kann sich bei der Österreichischen Datenschutzbehörde beschweren: Barichgasse 40-42, 1030 Wien, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://dsb.gv.at/">dsb.gv.at</a>. Wer in einem anderen EU-Land lebt oder arbeitet, kann sich auch an die Behörde dort wenden.</p>
 
 <h2>11. Änderungen</h2>
-<p>Wenn sich an der Website etwas ändert, passe ich diese Erklärung an. Oben steht, von wann sie ist.</p>
+<p>Wenn sich an der Website etwas ändert, wird diese Erklärung angepasst. Oben steht, von wann sie ist.</p>

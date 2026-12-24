@@ -130,6 +130,23 @@ test('no unfinished text', () => {
   none(problems);
 });
 
+test('the legal pages are impersonal, and no page boasts of working alone', () => {
+  const persons = { de: /(?<!\p{L})(?:du|dich|dir|ich|mich|mir|[dm]ein(?:e[mnrs]?)?)(?!\p{L})/giu, en: /\b(?:I|[Mm]e|[Mm]y|[Mm]ine|[Mm]yself)\b/g };
+  const alone = /(?:entwickle|betreibe)[^.<]{0,40}\ballein\b|\b(?:develop|made|make|run)[^.<]{0,40}\b(?:on my own|by one developer|alone)\b/g;
+  const problems = [];
+  let legal = 0;
+  for (const { file, html } of pages) {
+    const words = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
+    for (const trace of words.match(alone) ?? []) problems.push(`${file}: ${trace}`);
+    const text = /<div class="legal">([\s\S]*?)<\/main>/.exec(words)?.[1].replace(/<[^>]+>/g, ' ');
+    if (!text) continue;
+    legal += 1;
+    for (const trace of text.match(persons[/<html lang="(\w+)"/.exec(html)[1]]) ?? []) problems.push(`${file}: "${trace}"`);
+  }
+  assert.equal(legal, 3 * site.languages.length);
+  none(problems);
+});
+
 test('the markup is valid', async () => {
   const validator = new HtmlValidate({
     extends: ['html-validate:standard'],
