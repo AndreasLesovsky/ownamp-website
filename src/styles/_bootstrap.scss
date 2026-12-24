@@ -1,0 +1,86 @@
+// Bootstrap 6: only the parts this website uses, with its colours written into Bootstrap's own maps.
+// light-dark() pairs carry both finishes: light is the silver one, dark the black one.
+@forward 'bootstrap/scss/config' with (
+  $enable-cssgrid: false,
+  $enable-smooth-scroll: false,
+  $radius: .5rem,
+  $breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 1200px, xl: 1360px),
+  $container-max-widths: (sm: null, md: null, lg: null, xl: 1600px, 2xl: null),
+  $gutters: (0: 0, 5: 1rem, 7: 1.5rem, 9: 2rem),
+  $utilities: (
+    'space-x': null, 'space-y': null, 'divide-x': null, 'divide-y': null, 'float': null, 'animation': null,
+    'shadow-color': null, 'shadow-opacity': null, 'border-color-subtle': null, 'border-opacity': null,
+    'fg-emphasis': null, 'fg-opacity': null, 'bg-opacity': null, 'bg-color-muted': null, 'link-opacity': null,
+    'underline-color': null, 'underline-opacity': null, 'underline-thickness': null,
+    'rounded-top': null, 'rounded-end': null, 'rounded-bottom': null, 'rounded-start': null
+  )
+);
+@forward 'bootstrap/scss/colors';
+@forward 'bootstrap/scss/theme' with (
+  $theme-bgs: (
+    'body': light-dark(#e4e6e9, #050506),
+    '1': light-dark(#eef0f2, #0c0d0f),
+    '2': light-dark(#f6f7f8, #131417),
+    '3': light-dark(#d4d7db, #1c1e22),
+    '4': light-dark(#c3c7cc, #282b30)
+  ),
+  $theme-fgs: (
+    'body': light-dark(#101114, #f1f2f4),
+    '1': light-dark(#1d1f23, #dfe1e5),
+    '2': light-dark(#33373d, #b9bdc4),
+    '3': light-dark(#4b5058, #9499a1),
+    '4': light-dark(#6a6f78, #6d727a)
+  ),
+  $theme-colors: (
+    'primary': (
+      'base': light-dark(#101114, #e6e8eb),
+      'fg': light-dark(#101114, #f1f2f4),
+      'fg-emphasis': light-dark(#000000, #ffffff),
+      'bg': light-dark(#101114, #e6e8eb),
+      'bg-subtle': light-dark(#eef0f2, #131417),
+      'bg-muted': light-dark(#d4d7db, #1c1e22),
+      'border': light-dark(#6a6f78, #6d727a),
+      'focus-ring': light-dark(#101114, #ffb629),
+      'contrast': light-dark(#ffffff, #0b0c0e)
+    ),
+    'accent': null, 'info': null, 'inverse': null, 'warning': null
+  )
+);
+@forward 'bootstrap/scss/root' with (
+  $root-tokens: (
+    --body-font-family: "'Archivo', 'Archivo Fallback', system-ui, sans-serif",
+    --body-line-height: 1.6,
+    --link-color: var(--fg-body),
+    --link-hover-color: var(--fg-body),
+    --border-color: light-dark(#b3b7bd, #2a2d33),
+    --focus-ring-width: 2px,
+    --focus-ring-offset: 3px,
+    --transition-timing-overlay: var(--amp-ease)
+  )
+);
+@forward 'bootstrap/scss/content/reboot' with (
+  $type-tokens: (--heading-font-weight: 620, --heading-line-height: 1.1)
+);
+@forward 'bootstrap/scss/content/lists';
+@forward 'bootstrap/scss/content/images';
+@forward 'bootstrap/scss/content/tables';
+@forward 'bootstrap/scss/layout';
+@forward 'bootstrap/scss/forms/labels';
+@forward 'bootstrap/scss/forms/form-text';
+@forward 'bootstrap/scss/forms/form-control' with (
+  $form-control-tokens: (--control-border-color: light-dark(#737983, #666b74), --control-bg: light-dark(#fbfbfc, #0c0d0f))
+);
+@forward 'bootstrap/scss/forms/form-field';
+@forward 'bootstrap/scss/forms/validation' with ($validation-states: ('valid': null));
+@forward 'bootstrap/scss/buttons/button' with ($button-sizes: ('xs': null));
+@forward 'bootstrap/scss/buttons/close';
+@forward 'bootstrap/scss/accordion';
+@forward 'bootstrap/scss/breadcrumb';
+@forward 'bootstrap/scss/nav';
+@forward 'bootstrap/scss/navbar' with ($navbar-breakpoints: (xs: 0, lg: 1100px));
+@forward 'bootstrap/scss/drawer' with (
+  $drawer-tokens: (--drawer-inset: 0px, --drawer-width: "min(26rem, 100%)", --drawer-border-radius: 0),
+  $drawer-backdrop-tokens: (--drawer-backdrop-bg: #000, --drawer-backdrop-opacity: 60%, --drawer-backdrop-blur: 0px)
+);
+@forward 'bootstrap/scss/helpers';
+@forward 'bootstrap/scss/utilities/api';

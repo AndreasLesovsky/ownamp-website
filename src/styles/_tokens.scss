@@ -1,0 +1,80 @@
+// Design tokens of this website. All of them start with --amp-.
+//
+// Two independent switches change them:
+//   finish  data-bs-theme="light|dark" on <html>, or the system's setting: silver or black
+//   look    data-look="nano|retro|hifi|ambient" on <html>: the app's four themes, set by the knob
+//
+// Rule of the design: the look's colour only ever glows behind black glass or as a lamp in a dark ring.
+// That keeps its contrast the same in both finishes.
+
+:root {
+  // Type
+  --amp-display-stretch: 88%;
+  --amp-display-weight: 640;
+  --amp-display-tracking: -.045em;
+  --amp-digits: 'DSEG14', ui-monospace, monospace;
+
+  // Metal
+  --amp-key: linear-gradient(180deg,
+    light-dark(#3a3d43, #fff) 0, light-dark(#25272c, #dcdee1) 34%, light-dark(#1b1d21, #aeb1b6) 49%,
+    light-dark(#060607, #868a91) 51%, light-dark(#0f1012, #b9bcc1) 80%, light-dark(#17181b, #eceef0) 100%);
+  --amp-key-text: light-dark(#fff, #0b0c0e);
+  --amp-key-rim: light-dark(#00000055, #ffffff40);
+  --amp-plate: linear-gradient(180deg,
+    light-dark(#fbfbfc, #2a2c30) 0, light-dark(#e9ebed, #17181b) 46%, light-dark(#d9dcdf, #0d0e10) 52%, light-dark(#e6e8ea, #15161a) 100%);
+  --amp-plate-rim: light-dark(#a2a6ac, #34373d);
+  --amp-plate-light: light-dark(#fff, #ffffff26);
+  --amp-hairline: light-dark(#a9adb2, #24272d);
+  --amp-knob: conic-gradient(from 20deg, #fff, #9da1a7, #f6f7f8, #80858c, #fdfdfe, #979ba2, #fff, #a6aab0, #fff);
+
+  // Ground of the stage while no 3D is running
+  --amp-wall: light-dark(#eff0f2, #0b0c0f);
+  --amp-wall-low: light-dark(#dfe1e4, #060607);
+  --amp-floor: light-dark(#c3c6cb, #000);
+  --amp-floor-near: light-dark(#e2e4e7, #050506);
+  --amp-spot: light-dark(#fff, #2b2e35);
+
+  // Status
+  --amp-error: light-dark(#a3190f, #ff8a7a);
+
+  // Motion
+  --amp-ease: cubic-bezier(.22, 1, .36, 1);
+  --amp-ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+  // Layout
+  --amp-header: 3.75rem;
+  --amp-space: clamp(6rem, 13vw, 12rem);
+  --amp-edge: clamp(1.125rem, 2.75vw, 2.75rem);
+
+  @media (width >= 768px) and (height >= 500px) { --amp-header: 4.5rem; }
+
+  // Look: Hi-Fi
+  --amp-glow: #ffb629;
+  --amp-glow-soft: #d1962a;
+  --amp-glass: #0b0803;
+  --amp-glass-high: #1a1308;
+}
+
+[data-look='nano'] {
+  --amp-glow: #e8ecf1;
+  --amp-glow-soft: #a5abb4;
+  --amp-glass: #08090a;
+  --amp-glass-high: #15171a;
+  --amp-digits: 'Archivo', system-ui, sans-serif;
+}
+
+[data-look='retro'] {
+  --amp-glow: #3dff7c;
+  --amp-glow-soft: #2fc163;
+  --amp-glass: #050d07;
+  --amp-glass-high: #0e2616;
+}
+
+// Ambient takes its colours from the cover in front; the script writes --amp-cover.
+[data-look='ambient'] {
+  --amp-glow: var(--amp-cover, #ff9a6b);
+  --amp-glow-soft: color-mix(in oklch, var(--amp-cover, #ff9a6b) 78%, #000);
+  --amp-glass: color-mix(in oklch, var(--amp-cover, #ff9a6b) 9%, #050506);
+  --amp-glass-high: color-mix(in oklch, var(--amp-cover, #ff9a6b) 20%, #08080a);
+  --amp-digits: 'Archivo', system-ui, sans-serif;
+}

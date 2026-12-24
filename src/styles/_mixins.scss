@@ -1,0 +1,24 @@
+// A phone held sideways: the scenes keep only what fits beside each other.
+@mixin sideways { @media (height < 500px) and (min-aspect-ratio: 1) { @content; } }
+
+// Rules for one finish, whether it was chosen or comes from the system.
+@mixin black {
+  :root[data-bs-theme='dark'] & { @content; }
+  @media (prefers-color-scheme: dark) { :root:not([data-bs-theme]) & { @content; } }
+}
+
+@mixin display($size) {
+  font-size: $size;
+  font-stretch: var(--amp-display-stretch);
+  font-weight: var(--amp-display-weight);
+  letter-spacing: var(--amp-display-tracking);
+  line-height: .92;
+  text-wrap: balance;
+}
+
+// Large type in the black finish is platinum: sky, horizon, floor. It needs one line per element.
+@mixin platinum-type {
+  color: transparent;
+  background: linear-gradient(180deg, #fff 14%, #dfe1e4 38%, #a7abb1 55.5%, #5d6168 57%, #8e9299 76%, #d4d6da 92%);
+  background-clip: text;
+}

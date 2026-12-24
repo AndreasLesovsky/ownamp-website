@@ -1,0 +1,26 @@
+// Archivo as one variable file for text and display (weight 400 to 700, width 88 to 100 %), reduced to
+// Western European characters. DSEG14 draws the segment digits, as in the app.
+@font-face {
+  font-family: 'Archivo';
+  src: url('asset:archivo-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 88% 100%;
+  font-display: swap;
+}
+
+// Metrics of the fallback match Archivo, so nothing moves when the font arrives.
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('Roboto'), local('Helvetica Neue');
+  ascent-override: 87.8%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: 'DSEG14';
+  src: url('asset:dseg14-classic-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
