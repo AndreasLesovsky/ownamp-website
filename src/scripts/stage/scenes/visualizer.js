@@ -1,0 +1,106 @@
+// The visualizer fills the window through the seven openings of the mark, changes its picture column by
+// column, and closes into the mark again.
+import { Group, LinearFilter, MathUtils, Mesh, NoColorSpace, PlaneGeometry, VideoTexture } from 'three';
+import { visualMaterial } from '../materials.js';
+import { shared } from '../shaders.js';
+
+const { lerp, smoothstep, clamp } = MathUtils;
+
+/** When each picture takes over; choreography.js shows the names at the same places. */
+export const PICTURE_STARTS = [0, 0.36, 0.48, 0.6, 0.72];
+const CHANGE = 0.035;
+
+export class VisualizerScene {
+  root = new Group();
+  sections = ['visualizer'];
+  reflects = false;
+  paused = false;
+  #clips = [];
+
+  /** `clips`: [{ wide, tall }], addresses of the videos per picture. */
+  constructor(clips) { this.clips = clips; }
+
+  async build() {
+    this.quad = new Mesh(new PlaneGeometry(2, 2), visualMaterial());
+    this.quad.frustumCulled = false;
+    this.root.add(this.quad);
+  }
+
+  /** A clip is requested when its picture is next, not before. */
+  #clip(index, stage) {
+    if (index < 0 || index >= this.clips.length) return null;
+    const tall = stage.state.aspect < 0.9;
+    const known = this.#clips[index];
+    if (known?.tall === tall) return known;
+    known?.video.pause();
+    const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: this.clips[index][tall ? 'tall' : 'wide'] });
+    const texture = Object.assign(new VideoTexture(video), { colorSpace: NoColorSpace, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false });
+    const clip = { video, texture, tall, ready: 0 };
+    // New pictures wake the stage, so it draws as often as the clip has pictures and no more.
+    const onFrame = () => {
+      stage.wake();
+      if (!video.paused) video.requestVideoFrameCallback?.(onFrame);
+    };
+    video.addEventListener('playing', () => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(onFrame) : stage.wake()));
+    this.#clips[index] = clip;
+    return clip;
+  }
+
+  setPaused(paused, stage) {
+    this.paused = paused;
+    stage.wake();
+  }
+
+  rest() { for (const clip of this.#clips) clip?.video.pause(); }
+
+  update(progress, state, stage) {
+    const { uniforms } = this.quad.material;
+    const { portrait, aspect } = state;
+    const active = PICTURE_STARTS.reduce((found, start, i) => (progress >= start - CHANGE ? i : found), 0);
+    const start = PICTURE_STARTS[active];
+    const change = active ? smoothstep(progress, start - CHANGE, start + CHANGE) : 1;
+
+    const first = this.#clip(change < 1 ? active - 1 : active, stage);
+    const second = change < 1 ? this.#clip(active, stage) : null;
+    if (progress > start + 0.03) this.#clip(active + 1, stage);
+
+    let loading = false;
+    this.#clips.forEach((clip) => {
+      if (!clip) return;
+      const wanted = (clip === first || clip === second) && !this.paused && progress < 0.995;
+      if (wanted && clip.video.paused) clip.video.play().catch(() => {});
+      if (!wanted && !clip.video.paused) clip.video.pause();
+      if (clip.video.readyState >= 2 && clip.ready < 1) {
+        clip.ready = Math.min(1, clip.ready + state.dt * 2.5);
+        loading = true;
+      }
+    });
+    const fit = (clip, target) => {
+      const { videoWidth: w = 0, videoHeight: h = 0 } = clip?.video ?? {};
+      const ratio = w && h ? w / h : aspect;
+      target.set(Math.min(1, aspect / ratio), Math.min(1, ratio / aspect));
+    };
+    uniforms.uFirst.value = first?.texture ?? null;
+    uniforms.uSecond.value = (second ?? first)?.texture ?? null;
+    fit(first, uniforms.uFirstFit.value);
+    fit(second ?? first, uniforms.uSecondFit.value);
+    uniforms.uMix.value = second ? change : 0;
+    uniforms.uPower.value = first?.ready ?? 0;
+
+    const open = smoothstep(progress, 0.11, 0.25) * (1 - smoothstep(progress, 0.8, 0.95));
+    uniforms.uOpen.value = open;
+    // The mark at the beginning stands in the room below the headline.
+    const room = 1 - (stage.frames.visualizer?.headline ?? 0) / state.height;
+    const unit = lerp(0.46, 0.27, portrait) * lerp(clamp(aspect / 1.6, 0.7, 1), 1, portrait);
+    uniforms.uUnit.value = Math.min(unit, room * 0.72) * lerp(1, 0.86, smoothstep(progress, 0.85, 1));
+    uniforms.uCenter.value.set(0.5, Math.min(lerp(0.34, 0.33, portrait), room * 0.47));
+
+    stage.camera.position.set(0, 0, 5);
+    stage.camera.rotation.set(0, 0, 0);
+    shared.uHorizon.value = 0.2;
+    shared.uSpot.value.set(0.5, 0.5, 0.6, 0.6);
+    shared.uPool.value.set(0.5, 0.2, 0.4, 0.3);
+    shared.uShade.value = 0.4 * (1 - state.finish);
+    return loading;
+  }
+}
