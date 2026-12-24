@@ -84,13 +84,13 @@ export class WatchScene {
       this.stage?.wake();
     }, () => {});
     const finish = silver ? 'silver' : 'black';
-    this.#interfaces[finish] ??= await take(this.pictures.phone[finish]);
-    const { black, silver: bright } = this.#interfaces;
-    if (black ?? bright) this.phoneDeck.setInterface(black ?? bright, bright ?? black);
-    if (this.#interfaces.watch) return;
-    this.#interfaces.watch = await take(this.pictures.watch);
-    this.watchDeck.setInterface(this.#interfaces.watch);
-    this.stage?.wake();
+    await Promise.all([[finish, this.pictures.phone[finish]], ['watch', this.pictures.watch]].map(async ([name, url]) => {
+      this.#interfaces[name] ??= await take(url);
+      const { black, silver: bright, watch } = this.#interfaces;
+      if (name === 'watch') this.watchDeck.setInterface(watch);
+      else if (black ?? bright) this.phoneDeck.setInterface(black ?? bright, bright ?? black);
+      this.stage?.wake();
+    }));
   }
 
   update(progress, state, stage) {
