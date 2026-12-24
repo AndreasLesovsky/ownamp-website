@@ -5,9 +5,9 @@ order: 7
 short: "FLAC auf Android"
 teaser: "Was ein Player für verlustfreie Dateien können muss und was Bluetooth daraus macht."
 title: "FLAC-Player für Android: Darauf kommt es an"
-description: "Jedes aktuelle Android-Handy spielt FLAC. Beim Player zählt, ob er lückenlos spielt, was er mit dem Pegel macht und was er anzeigt. Dazu die Bluetooth-Codecs."
+description: "Jedes neuere Android-Smartphone spielt FLAC. Beim Player zählt, ob er lückenlos spielt, was er mit dem Pegel macht und was er anzeigt. Dazu Bluetooth-Codecs."
 heading: "FLAC-Player für Android: Darauf kommt es an"
-answer: "Jedes Handy ab Android 13 spielt FLAC von Haus aus, mit 16 und 24\u00a0Bit und bis 192\u00a0kHz. Beim Player zählen deshalb andere Dinge: ob er Alben ohne Lücken abspielt, wie er mit dem Pegel umgeht und ob er dir zeigt, was er an Android übergibt. Über Bluetooth wird die Musik fast immer ein zweites Mal komprimiert."
+answer: "Jedes Smartphone ab Android 13 spielt FLAC von Haus aus, mit 16 und 24\u00a0Bit und bis 192\u00a0kHz. Beim Player zählen deshalb andere Dinge: ob er Alben ohne Lücken abspielt, wie er mit dem Pegel umgeht und ob er dir zeigt, was er an Android übergibt. Über Bluetooth wird die Musik fast immer ein zweites Mal komprimiert."
 published: 2026-12-24
 updated: 2026-12-24
 related: [cd-collection-to-android, offline-music-player, transfer-music-to-galaxy-watch]
@@ -76,7 +76,7 @@ questions:
     </tr>
   </tbody>
 </table>
-<p>Der Player hat dabei normalerweise nichts mitzureden. Galaxy-Handys zum Beispiel {{ c.source('https://www.soundguys.com/samsung-aptx-lossless-160833/', 'können das einfache aptX, aber weder aptX HD noch aptX Lossless') }}, und auch Samsungs eigener Codec für die Galaxy Buds komprimiert die Musik. An einem Standard für verlustfreie Musik wird gearbeitet. Die Bluetooth SIG, die den Funkstandard pflegt, hat {{ c.source('https://www.bluetooth.com/press/bluetooth-high-data-throughput-opens-a-new-chapter-in-wireless-performance/', 'am 4. November 2026 einen schnelleren Modus angekündigt') }} und rechnet für 2027 mit dem ersten Audiostandard, der ihn nutzt.</p>
+<p>Der Player hat dabei normalerweise nichts mitzureden. Galaxy-Smartphones zum Beispiel {{ c.source('https://www.soundguys.com/samsung-aptx-lossless-160833/', 'können das einfache aptX, aber weder aptX HD noch aptX Lossless') }}, und auch Samsungs eigener Codec für die Galaxy Buds komprimiert die Musik. An einem Standard für verlustfreie Musik wird gearbeitet. Die Bluetooth SIG, die den Funkstandard pflegt, hat {{ c.source('https://www.bluetooth.com/press/bluetooth-high-data-throughput-opens-a-new-chapter-in-wireless-performance/', 'am 4. November 2026 einen schnelleren Modus angekündigt') }} und rechnet für 2027 mit dem ersten Audiostandard, der ihn nutzt.</p>
 
 <h2>Lückenlose Wiedergabe (Gapless) und ihre Grenzen</h2>
 <p>Livealben und Mixe sollen ohne Pause zwischen den Titeln durchlaufen. FLAC ist dafür gut geeignet, denn {{ c.source('https://wiki.hydrogenaudio.org/index.php?title=Gapless_playback', 'verlustfreie Formate fügen keine Stille hinzu') }}. Ein MP3-Encoder {{ c.source('https://lame.sourceforge.io/tech-FAQ.txt', 'füllt den Titel am Anfang und am Ende mit Stille auf') }}, und die muss der Player wieder wegschneiden.</p>
@@ -98,7 +98,7 @@ questions:
 <ol>
   <li>Sieh dir die Datei an. In den Titelinformationen des Players sollten Abtastrate und Bittiefe stehen. FLAC von einer CD hat 44,1&nbsp;kHz und 16&nbsp;Bit.</li>
   <li>Sieh nach, was der Player an Android übergibt. Poweramp und OwnAmp zum Beispiel zeigen es an.</li>
-  <li>Sieh dir den Bluetooth-Codec an. Öffne „Einstellungen &gt; Über das Telefon“, auf Galaxy-Handys „Telefoninfo &gt; Softwareinformationen“, und tippe siebenmal auf „Build-Nummer“. Damit schaltest du die {{ c.source('https://developer.android.com/studio/debug/dev-options?hl=de', 'Entwickleroptionen') }} frei. Während Musik läuft, siehst du dort unter „Bluetooth-Audio: Codec“, welcher Codec verwendet wird. Verstell in diesem Menü nichts.</li>
+  <li>Sieh dir den Bluetooth-Codec an. Öffne „Einstellungen &gt; Über das Telefon“, auf Galaxy-Smartphones „Telefoninfo &gt; Softwareinformationen“, und tippe siebenmal auf „Build-Nummer“. Damit schaltest du die {{ c.source('https://developer.android.com/studio/debug/dev-options?hl=de', 'Entwickleroptionen') }} frei. Während Musik läuft, siehst du dort unter „Bluetooth-Audio: Codec“, welcher Codec verwendet wird. Verstell in diesem Menü nichts.</li>
 </ol>
 
 <h2>Wenn FLAC falsch klingt: ein Beispiel von meinem eigenen Handy</h2>
@@ -106,7 +106,7 @@ questions:
 <p>Wenn dir das passiert, prüfe die Datei, bevor du die CD noch einmal rippst. Am PC geht das mit dem Befehl <code>flac -t titel.flac</code>. Er {{ c.source('https://xiph.org/flac/documentation_tools_flac.html', 'decodiert die Datei') }} und vergleicht das Ergebnis mit der Prüfsumme, die darin gespeichert ist. Wenn die Datei in Ordnung ist, probier einen anderen Player aus und schreib dem Entwickler des ersten, welches Handy du hast.</p>
 
 <h2>FLAC in OwnAmp</h2>
-<p>OwnAmp {% if released %}gibt es bei Google Play{% else %}ist noch im geschlossenen Betatest und erscheint danach bei Google Play{% endif %}, für Handys ab Android&nbsp;13.</p>
+<p>OwnAmp {% if released %}gibt es bei Google Play{% else %}ist noch im geschlossenen Betatest und erscheint danach bei Google Play{% endif %}, für Smartphones ab Android&nbsp;13.</p>
 {{ c.shots([
   { name: 'screens/hifi-dark-audio-' + lang, alt: 'Audioeinstellungen von OwnAmp im Theme Hi-Fi: die Preamp-Modi Original, Manuell und Auto-Maximum, darunter die angewendete Verstärkung und der analysierte True Peak', caption: 'Die Audioeinstellungen zeigen Verstärkung, Headroom und True Peak des Titels.' },
   { name: 'screens/hifi-dark-player-' + lang, alt: 'Wiedergabe im Theme Hi-Fi: ein bernsteinfarbenes Display mit der Spielzeit und der Verstärkung des Preamps', caption: 'Auch beim Abspielen siehst du die Verstärkung.' }

@@ -95,7 +95,7 @@ questions:
   { name: 'watch/playlist-' + lang, kind: 'watch', alt: 'Die Playlist „Laufen“ auf der Uhr: 12 Titel, 45 Minuten, die Taste „Playlist abspielen“ und darunter die Titel', caption: 'Eine Playlist bringt ihre Titel mit.' }
 ]) }}
 {% call c.note('Welchen Weg die Daten nehmen') %}
-<p>Weder die App auf dem Handy noch die auf der Uhr hat eine Internetberechtigung. Die Übertragung nutzt die Verbindung, die von den Google Play-Diensten zwischen Handy und Uhr gehalten wird. Laut Google kann diese Verbindung {{ c.source('https://developer.android.com/training/wearables/data/overview', 'über Google-Server laufen') }}, wenn Bluetooth nicht verfügbar ist, und zwar Ende-zu-Ende-verschlüsselt. OwnAmp sendet nur, solange die Uhr direkt verbunden ist. Für den Moment, in dem die Verbindung wechselt, kann die App diesen Umweg nicht ausschließen.</p>
+<p>Weder die App auf dem Smartphone noch die auf der Uhr hat eine Internetberechtigung. Die Übertragung nutzt die Verbindung, die von den Google Play-Diensten zwischen Smartphone und Uhr gehalten wird. Laut Google kann diese Verbindung {{ c.source('https://developer.android.com/training/wearables/data/overview', 'über Google-Server laufen') }}, wenn Bluetooth nicht verfügbar ist, und zwar Ende-zu-Ende-verschlüsselt. OwnAmp sendet nur, solange die Uhr direkt verbunden ist. Für den Moment, in dem die Verbindung wechselt, kann die App diesen Umweg nicht ausschließen.</p>
 {% endcall %}
 
 <h2>Andere Player, die Musik auf die Uhr übertragen</h2>

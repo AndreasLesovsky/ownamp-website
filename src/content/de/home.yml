@@ -1,13 +1,13 @@
 # Landing page.
 meta:
   title: "OwnAmp – Offline-Musikplayer für Android und Wear OS"
-  description: "OwnAmp spielt deine Musikdateien auf dem Handy und auf der Uhr. Mit Covern zum Durchblättern, vier Themes, Preamp und Visualizer, ohne Konto und Werbung."
+  description: "OwnAmp spielt deine Musikdateien auf Smartphone und Uhr. Mit Covern zum Durchblättern, vier Themes, Preamp und Visualizer, ohne Konto und Werbung."
   picture_alt: "Das Logo von OwnAmp, eine Reihe Albumcover aus poliertem Platin, auf schwarzem Klavierlack"
 
 # The claim stays English in every language: it carries the name.
 hero:
   title: [Own, your, music.]
-  lead: "Der Musikplayer für deine eigenen Dateien, auf dem Android-Handy und auf der Uhr. Im Gym kann das Handy im Spind bleiben."
+  lead: "Der Musikplayer für deine eigenen Dateien, auf dem Android-Smartphone und auf der Uhr. Im Gym kann das Handy im Spind bleiben."
   promise: "Kein Konto, keine Werbung, keine Internetberechtigung."
   more: CoverDeck ansehen
   panel: Theme wählen
@@ -103,7 +103,7 @@ watch:
     - { title: Musik fürs Training, text: "Such dir ein Album, eine Playlist oder ein paar Titel aus und tippe im Menü auf „An die Uhr senden“. Den Rest macht die App." }
     - { title: Unverändert auf die Uhr, text: "Die Dateien kommen per Bluetooth und in voller Qualität an. Die Uhr prüft jede einzelne, bevor du sie abspielen kannst." }
     - { title: "Handy weg, Musik an", text: "Mit der Lünette oder Krone blätterst du durch die Alben und regelst die Lautstärke. Pause, nächster Titel, Zufallswiedergabe, das geht alles am Handgelenk." }
-  note: "Für Uhren ab Wear\u00a0OS\u00a05.1. Du zahlst einmal, für Handy und Uhr zusammen."
+  note: "Für Uhren ab Wear\u00a0OS\u00a05.1. Du zahlst einmal, für Smartphone und Uhr zusammen."
   alt: "Die Uhr-App von OwnAmp: Albumcover auf einem runden Display"
 
 everyday:
@@ -146,10 +146,10 @@ specs:
     - { name: Visualizer, value: "31 Presets, bis zu 120 Bilder pro Sekunde, Import von .milk-Presets" }
     - { name: Themes, value: "Nano, Retro 2000, Hi-Fi, Ambient, jeweils hell und dunkel" }
     - { name: Widgets, value: "Kompakt, Mittel, Ganze Seite" }
-    - { name: Uhr, value: "Spielt eigenständig über Bluetooth-Kopfhörer; Übertragung vom Handy mit rund 10 MB pro Minute" }
+    - { name: Uhr, value: "Spielt eigenständig über Bluetooth-Kopfhörer; Übertragung vom Smartphone mit rund 10 MB pro Minute" }
     - { name: Berechtigungen, value: "Kein Internetzugriff; die Musikordner wählst du selbst aus" }
     - { name: Sprachen, value: "Deutsch, Englisch" }
-    - { name: Preis, value: "Einmaliger Kauf für Handy und Uhr, kein Abo" }
+    - { name: Preis, value: "Einmaliger Kauf für Smartphone und Uhr, kein Abo" }
 
 guides:
   title: Ratgeber
@@ -160,13 +160,13 @@ faq:
   title: Fragen und Antworten
   items:
     - { q: Kann OwnAmp auch streamen?, a: "Nein. OwnAmp spielt die Audiodateien, die auf deinem Handy oder deiner Uhr liegen. Einen Musikkatalog, ein Konto oder Downloads gibt es nicht." }
-    - { q: Auf welchen Geräten läuft die App?, a: "Auf Handys ab Android\u00a013. Die Uhr-App läuft ab Wear\u00a0OS\u00a05.1 und ist für runde Displays gebaut." }
+    - { q: Auf welchen Geräten läuft die App?, a: "Auf Smartphones ab Android\u00a013. Die Uhr-App läuft ab Wear\u00a0OS\u00a05.1 und ist für runde Displays gebaut." }
     - { q: Funktioniert die Uhr-App auch ohne Handy?, a: "Ja. Sobald die Musik auf der Uhr ist, brauchst du nur noch Bluetooth-Kopfhörer. Das Handy ist erst wieder nötig, wenn du neue Musik senden willst." }
     - { q: Verändert OwnAmp meine Dateien?, a: "Nein. Umgewandelt wird nichts, weder beim Abspielen noch beim Senden an die Uhr. Nur wenn du selbst Tags bearbeitest, schreibt die App Titel, Künstler oder Album in die Datei." }
     - { q: Was macht Auto-Maximum?, a: "Dieser Modus des Preamps hebt den Pegel eines Titels oder eines ganzen Albums an, bis der gemessene True Peak bei −1\u00a0dBTP liegt, höchstens aber um 12\u00a0dB. Zu laute Titel senkt er ab. Komprimiert wird nichts, die Dynamik bleibt also, wie sie ist." }
-    - { q: "Wie kommt die Musik auf die Uhr, wenn OwnAmp nicht ins Internet darf?", a: "Über die Verbindung, die Android ohnehin zwischen Handy und Uhr hält. OwnAmp sendet nur, solange die beiden direkt verbunden sind, in der Praxis also über Bluetooth. Ist Bluetooth nicht verfügbar, kann diese Verbindung laut Google auch über Google-Server laufen, Ende-zu-Ende-verschlüsselt. OwnAmp vermeidet das, soweit eine App das kann." }
+    - { q: "Wie kommt die Musik auf die Uhr, wenn OwnAmp nicht ins Internet darf?", a: "Über die Verbindung, die Android ohnehin zwischen Smartphone und Uhr hält. OwnAmp sendet nur, solange die beiden direkt verbunden sind, in der Praxis also über Bluetooth. Ist Bluetooth nicht verfügbar, kann diese Verbindung laut Google auch über Google-Server laufen, Ende-zu-Ende-verschlüsselt. OwnAmp vermeidet das, soweit eine App das kann." }
     - { q: Kann ich eigene Visualizer-Presets verwenden?, a: "Ja. Du kannst .milk-Presets samt Texturen aus einem Ordner oder einer ZIP-Datei importieren. Manche sehen anders aus als im Original, und was sich nicht laden lässt, überspringt die App." }
-    - { q: Was kostet OwnAmp?, a: "Du zahlst einmal, für Handy und Uhr zusammen. Ein Abo oder In-App-Käufe gibt es nicht." }
+    - { q: Was kostet OwnAmp?, a: "Du zahlst einmal, für Smartphone und Uhr zusammen. Ein Abo oder In-App-Käufe gibt es nicht." }
 
 contact:
   title_beta: Betatester werden

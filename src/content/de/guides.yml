@@ -2,7 +2,7 @@
 hub:
   title: "Ratgeber: eigene Musik auf Android und Wear OS"
   description: "Für alle, die ihre Musik als Dateien haben: die Albumansicht der alten iPods, ein Player für die Uhr, Laufen ohne Handy, dazu CDs, FLAC und Visualizer."
-  heading: Eigene Musik auf Handy und Uhr
+  heading: Eigene Musik auf Smartphone und Uhr
   lead: Wer seine Musik besitzt, statt sie zu mieten, hat andere Fragen. Ich entwickle OwnAmp und beantworte sie hier. Wo etwas anderes besser passt als meine App, steht das auch da.
   groups:
     - { id: core, title: Dafür ist OwnAmp gemacht }
@@ -14,23 +14,23 @@ by: "Geschrieben von {name}, dem Entwickler von OwnAmp."
 checked: "Zuletzt geprüft am {date}."
 questions: Weitere Fragen
 related: Weiterlesen
-side: Der Musikplayer für deine eigenen Dateien, auf dem Handy und auf der Uhr. Kein Konto, keine Werbung, keine Internetberechtigung.
+side: Der Musikplayer für deine eigenen Dateien, auf dem Smartphone und auf der Uhr. Kein Konto, keine Werbung, keine Internetberechtigung.
 # What the stills from the 3D stage show.
 pictures:
   shelf: Eine Reihe CD-Rücken auf spiegelndem Boden
   opening: Ein CD-Regal öffnet sich in der Mitte, und die Cover drehen sich zum Betrachter
   disc: Eine CD, in der sich das Licht in allen Farben bricht
   deck: Albumcover nebeneinander wie im Regal, das vorderste zeigt zum Betrachter
-  nano: "OwnAmp auf dem Handy, im Theme Nano"
-  retro: "OwnAmp auf dem Handy, im Theme Retro 2000 mit grünem LCD"
-  hifi: "OwnAmp auf dem Handy, im Theme Hi-Fi mit bernsteinfarbenem Display"
-  ambient: "OwnAmp auf dem Handy, im Theme Ambient mit den Farben des Covers"
+  nano: "OwnAmp auf einem Smartphone, im Theme Nano"
+  retro: "OwnAmp auf einem Smartphone, im Theme Retro 2000 mit grünem LCD"
+  hifi: "OwnAmp auf einem Smartphone, im Theme Hi-Fi mit bernsteinfarbenem Display"
+  ambient: "OwnAmp auf einem Smartphone, im Theme Ambient mit den Farben des Covers"
   worlds: "Ein Visualizer-Preset, das durch die sieben Cover des OwnAmp-Logos zu sehen ist"
   bloom: "Das Visualizer-Preset Fractal Bloom, eine Blüte aus grünen und gelben Blättern"
   watch: "Eine runde Uhr mit Albumcovern auf dem Display"
   wrist: "Eine runde Uhr aus der Nähe, auf dem Display ein Albumcover"
-  leave: "Eine Uhr im Vordergrund, das Handy bleibt zurück"
-  transfer: "Albumcover fliegen vom Handy auf die Uhr"
+  leave: "Eine Uhr im Vordergrund, das Smartphone bleibt zurück"
+  transfer: "Albumcover fliegen vom Smartphone auf die Uhr"
 missing:
   title: Diesen Titel gibt es nicht
   text: Die Seite, die du suchst, ist umgezogen, oder es hat sie nie gegeben.
