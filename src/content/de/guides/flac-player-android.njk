@@ -106,7 +106,7 @@ questions:
 <p>Wenn dir das passiert, prüfe die Datei, bevor du die CD noch einmal rippst. Am PC geht das mit dem Befehl <code>flac -t titel.flac</code>. Er {{ c.source('https://xiph.org/flac/documentation_tools_flac.html', 'decodiert die Datei') }} und vergleicht das Ergebnis mit der Prüfsumme, die darin gespeichert ist. Wenn die Datei in Ordnung ist, probier einen anderen Player aus und schreib dem Entwickler des ersten, welches Handy du hast.</p>
 
 <h2>FLAC in OwnAmp</h2>
-<p>OwnAmp {% if released %}gibt es bei Google Play{% else %}ist noch im geschlossenen Betatest und kommt danach zu Google Play{% endif %}, für Handys ab Android&nbsp;13.</p>
+<p>OwnAmp {% if released %}gibt es bei Google Play{% else %}ist noch im geschlossenen Betatest und erscheint danach bei Google Play{% endif %}, für Handys ab Android&nbsp;13.</p>
 {{ c.shots([
   { name: 'screens/hifi-dark-audio-' + lang, alt: 'Audioeinstellungen von OwnAmp im Theme Hi-Fi: die Preamp-Modi Original, Manuell und Auto-Maximum, darunter die angewendete Verstärkung und der analysierte True Peak', caption: 'Die Audioeinstellungen zeigen Verstärkung, Headroom und True Peak des Titels.' },
   { name: 'screens/hifi-dark-player-' + lang, alt: 'Wiedergabe im Theme Hi-Fi: ein bernsteinfarbenes Display mit der Spielzeit und der Verstärkung des Preamps', caption: 'Auch beim Abspielen siehst du die Verstärkung.' }

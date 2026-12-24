@@ -31,7 +31,7 @@ test('every call to action leads to Google Play', () => {
 });
 
 test('no page still speaks of the closed test of OwnAmp', () => {
-  const traces = /OwnAmp[^.<]{0,80}(?:closed beta|geschlossenen Beta)|(?:It|The app|Die App|Sie) (?:is|ist)[^.<]{0,40}(?:closed beta|geschlossenen Beta)|no price yet|Preis steht noch nicht|(?:will come|is coming|kommt) (?:to|zu) Google Play/g;
+  const traces = /OwnAmp[^.<]{0,80}(?:closed beta|geschlossenen Beta)|(?:It|The app|Die App|Sie) (?:is|ist)[^.<]{0,40}(?:closed beta|geschlossenen Beta)|no price yet|Preis steht noch nicht|(?:will come|is coming|kommt) (?:to|zu) Google Play|will be on Google Play|(?:danach|Danach) erscheint|erscheint danach/g;
   const problems = [...pages].filter(([file]) => !/privacy|datenschutz/.test(file)).flatMap(([file, html]) => (html.match(traces) ?? []).map((trace) => `${file}: ${trace}`));
   assert.deepEqual(problems, []);
 });

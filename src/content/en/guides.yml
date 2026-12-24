@@ -2,8 +2,8 @@
 hub:
   title: "Guides: Your Own Music on Android and Wear OS"
   description: "Your own music on Android and Wear OS: the album view of the old iPods, a watch player for your files, running without a phone, CDs, FLAC and visualizers."
-  heading: Your own music, on your own devices
-  lead: These guides answer what comes up when you own your music instead of renting it. Written by the developer of OwnAmp, with other solutions named where they are the better fit.
+  heading: Your own music on phone and watch
+  lead: Owning your music instead of renting it raises different questions. I develop OwnAmp, and I answer them here. Where something else fits better than my app, the guides say so.
   groups:
     - { id: core, title: What OwnAmp was built for }
     - { id: collection, title: From the shelf to the phone }
@@ -11,13 +11,13 @@ hub:
     - { id: watch, title: Music on the watch }
     - { id: visual, title: Visualizers }
 by: "Written by {name}, who makes OwnAmp."
-checked: "Checked on {date}."
-questions: Questions that come up
+checked: "Last checked on {date}."
+questions: More questions
 related: Read on
-side: A music player for the files you own, for Android phones and Wear OS watches. No account, no ads, no internet permission.
+side: The music player for the files you own, on your phone and on your watch. No account, no ads, no internet permission.
 # What the stills from the 3D stage show.
 pictures:
-  shelf: A row of CD spines on a mirroring floor
+  shelf: A row of CD spines on a reflective floor
   opening: A shelf of CDs opens in the middle, and the covers turn to face the viewer
   disc: A CD that catches the light in all colors
   deck: Album covers side by side like on a shelf, the front one facing the viewer
@@ -25,7 +25,7 @@ pictures:
   retro: "OwnAmp on a phone, in the Retro 2000 theme with a green LCD"
   hifi: "OwnAmp on a phone, in the Hi-Fi theme with an amber display"
   ambient: "OwnAmp on a phone, in the Ambient theme with the colors of the cover"
-  worlds: "A visualizer preset seen through the seven covers of the OwnAmp mark"
+  worlds: "A visualizer preset seen through the seven covers of the OwnAmp logo"
   bloom: "The visualizer preset Fractal Bloom, a flower of green and yellow petals"
   watch: "A round watch with album covers on its display"
   wrist: "A round watch in close-up, with an album cover on its display"
@@ -33,5 +33,5 @@ pictures:
   transfer: "Album covers fly from a phone to a watch"
 missing:
   title: This track does not exist
-  text: The page you are looking for is not here, or it has moved.
-  home: Back to the start
+  text: The page you are looking for has moved, or it never existed.
+  home: Go to the home page

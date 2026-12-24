@@ -1,37 +1,37 @@
-# Übersicht der Ratgeber, Rahmen jedes Ratgebers, Fehlerseite.
+# Guide hub, frame of every guide, error page.
 hub:
   title: "Ratgeber: eigene Musik auf Android und Wear OS"
-  description: "Eigene Musik auf Android und Wear OS: die Albumansicht der alten iPods, ein Player für die Uhr, Laufen ohne Handy, CDs, FLAC und Visualizer."
-  heading: Eigene Musik auf eigenen Geräten
-  lead: Diese Ratgeber beantworten, was aufkommt, wenn man Musik besitzt, statt sie zu mieten. Geschrieben vom Entwickler von OwnAmp. Andere Lösungen sind genannt, wo sie besser passen.
+  description: "Für alle, die ihre Musik als Dateien haben: die Albumansicht der alten iPods, ein Player für die Uhr, Laufen ohne Handy, dazu CDs, FLAC und Visualizer."
+  heading: Eigene Musik auf Handy und Uhr
+  lead: Wer seine Musik besitzt, statt sie zu mieten, hat andere Fragen. Ich entwickle OwnAmp und beantworte sie hier. Wo etwas anderes besser passt als meine App, steht das auch da.
   groups:
     - { id: core, title: Dafür ist OwnAmp gemacht }
-    - { id: collection, title: Vom Regal aufs Smartphone }
+    - { id: collection, title: Vom Regal aufs Handy }
     - { id: player, title: Den passenden Player finden }
     - { id: watch, title: Musik auf der Uhr }
     - { id: visual, title: Visualizer }
 by: "Geschrieben von {name}, dem Entwickler von OwnAmp."
-checked: "Geprüft am {date}."
-questions: Fragen, die dabei aufkommen
+checked: "Zuletzt geprüft am {date}."
+questions: Weitere Fragen
 related: Weiterlesen
-side: Ein Musikplayer für die Dateien, die dir gehören, für Android-Smartphones und Uhren mit Wear OS. Kein Konto, keine Werbung, keine Internetberechtigung.
+side: Der Musikplayer für deine eigenen Dateien, auf dem Handy und auf der Uhr. Kein Konto, keine Werbung, keine Internetberechtigung.
 # What the stills from the 3D stage show.
 pictures:
   shelf: Eine Reihe CD-Rücken auf spiegelndem Boden
   opening: Ein CD-Regal öffnet sich in der Mitte, und die Cover drehen sich zum Betrachter
   disc: Eine CD, in der sich das Licht in allen Farben bricht
   deck: Albumcover nebeneinander wie im Regal, das vorderste zeigt zum Betrachter
-  nano: "OwnAmp auf einem Smartphone, im Theme Nano"
-  retro: "OwnAmp auf einem Smartphone, im Theme Retro 2000 mit grünem LCD"
-  hifi: "OwnAmp auf einem Smartphone, im Theme Hi-Fi mit bernsteinfarbenem Display"
-  ambient: "OwnAmp auf einem Smartphone, im Theme Ambient mit den Farben des Covers"
-  worlds: "Ein Visualizer-Preset, gesehen durch die sieben Cover des OwnAmp-Zeichens"
+  nano: "OwnAmp auf dem Handy, im Theme Nano"
+  retro: "OwnAmp auf dem Handy, im Theme Retro 2000 mit grünem LCD"
+  hifi: "OwnAmp auf dem Handy, im Theme Hi-Fi mit bernsteinfarbenem Display"
+  ambient: "OwnAmp auf dem Handy, im Theme Ambient mit den Farben des Covers"
+  worlds: "Ein Visualizer-Preset, das durch die sieben Cover des OwnAmp-Logos zu sehen ist"
   bloom: "Das Visualizer-Preset Fractal Bloom, eine Blüte aus grünen und gelben Blättern"
   watch: "Eine runde Uhr mit Albumcovern auf dem Display"
   wrist: "Eine runde Uhr aus der Nähe, auf dem Display ein Albumcover"
-  leave: "Eine Uhr im Vordergrund, das Smartphone bleibt zurück"
-  transfer: "Albumcover fliegen von einem Smartphone zu einer Uhr"
+  leave: "Eine Uhr im Vordergrund, das Handy bleibt zurück"
+  transfer: "Albumcover fliegen vom Handy auf die Uhr"
 missing:
   title: Diesen Titel gibt es nicht
-  text: Die gesuchte Seite ist nicht hier oder umgezogen.
-  home: Zurück zum Anfang
+  text: Die Seite, die du suchst, ist umgezogen, oder es hat sie nie gegeben.
+  home: Zur Startseite

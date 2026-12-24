@@ -1,6 +1,6 @@
-# Texte, die auf jeder Seite stehen.
+# Texts that appear on every page.
 skip: Zum Inhalt springen
-home: OwnAmp Startseite
+home: OwnAmp, zur Startseite
 nav:
   label: Hauptnavigation
   open: Menü öffnen
@@ -13,20 +13,20 @@ nav:
   watch: Uhr
   guides: Ratgeber
 finish:
-  label: Ausführung
-  light: Silber (hell)
-  dark: Schwarz (dunkel)
-  auto: Wie das System
+  label: Darstellung
+  light: Hell (Silber)
+  dark: Dunkel (Schwarz)
+  auto: Wie im System eingestellt
 cta:
   beta: Betatester werden
   store: Bei Google Play laden
 availability:
-  beta: OwnAmp ist im geschlossenen Betatest. Die App kommt zu Google Play, für Smartphones und Uhren mit Wear OS.
-  released: Erhältlich bei Google Play, für Smartphones und Uhren mit Wear OS.
-breadcrumb: Brotkrumennavigation
+  beta: OwnAmp ist noch im geschlossenen Betatest. Danach erscheint die App bei Google Play, für Android-Handys und für Uhren mit Wear OS.
+  released: OwnAmp gibt es bei Google Play, für Android-Handys und für Uhren mit Wear OS.
+breadcrumb: Du bist hier
 start: Startseite
 footer:
-  claim: Der Musikplayer für die Dateien, die dir gehören.
+  claim: Der Player für Musik, die dir gehört.
   product: OwnAmp
   guides: Ratgeber
   legal: Rechtliches
@@ -34,7 +34,7 @@ footer:
   imprint: Impressum
   privacy: Datenschutz
   app_privacy: Datenschutz in der App
-  made: Von einem einzelnen Entwickler in Österreich gemacht.
+  made: OwnAmp entwickle ich allein, in Österreich.
   marks: Android, Google Play, Android Auto und Wear OS by Google sind Marken von Google LLC. iPod und Cover Flow sind Marken von Apple Inc., eingetragen in den USA und weiteren Ländern und Regionen. Winamp, Samsung und Galaxy Watch sind Marken ihrer jeweiligen Inhaber. OwnAmp ist eine unabhängige App und steht in keiner Verbindung zu diesen Unternehmen.
-  covers: Die auf dieser Website gezeigten Alben und Künstler sind erfunden.
+  covers: Die gezeigten Alben und Künstler sind frei erfunden.
   licenses: Open-Source-Lizenzen

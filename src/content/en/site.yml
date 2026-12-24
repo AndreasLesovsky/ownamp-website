@@ -13,20 +13,20 @@ nav:
   watch: Watch
   guides: Guides
 finish:
-  label: Finish
-  light: Silver (light)
-  dark: Black (dark)
-  auto: Like the system
+  label: Appearance
+  light: Light (silver)
+  dark: Dark (black)
+  auto: Match system
 cta:
   beta: Become a beta tester
   store: Get it on Google Play
 availability:
-  beta: OwnAmp is in closed beta. It is coming to Google Play for phones and Wear OS watches.
-  released: Available on Google Play for phones and Wear OS watches.
+  beta: OwnAmp is still in closed beta. After that, the app will be on Google Play, for Android phones and Wear OS watches.
+  released: OwnAmp is on Google Play, for Android phones and Wear OS watches.
 breadcrumb: Breadcrumb
 start: Home
 footer:
-  claim: The music player for the files you own.
+  claim: The player for the music you own.
   product: OwnAmp
   guides: Guides
   legal: Legal
@@ -34,7 +34,7 @@ footer:
   imprint: Imprint
   privacy: Privacy policy
   app_privacy: Privacy in the app
-  made: Made in Austria by one developer.
+  made: I develop OwnAmp on my own, in Austria.
   marks: Android, Google Play, Android Auto and Wear OS by Google are trademarks of Google LLC. iPod and Cover Flow are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Winamp, Samsung and Galaxy Watch are trademarks of their respective owners. OwnAmp is an independent app and is not affiliated with or endorsed by these companies.
-  covers: The albums and artists shown on this website are invented.
+  covers: The albums and artists shown here are fictional.
   licenses: Open-source licenses

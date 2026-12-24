@@ -1,4 +1,4 @@
-# Texte der App selbst (values-de/strings_watch.xml), für die Displays, die die 3D-Bühne live zeichnet.
+# Texts of the app itself (values-de/strings_watch.xml), for the displays that the 3D stage draws live.
 watch:
   time: "10:08"
   one: Empfängt noch {n} Datei
