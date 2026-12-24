@@ -21,7 +21,7 @@ function glowOf(colors) {
   return best.map((channel) => 0.12 + (0.88 * channel) / peak);
 }
 
-// Places the layout keeps free, relative to the sticky stage that fills the window.
+// Places the layout keeps free: from the left edge of the window and from the top of the sticky stage.
 function measureFrames(stage) {
   const places = { hero: '.hero-mark', deck: '.deck-view', album: '.deck-album-cover' };
   const measure = () => {
@@ -29,7 +29,7 @@ function measureFrames(stage) {
       const element = document.querySelector(selector);
       const origin = element.closest('.stage').getBoundingClientRect();
       const { left, top, width, height } = element.getBoundingClientRect();
-      if (width) stage.setFrame(name, { x: left - origin.left, y: top - origin.top, width, height });
+      if (width) stage.setFrame(name, { x: left, y: top - origin.top, width, height });
     }
     // On a tall window the devices of the watch section first stand below the headline, then above the texts.
     const header = document.querySelector('.site-header').offsetHeight;

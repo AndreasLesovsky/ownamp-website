@@ -12,7 +12,7 @@
     padding: 0;
     list-style: none;
 
-    li { @include display(max(min(12vw, 3rem), min(10.4vw, 11rem))); line-height: .98; }
+    li { @include display(max(min(12vw, 3rem), min(10.4vw, 10.2rem))); line-height: .98; }
     li:not(.principles-permission) { @include black { width: fit-content; padding-right: .06em; @include platinum-type; } }
   }
 
