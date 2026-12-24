@@ -43,7 +43,8 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     const page = await context.newPage();
     await prepare?.(page);
     const complaints = [];
-    page.on('pageerror', (error) => complaints.push(error.message));
+    // Chrome sometimes gives up the fade between two pages. Then the new one is there without it.
+    page.on('pageerror', (error) => { if (!error.message.startsWith('Transition was aborted')) complaints.push(error.message); });
     // A shader that does not compile is no error for the browser, only a warning with every picture.
     page.on('console', (message) => { if (message.type() === 'error' || /INVALID_|stage not available/.test(message.text())) complaints.push(message.text()); });
     page.on('response', (response) => { if (response.status() >= 400 && !response.url().endsWith('/404.html')) complaints.push(`${response.status()} ${response.url()}`); });
