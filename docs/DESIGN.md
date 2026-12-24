@@ -35,11 +35,13 @@ CoverDeck uses the geometry and the physics of the app (`deck/`), and the equali
 
 The phone and the watch in the section about Wear OS show no recording. `deckDisplay.js` draws the CoverDeck of the app into the texture of each display: a screenshot of the interface, cleared where the covers stand, then covers, reflections and text. Sizes and places are measured from screenshots; when the app changes them, change `layouts` there. That is why an album can leave one display and land on the other at exactly the right place.
 
+The watch itself (`models/watch.js`) is built point by point with exact normals, because extruded shapes show their facets in polished steel. Its bezel is a mesh of its own: it turns by one hour per album, and the lamp on it takes the colour of the look. A new model keeps the flat glass where `WATCH_GLASS` in `materials.js` says, for that is where the covers land.
+
 ### From one section to the next
 
 Nothing may switch or pop up at a border between two sections:
 
-- Every scene sets its own light on wall and floor. When another scene takes over, `Stage` blends the two for a second.
+- Every scene has a room of its own, with a horizon and light on wall and floor. When another scene takes over, its room appears through the old one within a second (`uPast`).
 - An object fades in with `uPresence` while it rises, and fades out while it leaves.
 - A quiet section covers the stage with a soft shade above and below it instead of an edge.
 - Links within the landing page travel (`home/travel.js`), so the scenes pass by. GSAP moves the page, because `scroll-behavior: smooth` in the CSS bends the positions that ScrollTrigger sets. With reduced motion they jump.

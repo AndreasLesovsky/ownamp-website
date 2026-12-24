@@ -115,15 +115,15 @@ const coverMaterial = ({ height, cover }, picture, part) => material({
       vec3 color = texture2D(uCover, vec2(vCover.x, 1.0 - vCover.y)).rgb;
       color = mix(color, vec3(1.0), 0.056 * max(0.0, 1.0 - 1.3 * (vCover.x + vCover.y)));
       float edge = outline(vCover);
-      float alpha = 1.0 - smoothstep(-fwidth(edge), 0.0, edge);`,
+      float alpha = 1.0 - smoothstep(-max(fwidth(edge), 1e-5), 0.0, edge);`,
     reflection: `
       vec3 color = texture2D(uCover, vec2(vCover.x, vCover.y - 1.0)).rgb;
       float edge = abs(vCover.x - 0.5) - 0.5;
-      float alpha = ${LOOK.reflectionAlpha.toFixed(2)} * (1.0 - (vCover.y - 1.0) / ${LOOK.reflection.toFixed(2)}) * (1.0 - smoothstep(-fwidth(edge), 0.0, edge));`,
+      float alpha = ${LOOK.reflectionAlpha.toFixed(2)} * (1.0 - (vCover.y - 1.0) / ${LOOK.reflection.toFixed(2)}) * (1.0 - smoothstep(-max(fwidth(edge), 1e-5), 0.0, edge));`,
     shadow: `
       vec3 color = vec3(0.0);
       float edge = outline(vCover - vec2(0.0, 0.007));
-      float alpha = 0.21 * exp(-max(edge, 0.0) / 0.026) * smoothstep(${SHADOW.toFixed(2)}, ${(SHADOW * 0.6).toFixed(3)}, edge);`,
+      float alpha = 0.21 * exp(-max(edge, 0.0) / 0.026) * (1.0 - smoothstep(${(SHADOW * 0.6).toFixed(3)}, ${SHADOW.toFixed(2)}, edge));`,
   }[part]}
       gl_FragColor = vec4(mix(color, vec3(uGround), uDim), alpha * uAlpha);
     }`,

@@ -46,8 +46,8 @@ export class Stage {
   #visible = new Set(); // sections in the window that show the stage; all others cover it
   #resting = false;
   #resized = true;
-  #light = null; // the light on wall and floor as it was drawn last
-  #fade = { scene: null, from: null, left: 0 };
+  // The room behind the objects: whose it is, how it looked last, and the one before that is still fading.
+  #room = { section: null, seen: null, past: null, left: 0 };
 
   constructor(canvas) {
     this.canvas = canvas;
@@ -57,6 +57,9 @@ export class Stage {
     shared.uView.value = new Vector2(1, 1);
     shared.uSpot.value = new Vector4(0.72, 0.74, 0.52, 0.6);
     shared.uPool.value = new Vector4(0.68, 0.4, 0.34, 0.3);
+    shared.uPastSpot.value = new Vector4();
+    shared.uPastPool.value = new Vector4();
+    shared.uPastFloor.value = new Vector2();
   }
 
   /** Creates the renderer. Throws when the browser has no usable WebGL 2; the page then keeps its pictures. */
@@ -232,7 +235,7 @@ export class Stage {
     if (scene) {
       for (const other of this.scenes.values()) other.root.visible = other === scene;
       alive = scene.update(this.#progress.get(this.#active)?.value ?? 0, state, this, this.#active) === true;
-      alive = this.#blendLight(dt) || alive;
+      alive = this.#blendRooms(dt) || alive;
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
     }
@@ -252,24 +255,30 @@ export class Stage {
   }
 
   /**
-   * Every scene lights the room in its own way. When the next one takes over, its light comes up while the old one
-   * goes, so the background never switches. Returns whether that is still going on.
+   * Every scene has a room of its own: where the floor begins, and how wall and floor are lit. When the next one takes
+   * over, its room appears through the old one, so nothing behind the objects switches or slides. Returns whether that
+   * is still going on.
    */
-  #blendLight(dt) {
-    const { uSpot, uPool, uHorizon, uShade } = shared;
-    let light = [...uSpot.value.toArray(), ...uPool.value.toArray(), uHorizon.value, uShade.value];
-    const fade = this.#fade;
-    if (fade.scene !== this.#active) Object.assign(fade, { scene: this.#active, from: this.#light ?? light, left: this.#light ? 1 : 0 });
-    if (fade.left > 0) {
-      fade.left = Math.max(0, fade.left - dt / FADE_SECONDS);
-      const old = MathUtils.smootherstep(fade.left, 0, 1);
-      light = light.map((value, i) => MathUtils.lerp(value, fade.from[i], old));
-      uSpot.value.fromArray(light, 0);
-      uPool.value.fromArray(light, 4);
-      [uHorizon.value, uShade.value] = light.slice(8);
+  #blendRooms(dt) {
+    const room = this.#room;
+    const { uSpot, uPool, uHorizon, uShade, uPast, uPastSpot, uPastPool, uPastFloor } = shared;
+    if (room.section !== this.#active) {
+      room.section = this.#active;
+      if (room.seen) {
+        // Whoever scrolls on during a change leaves a mixture of two rooms behind.
+        room.past = room.left > 0 ? room.seen.map((value, i) => MathUtils.lerp(value, room.past[i], uPast.value)) : room.seen;
+        room.left = 1;
+      }
     }
-    this.#light = light;
-    return fade.left > 0;
+    room.seen = [...uSpot.value.toArray(), ...uPool.value.toArray(), uHorizon.value, uShade.value];
+    room.left = Math.max(0, room.left - dt / FADE_SECONDS);
+    uPast.value = MathUtils.smootherstep(room.left, 0, 1);
+    if (room.left > 0) {
+      uPastSpot.value.fromArray(room.past, 0);
+      uPastPool.value.fromArray(room.past, 4);
+      uPastFloor.value.fromArray(room.past, 8);
+    }
+    return room.left > 0;
   }
 
   /** One scene may serve several sections: it lists them in `sections`. */

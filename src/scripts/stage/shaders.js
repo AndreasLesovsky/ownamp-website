@@ -19,28 +19,32 @@ export const shared = {
   uAccent: { value: null }, // colour of the look
   uAccentGain: { value: 0 },
   uView: { value: null }, // size of the drawing buffer
+  // The room of the scene: where the floor begins, and its light.
   uHorizon: { value: 0.4 },
   uSpot: { value: null }, // centre and radius of the light on the wall
   uPool: { value: null }, // centre and radius of the light on the floor
   uShade: { value: 0 }, // darkens the whole ground, for scenes that need black
+  // The room of the scene before, and how much of it is still to be seen.
+  uPast: { value: 0 },
+  uPastSpot: { value: null },
+  uPastPool: { value: null },
+  uPastFloor: { value: null }, // its horizon and its shade
 };
 
 export const groundGlsl = /* glsl */ `
-uniform vec2 uView;
-uniform float uHorizon, uFinish, uShade, uAccentGain;
-uniform vec4 uSpot, uPool;
+uniform vec2 uView, uPastFloor;
+uniform float uHorizon, uFinish, uShade, uAccentGain, uPast;
+uniform vec4 uSpot, uPool, uPastSpot, uPastPool;
 uniform vec3 uAccent;
 
 float grain(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
-// Wall and floor of the finish, as the visitor sees them (sRGB, not tone mapped).
-vec3 ground(vec2 pixel) {
-  vec2 uv = pixel / uView;
-  float wallHeight = smoothstep(uHorizon, 1.0, uv.y);
-  float floorDepth = smoothstep(uHorizon, 0.0, uv.y);
-  float aspect = uView.x / uView.y;
-  float spot = 1.0 - smoothstep(0.0, 1.0, length((uv - uSpot.xy) / uSpot.zw));
-  float pool = 1.0 - smoothstep(0.0, 1.0, length((uv - uPool.xy) / uPool.zw));
+vec3 room(vec2 uv, float horizon, vec4 spotAt, vec4 poolAt, float shade) {
+  float wallHeight = clamp((uv.y - horizon) / max(1.0 - horizon, 0.001), 0.0, 1.0);
+  float floorDepth = clamp((horizon - uv.y) / max(horizon, 0.001), 0.0, 1.0);
+  wallHeight *= wallHeight * (3.0 - 2.0 * wallHeight); floorDepth *= floorDepth * (3.0 - 2.0 * floorDepth);
+  float spot = 1.0 - smoothstep(0.0, 1.0, length((uv - spotAt.xy) / spotAt.zw));
+  float pool = 1.0 - smoothstep(0.0, 1.0, length((uv - poolAt.xy) / poolAt.zw));
   spot *= spot; pool *= pool;
 
   // A faint accent (Hi-Fi) stays in the lamps; a strong one colours the room.
@@ -52,9 +56,15 @@ vec3 ground(vec2 pixel) {
   vec3 lightFloor = mix(vec3(0.765, 0.776, 0.796), vec3(0.886, 0.894, 0.906), floorDepth);
   lightFloor = mix(lightFloor, vec3(0.93, 0.935, 0.945), pool * 0.5);
 
-  float edge = smoothstep(uHorizon - 0.0016, uHorizon + 0.0016, uv.y);
-  vec3 color = mix(mix(darkFloor, darkWall, edge), mix(lightFloor, lightWall, edge), uFinish);
-  color *= 1.0 - uShade;
+  float edge = smoothstep(horizon - 0.0016, horizon + 0.0016, uv.y);
+  return mix(mix(darkFloor, darkWall, edge), mix(lightFloor, lightWall, edge), uFinish) * (1.0 - shade);
+}
+
+// Wall and floor of the finish, as the visitor sees them (sRGB, not tone mapped).
+vec3 ground(vec2 pixel) {
+  vec2 uv = pixel / uView;
+  vec3 color = room(uv, uHorizon, uSpot, uPool, uShade);
+  if (uPast > 0.0) color = mix(color, room(uv, uPastFloor.x, uPastSpot, uPastPool, uPastFloor.y), uPast);
   // One step of noise hides the bands a dark gradient has on 8-bit displays.
   return color + (grain(pixel) - 0.5) / 255.0;
 }

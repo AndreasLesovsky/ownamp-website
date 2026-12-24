@@ -121,7 +121,7 @@ export const recordMaterial = ({ spine = 0 } = {}) => material({
         float facing = pow(1.0 - abs(dot(viewDir(), normalize(vTurn * n))), 3.0);
         picture = picture * (1.0 - uDim) + developed(studio(r, 0.05)) * (0.02 + 0.22 * facing) * uGloss;
         // Broad highlight of the glass, as the app draws it over the artwork.
-        picture += 0.055 * uGloss * smoothstep(0.62, 0.0, vFace.x + (1.0 - vFace.y)) * (1.0 - uDim);
+        picture += 0.055 * uGloss * (1.0 - smoothstep(0.0, 0.62, vFace.x + (1.0 - vFace.y))) * (1.0 - uDim);
         picture = mix(picture, vec3(0.045), step(border, uFrame.x + uFrame.y) * step(0.0001, uFrame.y));
         picture = mix(picture, platinum, step(border, uFrame.x));
         color = mix(color, picture, front);
@@ -285,7 +285,7 @@ export const nameMaterial = (texture) => material({
     void main() {
       float letter = texture2D(uText, vUv).a;
       float h = (vUv.y - 0.24) / 0.7;
-      vec3 metal_ = mix(vec3(0.36, 0.38, 0.41), vec3(0.8, 0.82, 0.85), smoothstep(0.42, 0.0, h));
+      vec3 metal_ = mix(vec3(0.36, 0.38, 0.41), vec3(0.8, 0.82, 0.85), 1.0 - smoothstep(0.0, 0.42, h));
       metal_ = mix(metal_, mix(vec3(0.6, 0.62, 0.65), vec3(1.0), smoothstep(0.44, 0.95, h)), smoothstep(0.425, 0.445, h));
       vec3 lacquer = mix(vec3(0.05, 0.052, 0.06), vec3(0.16, 0.165, 0.18), smoothstep(0.445, 1.0, h)) * smoothstep(0.0, 0.03, abs(h - 0.435) + 0.02);
       show(mix(metal_, lacquer, uFinish), letter * uPresence);
@@ -352,7 +352,7 @@ export const visualMaterial = () => material({
         vec3 second = texture2D(uSecond, (uv + vec2(0.0, (1.0 - change) * 0.25) - 0.5) * uSecondFit + 0.5).rgb;
         vec3 picture = (uv.y < change ? second : first) * uPower;
         // A soft shade behind the name in the lower part of the full picture.
-        picture *= 1.0 - 0.5 * open * smoothstep(0.5, 0.0, uv.y);
+        picture *= 1.0 - 0.5 * open * (1.0 - smoothstep(0.0, 0.5, uv.y));
         color = mix(color, picture, inside);
       }
       // Polished edge around the openings.
