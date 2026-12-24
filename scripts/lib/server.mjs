@@ -26,6 +26,12 @@ export async function writeServer({ texts, legal }) {
   }
 }
 
+// The visualizer preset Blue Planet is made with pictures in the public domain; the star map asks for this line.
+const pictures = `The visualizer preset Blue Planet shows pictures by NASA: Blue Marble: Next Generation (NASA Earth Observatory, Reto Stöckli)
+and Black Marble 2016 (NASA Earth Observatory, Joshua Stevens, with Suomi NPP VIIRS data from Miguel Román, NASA GSFC),
+in front of a star map by NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC.
+NASA does not endorse this website or OwnAmp.`;
+
 /** One text file with the licences of everything the website is built from. */
 export async function writeLicenses() {
   const parts = [
@@ -37,5 +43,5 @@ export async function writeLicenses() {
     ['DSEG (font)', 'src/fonts/licenses/DSEG-OFL.txt'],
   ];
   const texts = await Promise.all(parts.map(async ([name, file]) => `${name}\n${'='.repeat(name.length)}\n\n${(await fs.readFile(path.join(root, file), 'utf8')).trim()}\n`));
-  await write('licenses.txt', `Open-source software and fonts on this website\n\nGSAP is used under the GSAP Standard License: https://gsap.com/standard-license/\n\n\n${texts.join('\n\n')}`);
+  await write('licenses.txt', `Open-source software and fonts on this website\n\nGSAP is used under the GSAP Standard License: https://gsap.com/standard-license/\n\n${pictures}\n\n\n${texts.join('\n\n')}`);
 }

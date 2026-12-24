@@ -39,9 +39,13 @@ export class WatchScene {
   #steps = [];
   #screens = {};
 
-  /** `pictures`: phone { black, silver }, watch { player, steps[] }; `covers`: textures shared with the shelf. */
-  constructor(pictures, covers) {
+  /**
+   * `pictures`: phone { black, silver }, watch { receiving, player, steps[] }, those of the watch per `size`;
+   * `covers`: textures shared with the shelf.
+   */
+  constructor(pictures, covers, size) {
     this.pictures = pictures;
+    this.size = size;
     this.covers = covers;
   }
 
@@ -77,17 +81,18 @@ export class WatchScene {
 
   async load(renderer, silver) {
     const take = async (url) => {
-      const texture = await loadTexture(url);
-      await upload(renderer, texture);
+      const texture = await loadTexture(url).catch(() => null);
+      if (texture) await upload(renderer, texture);
       this.stage?.wake();
       return texture;
     };
     const key = silver ? 'silver' : 'black';
     this.#screens[key] ??= await take(this.pictures.phone[key]);
     if (this.#steps.length) return;
-    this.#steps = [await take(this.pictures.watch.receiving)];
-    for (const url of this.pictures.watch.steps) this.#steps.push(await take(url));
-    this.player = await take(this.pictures.watch.player);
+    const { receiving, steps, player } = this.pictures.watch;
+    this.#steps = [await take(receiving[this.size])];
+    for (const step of steps) this.#steps.push(await take(step[this.size]));
+    this.player = await take(player[this.size]);
   }
 
   update(progress, state, stage) {

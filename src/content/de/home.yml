@@ -93,7 +93,7 @@ visualizer:
     - { id: aurora, name: Aurora, alt: "Grüne Polarlichter über dunklen Hügeln" }
     - { id: fractal-bloom, name: Fractal Bloom, alt: "Blüte aus blauen und violetten Blättern, die aus einer hellen Mitte wächst" }
     - { id: pulse-city, name: Pulse City, alt: "Skyline bei Nacht, die Türme so hoch wie die Frequenzen, gespiegelt im Wasser" }
-    - { id: ocean-at-sunset, name: Ocean at Sunset, alt: "Tief stehende Sonne über glitzerndem Meer" }
+    - { id: blue-planet, name: Blue Planet, alt: "Die Erde, auf einer Seite Tag, auf der anderen Nacht mit den Lichtern der Städte" }
 
 watch:
   title: Das Smartphone bleibt im Spind

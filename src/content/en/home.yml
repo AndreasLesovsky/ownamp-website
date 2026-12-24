@@ -93,7 +93,7 @@ visualizer:
     - { id: aurora, name: Aurora, alt: "Green northern lights over dark hills" }
     - { id: fractal-bloom, name: Fractal Bloom, alt: "A flower of blue and violet petals that grows from a bright center" }
     - { id: pulse-city, name: Pulse City, alt: "A skyline at night, its towers as high as the frequencies, mirrored in water" }
-    - { id: ocean-at-sunset, name: Ocean at Sunset, alt: "A low sun over a glittering sea" }
+    - { id: blue-planet, name: Blue Planet, alt: "The Earth, one side in daylight, the other at night with the lights of its cities" }
 
 watch:
   title: Leave the phone in the locker
