@@ -5,6 +5,7 @@ const FLICK_WINDOW = 90; // ms of a gesture that decide its speed
 export function initDeck(scene, albums, { onAlbum }) {
   const view = document.querySelector('[data-deck]');
   const caption = document.querySelector('[data-deck-caption]');
+  const status = document.querySelector('[data-deck-status]');
   const [previous, next, open] = ['previous', 'next', 'open'].map((name) => document.querySelector(`[data-deck-${name}]`));
   const sheet = document.querySelector('[data-deck-album]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,6 +17,7 @@ export function initDeck(scene, albums, { onAlbum }) {
   /** Called whenever another album passes the middle. */
   function show(index) {
     if (index === current) return;
+    const first = current < 0;
     current = index;
     const { artist, album, tracks } = albums[index];
     caption.querySelector('strong').textContent = album;
@@ -32,11 +34,11 @@ export function initDeck(scene, albums, { onAlbum }) {
       return item;
     }));
     onAlbum(albums[index]);
-    // The place in the row is announced once the covers rest, not for every album that flies past.
+    // Screen readers hear of an album once the covers rest, not of every one that flies past.
     clearTimeout(spoken);
+    if (first) return;
     spoken = setTimeout(() => {
-      const text = caption.dataset.position.replace('{n}', index + 1).replace('{total}', albums.length).replace('{album}', album).replace('{artist}', artist);
-      view.setAttribute('aria-label', text);
+      status.textContent = status.dataset.position.replace('{n}', index + 1).replace('{total}', albums.length).replace('{album}', album).replace('{artist}', artist);
     }, 350);
   }
 

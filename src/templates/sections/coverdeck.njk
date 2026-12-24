@@ -13,10 +13,11 @@
     </div>
     <div class="deck-controls">
       <button class="round-key" type="button" data-deck-previous aria-label="{{ t.home.deck.previous }}">{{ ui.icon('skip-back') }}</button>
-      <p class="deck-caption" aria-live="polite" data-deck-caption data-position="{{ t.home.deck.position }}"><strong>{{ albums[0].album }}</strong><span>{{ albums[0].artist }}</span></p>
+      <p class="deck-caption" data-deck-caption><strong>{{ albums[0].album }}</strong><span>{{ albums[0].artist }}</span></p>
       <button class="round-key" type="button" data-deck-next aria-label="{{ t.home.deck.next }}">{{ ui.icon('skip-forward') }}</button>
       <button class="key key-sm" type="button" aria-expanded="false" aria-controls="deck-album" data-deck-open data-label-open="{{ t.home.deck.open }}" data-label-close="{{ t.home.deck.close }}">{{ t.home.deck.open }}</button>
     </div>
+    <p class="visually-hidden" role="status" data-deck-status data-position="{{ t.home.deck.position }}"></p>
     <p class="deck-hint">{{ t.home.deck.hint }} {{ t.home.deck.proof }}</p>
     <section class="deck-album" id="deck-album" aria-labelledby="deck-album-title" hidden data-deck-album>
       <p class="deck-album-cover" aria-hidden="true" data-deck-cover></p>
