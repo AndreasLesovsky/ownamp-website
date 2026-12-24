@@ -63,6 +63,12 @@ test('title and description fit into a search result and exist once', () => {
   none(problems);
 });
 
+test('the overview for AI assistants names every page', async () => {
+  const overview = await fs.readFile(path.join(dist, 'llms.txt'), 'utf8');
+  assert.deepEqual(all(overview, /^- \[[^\]]+\]\(([^)]+)\): \S/gm).sort(), indexed().map(({ url }) => site.origin + url).sort());
+  assert.doesNotMatch(overview, /<\w|&\w+;|undefined|\{\w/);
+});
+
 test('canonical, languages and sitemap agree', async () => {
   const sitemap = all(await fs.readFile(path.join(dist, 'sitemap.xml'), 'utf8'), /<loc>([^<]+)<\/loc>\s*(?:<lastmod|<image|<\/url)/g);
   const addresses = new Set(indexed().map(({ url }) => site.origin + url));

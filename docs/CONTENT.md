@@ -21,7 +21,7 @@ The file name is the id and the same in every language. The front matter:
 | Key | Meaning |
 | --- | --- |
 | `slug` | Address in this language. Never change it after publishing without a redirect in `src/static/.htaccess` |
-| `group`, `order` | Place in the overview |
+| `group`, `order` | Group in the overview and place among all guides. The first three stand large on the landing page: they are the reasons for OwnAmp |
 | `short`, `teaser` | Card and breadcrumb |
 | `title`, `description` | Search result, at most 62 and 160 characters |
 | `heading`, `answer` | Headline and the short answer below it |

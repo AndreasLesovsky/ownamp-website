@@ -50,4 +50,4 @@ The switch changes the calls to action, the availability texts on all pages and 
 RELEASE_STATUS=released npm run build
 ```
 
-Afterwards tell search engines: submit `https://own-amp.app/sitemap.xml` in the Google Search Console and in the Bing Webmaster Tools.
+Afterwards tell search engines: submit `https://own-amp.app/sitemap.xml` in the Google Search Console and in the Bing Webmaster Tools. For AI assistants the build writes the same pages with the facts about the app into `llms.txt`; there is nothing to submit.

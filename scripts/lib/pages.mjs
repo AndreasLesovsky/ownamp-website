@@ -34,6 +34,9 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
     return entry;
   };
 
+  // Preview in social networks and in search results.
+  const previewOf = (id) => images[`stage/${stills[id]}-dark`]?.preview ?? assets['og.jpg'];
+
   env.addFilter('absolute', (url) => (isExternal(url) ? url : new URL(url, site.origin).href));
   env.addFilter('srcset', (entry) => entry.variants.map(({ url, width }) => `${url} ${width}w`).join(', '));
   env.addFilter('json', (value) => new nunjucks.runtime.SafeString(JSON.stringify(value, null, 2).replaceAll('<', '\\u003c')));
@@ -62,8 +65,7 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
       hasPage: (id) => Boolean(pageOf(id)?.slugs[code] !== undefined),
       path: pathOf(page.id, code),
       still: stills[page.id] ?? null,
-      // Preview in social networks and in search results.
-      preview: images[`stage/${stills[page.id]}-dark`]?.preview ?? assets['og.jpg'],
+      preview: previewOf(page.id),
       guides: pages.filter((entry) => entry.type === 'guide' && entry.versions[code]).map((entry) => ({ id: entry.id, url: pathOf(entry.id, code), still: stills[entry.id], ...entry.versions[code] })),
       alternates: site.languages.filter((entry) => page.slugs[entry.code] !== undefined).map((entry) => ({ ...entry, url: pathOf(page.id, entry.code) })),
       year: new Date().getFullYear(),
@@ -78,7 +80,7 @@ export function createRenderer({ texts, pages, images, assets, icons, legal, alb
       // These methods print their own space, and nothing at all when there is nothing to say.
       .replace(/ (<\?= \$form->(?:selected|invalid)\()/g, '$1');
   }
-  return Object.assign(render, { pathOf });
+  return Object.assign(render, { pathOf, previewOf });
 }
 
 /** Where a page is written: `/de/ratgeber/x/` -> de/ratgeber/x/index.html */

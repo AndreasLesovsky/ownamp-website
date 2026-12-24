@@ -64,8 +64,11 @@ async function build() {
   for (const { page, code, html } of rendered) await write(outputOf(page, code), html.replace(/%STYLE-\w+%/g, (name) => styles[name]));
 
   await writeSeoFiles({
-    icons,
-    entries: rendered.filter(({ page }) => page.index !== false).map(({ page, code }) => ({ url: render.pathOf(page.id, code), lastmod: page.versions?.[code]?.updated ?? null, picture: assets['og.jpg'] })),
+    icons, texts,
+    entries: rendered.filter(({ page }) => page.index !== false).map(({ page, code }) => {
+      const { title, description, updated } = page.versions?.[code] ?? page.meta(texts[code]);
+      return { code, title, description, url: render.pathOf(page.id, code), lastmod: updated ?? null, picture: render.previewOf(page.id) };
+    }),
   });
   await Promise.all([writeServer({ texts, legal }), writeLicenses()]);
 

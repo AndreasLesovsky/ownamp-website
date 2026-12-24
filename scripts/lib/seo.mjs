@@ -1,10 +1,37 @@
-// sitemap.xml, robots.txt and the web app manifest.
+// sitemap.xml, robots.txt, llms.txt and the web app manifest.
 import site from '../../site.config.mjs';
 import { write } from './files.mjs';
 
 const absolute = (url) => new URL(url, site.origin).href;
 
-export async function writeSeoFiles({ entries, icons }) {
+const plain = (html) => String(html).replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&');
+
+/** An overview in Markdown for AI assistants, made of the texts of the website. */
+function overview({ entries, texts }) {
+  const [first, ...others] = site.languages;
+  const { home, site: frame } = texts[first.code];
+  const links = (code) => entries.filter((entry) => entry.code === code).map(({ url, title, description }) => `- [${title}](${absolute(url)}): ${description}`).join('\n');
+  return `# ${site.name}
+
+> ${home.meta.description}
+
+${plain(site.release.status === 'released' ? frame.availability.released : frame.availability.beta)}
+
+## ${home.specs.title}
+
+${home.specs.rows.map(({ name, value }) => `- ${name}: ${plain(value)}`).join('\n')}
+
+## ${home.faq.title}
+
+${home.faq.items.map(({ q, a }) => `- ${q} ${plain(a)}`).join('\n')}
+
+## Pages
+
+${links(first.code)}
+${others.map(({ code, label }) => `\n## ${label}\n\n${links(code)}\n`).join('')}`;
+}
+
+export async function writeSeoFiles({ entries, icons, texts }) {
   const urls = entries.map(({ url, lastmod, picture }) => [
     '  <url>',
     `    <loc>${absolute(url)}</loc>`,
@@ -18,6 +45,7 @@ ${urls.join('\n')}
 </urlset>
 `);
   await write('robots.txt', `User-agent: *\nDisallow:\n\nSitemap: ${absolute('/sitemap.xml')}\n`);
+  await write('llms.txt', overview({ entries, texts }));
   await write('site.webmanifest', `${JSON.stringify({
     name: site.name, short_name: site.name, start_url: '/', display: 'browser', background_color: '#050506', theme_color: '#050506',
     icons: [
