@@ -4,7 +4,7 @@ import { write } from './files.mjs';
 
 const absolute = (url) => new URL(url, site.origin).href;
 
-const plain = (html) => String(html).replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&');
+const plain = (html) => String(html).replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ').replaceAll('&amp;', '&');
 
 /** An overview in Markdown for AI assistants, made of the texts of the website. */
 function overview({ entries, texts }) {
@@ -23,7 +23,7 @@ ${home.specs.rows.map(({ name, value }) => `- ${name}: ${plain(value)}`).join('\
 
 ## ${home.faq.title}
 
-${home.faq.items.map(({ q, a }) => `- ${q} ${plain(a)}`).join('\n')}
+${home.faq.items.map(({ q, a, beta, released }) => `- ${q} ${plain(a ?? (site.release.status === 'released' ? released : beta))}`).join('\n')}
 
 ## Pages
 

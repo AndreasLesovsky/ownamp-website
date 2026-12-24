@@ -86,7 +86,7 @@ questions:
 <p>Then check “Tracks on watch” to see what has arrived, and send the rest.</p>
 
 <h2>How to send albums, tracks and playlists with OwnAmp</h2>
-<p>OwnAmp sends what you pick for a run or the gym to its own watch app, which plays it <a href="{{ url('music-on-wear-os-without-phone') }}">without the phone</a>. {{ t.site.availability.released if released else t.site.availability.beta }}</p>
+<p>OwnAmp sends what you pick for a run or the gym to its own watch app, which plays it <a href="{{ url('music-on-wear-os-without-phone') }}">without the phone</a>.{% if not released %} It’s still in beta and comes to Google Play after that.{% endif %}</p>
 <ol>
   <li>Install it on the phone (Android&nbsp;13 or later, with Google Play services) and on the watch (Wear OS&nbsp;5.1 or later).</li>
   <li>Open the menu of an album, a track or a playlist and tap “Send to the watch.” The entry appears once the phone has found the app on the watch.</li>

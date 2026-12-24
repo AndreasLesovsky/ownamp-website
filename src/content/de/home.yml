@@ -13,7 +13,7 @@ hero:
   panel: Theme wählen
   mark_alt: "Das Logo von OwnAmp: eine Reihe Albumcover aus poliertem Platin, aus dem vordersten ist ein Play-Symbol ausgeschnitten."
   digits: AUTO +3,5
-  display: Preamp, Titel für Titel gemessen
+  display: Preamp, Titel für Titel
   looks: { nano: Nano, retro: Retro 2000, hifi: Hi-Fi, ambient: Ambient }
 
 story:
@@ -43,8 +43,8 @@ themes:
   title: Vier Player in einem
   lead: Jedes Theme verändert die ganze App, sogar den Winkel der Cover, und die Widgets ziehen mit. Alle vier gibt es in Hell und Dunkel.
   items:
-    nano: { name: Nano, text: "Silberne Tasten, feine Schrift und Cover, die über ihrem Spiegelbild schweben. Das ruhigste der vier Themes und ab Werk eingestellt.", alt: "Wiedergabe im Theme Nano: ein großes Cover, dünne Schrift und silberne Tasten" }
-    retro: { name: Retro 2000, text: "Metall in Anthrazit, grünes LCD und Segmentziffern. So sahen Musikplayer um 2000 am PC aus, nur nimmst du hier den Finger statt der Maus.", alt: "Wiedergabe im Theme Retro 2000: ein grünes LCD mit Segmentziffern und Pegelanzeige" }
+    nano: { name: Nano, text: "Silberne Tasten, feine Schrift und Cover, die sich im Boden spiegeln. Das ruhigste der vier Themes und ab Werk eingestellt.", alt: "Wiedergabe im Theme Nano: ein großes Cover, dünne Schrift und silberne Tasten" }
+    retro: { name: Retro 2000, text: "Gebürstetes Metall, grünes LCD und Segmentziffern. So sahen Musikplayer um 2000 am PC aus, nur nimmst du hier den Finger statt der Maus.", alt: "Wiedergabe im Theme Retro 2000: ein grünes LCD mit Segmentziffern und Pegelanzeige" }
     hifi: { name: Hi-Fi, text: "Poliertes Chrom, gravierte Schrift und bernsteinfarbene Anzeigen, wie auf der Frontplatte eines großen Verstärkers.", alt: "Wiedergabe im Theme Hi-Fi: Chromtasten und ein bernsteinfarbenes Display, das auch die Verstärkung des Preamps zeigt" }
     ambient: { name: Ambient, text: "Kein Rahmen, keine Schnörkel. Die Farben kommen vom Cover des Albums, das gerade läuft.", alt: "Wiedergabe im Theme Ambient: Farben, die aus dem Albumcover stammen" }
 
@@ -85,7 +85,7 @@ sound:
 
 visualizer:
   title: Musik zum Anschauen
-  lead: Der Visualizer baut aus den Frequenzen eine Skyline und lässt Polarlichter zur Melodie tanzen. Jedes der 31 Presets folgt der Musik, die gerade läuft.
+  lead: "Der Visualizer macht aus den Frequenzen Berge, Polarlichter oder eine ganze Stadt. Alle 31 Presets bewegen sich zur Musik, die gerade läuft."
   own: Alle 31 Presets sind eigens für OwnAmp geschrieben. MilkDrop-Presets im .milk-Format kannst du aus einem Ordner oder einer ZIP-Datei hinzufügen.
   pause: Animation anhalten
   resume: Animation fortsetzen
@@ -100,7 +100,7 @@ watch:
   title: Das Handy bleibt im Spind
   lead: "Im Gym oder beim Laufen reichen Uhr und Kopfhörer. OwnAmp für Wear OS spielt ohne Handy, was du vorher auf die Uhr geschickt hast: einzelne Titel, Playlists oder ganze Alben."
   beats:
-    - { title: Musik fürs Training, text: "Such dir ein Album, eine Playlist oder ein paar Titel aus und tippe im Menü auf „An die Uhr senden“. Den Rest macht die App." }
+    - { title: Musik fürs Training, text: "Öffne das Menü eines Albums, einer Playlist oder eines Titels und tippe auf „An die Uhr senden“. Den Rest macht die App." }
     - { title: Unverändert auf die Uhr, text: "Die Dateien kommen per Bluetooth und in voller Qualität an. Die Uhr prüft jede einzelne, bevor du sie abspielen kannst." }
     - { title: "Handy weg, Musik an", text: "Mit der Lünette oder Krone blätterst du durch die Alben und regelst die Lautstärke. Pause, nächster Titel, Zufallswiedergabe, das geht alles am Handgelenk." }
   note: "Für Uhren ab Wear\u00a0OS\u00a05.1. Du zahlst einmal, für Smartphone und Uhr zusammen."
@@ -108,24 +108,24 @@ watch:
 
 everyday:
   title: Was OwnAmp sonst noch kann
-  lead: Vieles davon benutzt du jeden Tag. Da muss es einfach funktionieren.
+  lead: "Vom Widget bis zum Sleep-Timer: lauter Dinge, die im Alltag praktisch sind."
   items:
     widgets: { title: Der ganze Player als Widget, text: "Drei Größen, immer im Theme der App. Die größte füllt eine ganze Seite, mit Cover, Tasten, Fortschrittsbalken und Preamp.", alt: "Ganzseitiges Widget von OwnAmp auf dem Startbildschirm" }
     gapless: { title: Lückenlose Wiedergabe, text: "Livealben und Mixe laufen durch, ohne Pause zwischen den Titeln eines Albums." }
-    formats: { title: Von MP3 bis FLAC, text: "MP3, FLAC, WAV, AAC und M4A, Ogg Vorbis und Opus, auch in Hi-Res." }
+    formats: { title: Von MP3 bis FLAC, text: "MP3, FLAC, WAV, AAC und M4A, Ogg Vorbis und Opus. FLAC und WAV auch in Hi-Res." }
     car: { title: Android Auto, text: "Alben, Künstler und Playlists im Auto, mit Covern und Suche." }
     search: { title: Sprachsuche ohne Cloud, text: "Du tippst oder sprichst, OwnAmp durchsucht die ganze Bibliothek. Was du sagst, erkennt das Handy selbst." }
     lists: { title: "Playlists, die sich selbst füllen", text: "Zuletzt hinzugefügt, zuletzt gespielt, meistgespielt: Diese Listen führt die App für dich. Dazu kommen deine Favoriten und eigene Playlists." }
     statistics: { title: Deine Hörstatistik, text: "Hörzeit, Wiedergaben und wie viel von deiner Bibliothek du schon gehört hast. Das alles bleibt auf dem Handy." }
-    tags: { title: Tags bearbeiten, text: "Titel, Künstler und Album korrigierst du direkt in der Datei. Bis alles gespeichert ist, hebt die App eine Sicherungskopie auf." }
-    timer: { title: Sleep-Timer, text: "Du stellst die Zeit ein, danach geht die Musik von selbst aus." }
+    tags: { title: Tags bearbeiten, text: "Titel, Künstler und Album korrigierst du direkt in der Datei, bei MP3, FLAC, M4A und Ogg Vorbis. Bis alles gespeichert ist, hebt die App eine Sicherungskopie auf." }
+    timer: { title: Sleep-Timer, text: "Stell ein, wie lange die Musik noch laufen soll. Danach geht sie von selbst aus." }
     bluetooth:
       title: Automatisch weiterspielen
       text: "Wenn sich ein Bluetooth-Gerät wieder verbindet, läuft die Musik weiter oder bleibt pausiert. Das legst du für jedes Gerät einmal fest."
       rules:
         - { name: Kopfhörer, state: weiterspielen, active: true }
         - { name: Auto, state: weiterspielen, active: true }
-        - { name: Küchenlautsprecher, state: pausiert lassen, active: false }
+        - { name: Küchenradio, state: pausiert lassen, active: false }
 
 principles:
   title: Das fehlt mit Absicht
@@ -137,23 +137,23 @@ principles:
 specs:
   title: Technische Daten
   rows:
-    - { name: System, value: "Ab Android 13, Uhr-App ab Wear OS 5.1" }
+    - { name: System, value: "Ab Android\u00a013, Uhr-App ab Wear\u00a0OS\u00a05.1" }
     - { name: Formate, value: "MP3, FLAC, WAV, AAC/M4A, Ogg Vorbis, Opus" }
     - { name: Ansichten, value: "CoverDeck, Künstler, Alben, Titel, Ordner" }
-    - { name: Preamp, value: "Original, Manuell und Auto-Maximum (bis −1 dBTP, höchstens +12 dB)" }
-    - { name: Equalizer, value: "10 Bänder, 31 Hz bis 16 kHz, ±12 dB in Schritten von 0,5 dB, 17 Presets" }
+    - { name: Preamp, value: "Original, Manuell und Auto-Maximum (bis −1\u00a0dBTP, höchstens +12\u00a0dB)" }
+    - { name: Equalizer, value: "10\u00a0Bänder, 31\u00a0Hz bis 16\u00a0kHz, ±12\u00a0dB in Schritten von 0,5\u00a0dB, 17\u00a0Presets" }
     - { name: True Peak, value: "16-fache Überabtastung nach ITU-R BS.1770" }
-    - { name: Visualizer, value: "31 Presets, bis zu 120 Bilder pro Sekunde, Import von .milk-Presets" }
+    - { name: Visualizer, value: "31\u00a0Presets, bis zu 120\u00a0Bilder pro Sekunde, Import von .milk-Presets" }
     - { name: Themes, value: "Nano, Retro 2000, Hi-Fi, Ambient, jeweils hell und dunkel" }
     - { name: Widgets, value: "Kompakt, Mittel, Ganze Seite" }
-    - { name: Uhr, value: "Spielt eigenständig über Bluetooth-Kopfhörer; Übertragung vom Smartphone mit rund 10 MB pro Minute" }
+    - { name: Uhr, value: "Spielt eigenständig über Bluetooth-Kopfhörer; Übertragung vom Smartphone mit rund 10\u00a0MB pro Minute" }
     - { name: Berechtigungen, value: "Kein Internetzugriff; die Musikordner wählst du selbst aus" }
     - { name: Sprachen, value: "Deutsch, Englisch" }
     - { name: Preis, value: "Einmaliger Kauf für Smartphone und Uhr, kein Abo" }
 
 guides:
   title: Ratgeber
-  lead: Kurze Antworten auf praktische Fragen, von der CD im Regal bis zur Musik auf der Uhr.
+  lead: Antworten auf praktische Fragen, von der CD im Regal bis zur Musik auf der Uhr.
   all: Alle Ratgeber
 
 faq:
@@ -166,21 +166,21 @@ faq:
     - { q: Was macht Auto-Maximum?, a: "Dieser Modus des Preamps hebt den Pegel eines Titels oder eines ganzen Albums an, bis der gemessene True Peak bei −1\u00a0dBTP liegt, höchstens aber um 12\u00a0dB. Zu laute Titel senkt er ab. Komprimiert wird nichts, die Dynamik bleibt also, wie sie ist." }
     - { q: "Wie kommt die Musik auf die Uhr, wenn OwnAmp nicht ins Internet darf?", a: "Über die Verbindung, die Android ohnehin zwischen Smartphone und Uhr hält. OwnAmp sendet nur, solange die beiden direkt verbunden sind, in der Praxis also über Bluetooth. Ist Bluetooth nicht verfügbar, kann diese Verbindung laut Google auch über Google-Server laufen, Ende-zu-Ende-verschlüsselt. OwnAmp vermeidet das, soweit eine App das kann." }
     - { q: Kann ich eigene Visualizer-Presets verwenden?, a: "Ja. Du kannst .milk-Presets samt Texturen aus einem Ordner oder einer ZIP-Datei importieren. Manche sehen anders aus als im Original, und was sich nicht laden lässt, überspringt die App." }
-    - { q: Was kostet OwnAmp?, a: "Du zahlst einmal, für Smartphone und Uhr zusammen. Ein Abo oder In-App-Käufe gibt es nicht." }
+    - { q: Was kostet OwnAmp?, beta: "Der Preis steht noch nicht fest. Sicher ist: Du zahlst einmal, für Smartphone und Uhr zusammen. Ein Abo oder In-App-Käufe gibt es nicht.", released: "Den Preis siehst du bei Google Play. Du zahlst ihn einmal, für Smartphone und Uhr zusammen. Ein Abo oder In-App-Käufe gibt es nicht." }
 
 contact:
   title_beta: Betatester werden
   title_released: Schreib mir
-  lead_beta: "Bevor OwnAmp bei Google Play erscheint, testet eine kleine Gruppe die App auf ihren eigenen Geräten. Du hast Musikdateien und ein Android-Handy? Dann mach mit."
+  lead_beta: "Bevor OwnAmp bei Google Play erscheint, testet eine kleine Gruppe die App auf ihren eigenen Geräten. Du hast Musikdateien und ein Handy ab Android\u00a013? Dann mach mit."
   lead_released: Fragen, Wünsche, ein Fehler in der App? Ich lese jede Nachricht selbst.
   required: Felder mit * sind Pflichtfelder.
   fields:
     subject: { label: Betreff, placeholder: Bitte wählen }
-    name: { label: Name, help: Freiwillig. }
+    name: { label: Name }
     email: { label: E-Mail, help: An diese Adresse antworte ich dir. }
     google: { label: E-Mail deines Google-Kontos, help: "Dieses Konto schalte ich bei Google Play für den Betatest frei. Lass das Feld leer, wenn es dieselbe Adresse ist wie oben." }
-    devices: { label: Deine Geräte, help: "Zum Beispiel Galaxy S25 und Galaxy Watch7. Freiwillig." }
-    message: { label: Nachricht, help_beta: "Womit hörst du bisher Musik, und was fehlt dir dabei? Freiwillig." }
+    devices: { label: Deine Geräte, help: Zum Beispiel Galaxy S25 und Galaxy Watch7. }
+    message: { label: Nachricht, help_beta: "Womit hörst du bisher Musik, und was fehlt dir dabei?" }
   subjects:
     beta: Beim Betatest mitmachen
     question: Frage zu OwnAmp
