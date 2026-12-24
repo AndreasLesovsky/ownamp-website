@@ -22,15 +22,15 @@
   }
 
   .eq-display {
-    height: clamp(11rem, 24vw, 18rem);
+    --reading: 4.5rem; // height of the reading; the curve runs below it
+    height: clamp(14rem, 25vw, 20rem);
 
-    .eq-curve, .eq-spectrum { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @media (width >= 768px) { --reading: 5.5rem; }
+
+    .eq-curve, .eq-spectrum { position: absolute; inset: var(--reading) 0 0; width: 100%; height: calc(100% - var(--reading)); }
     .eq-grid { stroke: var(--amp-glow-soft); stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; }
     .eq-line { fill: none; stroke: var(--amp-glow); stroke-width: 2.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px color-mix(in oklch, var(--amp-glow) 60%, transparent)); }
     .eq-fill { fill: var(--amp-glow); opacity: .1; }
-
-    // Narrow, the curve runs below the reading instead of through it.
-    @media (width < 768px) { height: 14rem; .eq-curve, .eq-spectrum { top: 4.5rem; height: calc(100% - 4.5rem); } }
   }
 
   .eq-readout {

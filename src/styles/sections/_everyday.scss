@@ -101,31 +101,32 @@
   }
 
   // A key to speak to, with its sound going out.
+  // A key in rings of sound, which fade before they reach the text.
   .tile-search {
     min-height: 23rem;
 
+    .mic { position: relative; display: grid; flex: 1; place-items: center; margin: 1.5rem 0 0; }
+
     .icon {
       position: relative;
-      z-index: 1;
       width: 6.5rem;
       height: 6.5rem;
-      margin: auto;
       padding: 2rem;
       stroke-width: 1.6;
       color: #0b0c0e;
       background: var(--amp-knob);
       border-radius: 50%;
       box-shadow: 0 0 0 1px #6d7177, 0 18px 30px -14px #000;
-      translate: 0 1rem;
     }
 
-    &::after {
+    .mic::before {
+      --reach: 18rem;
       content: '';
       position: absolute;
-      inset: auto -4rem -7rem;
-      aspect-ratio: 1;
+      inset: calc(50% - var(--reach)) calc(50% - var(--reach));
       background: repeating-radial-gradient(circle, transparent 0 1.625rem, var(--fg-4) 1.6875rem, transparent 1.75rem);
-      mask: radial-gradient(circle, #000 20%, transparent 60%);
+      mask: radial-gradient(circle, #000 20%, transparent 62%), linear-gradient(transparent calc(50% - 6rem), #000 50%);
+      mask-composite: intersect;
     }
   }
 
@@ -170,9 +171,11 @@
     list-style: none;
     color: var(--fg-2);
 
-    li { display: flex; gap: .875rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--amp-hairline); }
+    li { display: flex; gap: .625rem; align-items: center; padding: .625rem 0; text-align: right; border-top: 1px solid var(--amp-hairline); }
     li::before { content: ''; flex: none; width: .5625rem; height: .5625rem; background: #4a3a17; border-radius: 50%; box-shadow: 0 0 0 2.5px #0d0a04; }
     .active::before { background: var(--amp-glow); box-shadow: 0 0 0 2.5px #0d0a04, 0 0 12px 2px color-mix(in oklch, var(--amp-glow) 65%, transparent); }
-    strong { min-width: 9.5em; font-weight: 600; color: var(--fg-body); }
+    strong { flex: 1; font-weight: 600; text-align: left; color: var(--fg-body); }
+
+    @media (width >= 768px) { li { gap: .875rem; text-align: left; } strong { flex: 0 0 9.5em; } }
   }
 }

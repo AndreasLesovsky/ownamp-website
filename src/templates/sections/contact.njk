@@ -33,7 +33,7 @@
         </select>
         <p class="invalid-feedback" id="contact-subject-error"><?= $form->error('subject') ?></p>
       </div>
-      {{ field('name', autocomplete='name', maxlength=80, help=c.fields.name.help) }}
+      {{ field('name', autocomplete='name', maxlength=80) }}
       {{ field('email', type='email', required=true, autocomplete='email', maxlength=190, help=c.fields.email.help) }}
       {% if not released %}
       {{ field('google', type='email', autocomplete='off', maxlength=190, help=c.fields.google.help) }}

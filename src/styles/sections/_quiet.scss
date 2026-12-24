@@ -13,7 +13,7 @@
     list-style: none;
 
     li { @include display(max(min(12vw, 3rem), min(10.4vw, 10.2rem))); line-height: .98; }
-    li:not(.principles-permission) { @include black { width: fit-content; padding-right: .06em; @include platinum-type; } }
+    li:not(.principles-permission) { @include black { width: fit-content; margin-bottom: -.06em; padding: 0 .06em .06em 0; @include platinum-type; } }
   }
 
   .principles-permission { text-decoration: underline; text-decoration-color: #ffb629; text-decoration-thickness: .055em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
@@ -73,6 +73,9 @@
 
     h3 { margin: 0; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); font-weight: 620; line-height: 1.3; letter-spacing: -.01em; }
   }
+
+  // Question and answer belong together: no line between them.
+  .faq [open] > .accordion-header { box-shadow: none; }
 
   .faq .accordion-body { max-width: 44em; padding: 0 3rem 1.5rem 0; font-size: 1.0625rem; color: var(--fg-2); p { margin: 0; } }
 }

@@ -141,21 +141,25 @@ $beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
     @media #{$beside} { grid-row: 1 / -1; grid-column: 1; }
   }
 
-  .album-open {
-    .deck-head, .deck-hint, .deck-caption, .deck-controls .round-key { visibility: hidden; opacity: 0; }
-    .deck-controls .key { z-index: 1; }
+  // The headline comes back when the cover has flown home. Its parts fade, because the scroll moves the whole.
+  .deck-head > *, .deck-hint > *, .deck-caption, .deck-controls .round-key {
+    transition: opacity .3s .25s, visibility .3s .25s;
+
+    .album-open & { visibility: hidden; opacity: 0; transition-delay: 0s; }
   }
 
-  .deck-caption, .deck-controls .round-key { transition: opacity .3s, visibility .3s; }
+  .album-open .deck-controls .key { z-index: 1; }
 
   .deck-album-title { margin: 1rem 0 0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem); font-weight: 640; letter-spacing: -.025em; line-height: 1.05; }
   .deck-album-artist { margin: .375rem 0 1.25rem; font-size: 1.125rem; color: var(--fg-2); }
 
+  // The list fades at its lower end, a hint that it goes on.
   .deck-tracks {
     max-height: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0 2.25rem;
     overflow-y: auto;
+    mask: linear-gradient(#000 calc(100% - 2.75rem), transparent);
     list-style: none;
     counter-reset: track;
     scrollbar-width: thin;

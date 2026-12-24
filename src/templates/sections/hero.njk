@@ -20,7 +20,7 @@
         {% endfor %}
       </fieldset>
       <div class="glass hero-glass" aria-hidden="true">
-        <p class="glass-digits">{{ t.home.hero.digits }}</p>
+        <p class="glass-digits">{{ t.home.hero.digits | replace(',', '<span class="comma">,</span>') | safe }}</p>
         <p class="glass-line">{{ t.home.hero.display }}</p>
         <span class="glass-bars" data-bars></span>
       </div>

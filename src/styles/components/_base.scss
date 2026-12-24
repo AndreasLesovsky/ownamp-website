@@ -57,8 +57,9 @@
     @include display(clamp(2.75rem, 6.6vw, 7rem));
   }
 
-  // The masks of the rising words leave room for descenders.
-  .word-mask { margin-bottom: -.18em; padding-bottom: .18em; }
+  // The masks of the rising words leave room for descenders, and for the last letter, which the tight spacing
+  // lets stand out of its word.
+  .word-mask { margin: 0 -.06em -.18em 0; padding: 0 .06em .18em 0; }
 
   .section-lead {
     max-width: 34em;

@@ -39,7 +39,7 @@ export function initEqualizer(form) {
   }
 
   function showGain(gain) {
-    form.querySelector('[data-eq-digits]').textContent = `${format.format(gain)} DB`;
+    form.querySelector('[data-eq-digits]').innerHTML = `${format.format(gain).replace(',', '<span class="comma">,</span>')} <span class="unit">dB</span>`;
     form.querySelector('[data-eq-gain]').textContent = Math.abs(gain) < 0.05 ? form.dataset.none : form.dataset.gain;
   }
 
