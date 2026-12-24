@@ -201,6 +201,14 @@ export class DeckDisplay {
     this.#drawn = null;
   }
 
+  /** Writes all texts again, because their font has arrived. */
+  rewrite() {
+    this.#titles.forEach((texture) => texture.dispose());
+    this.#titles.clear();
+    this.#said = null;
+    this.#drawn = null;
+  }
+
   /** What stands along the edge of a round display. */
   say(text) {
     if (!this.#message || text === this.#said) return;

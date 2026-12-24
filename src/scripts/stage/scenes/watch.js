@@ -35,6 +35,7 @@ export class WatchScene {
   sections = ['watch'];
   #flying = [];
   #interfaces = {};
+  #lettering = null;
 
   /**
    * `pictures`: addresses of the interfaces: phone { black, silver }, watch; `fonts` per weight; `texts` of the app.
@@ -77,14 +78,18 @@ export class WatchScene {
       this.stage?.wake();
       return texture;
     };
+    this.#lettering ??= loadLettering(this.fonts).then(() => {
+      this.phoneDeck.rewrite();
+      this.watchDeck.rewrite();
+      this.stage?.wake();
+    }, () => {});
     const finish = silver ? 'silver' : 'black';
     this.#interfaces[finish] ??= await take(this.pictures.phone[finish]);
     const { black, silver: bright } = this.#interfaces;
     if (black ?? bright) this.phoneDeck.setInterface(black ?? bright, bright ?? black);
     if (this.#interfaces.watch) return;
-    const [picture] = await Promise.all([take(this.pictures.watch), loadLettering(this.fonts).catch(() => {})]);
-    this.#interfaces.watch = picture;
-    this.watchDeck.setInterface(picture);
+    this.#interfaces.watch = await take(this.pictures.watch);
+    this.watchDeck.setInterface(this.#interfaces.watch);
     this.stage?.wake();
   }
 
