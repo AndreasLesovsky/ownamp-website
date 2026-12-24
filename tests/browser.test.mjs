@@ -166,6 +166,19 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     }
   }));
 
+  test('the page takes the look of a theme only while the section shows it', () => visit('/', {}, async (page) => {
+    await stage(page);
+    const look = () => page.evaluate(() => document.documentElement.dataset.look);
+    await go(page, 'themes', 0.4);
+    assert.equal(await look(), 'retro');
+    await go(page, 'faq', 0);
+    assert.equal(await look(), 'hifi', 'after a jump forwards');
+    await go(page, 'themes', 0.24);
+    assert.equal(await look(), 'nano');
+    await go(page, 'coverdeck', 0);
+    assert.equal(await look(), 'hifi', 'after a jump back');
+  }));
+
   test('the albums of the phone arrive on the watch', () => visit('/', {}, async (page) => {
     await stage(page);
     /** How colourful a square of the window is: the mean difference between the channels of a pixel. */

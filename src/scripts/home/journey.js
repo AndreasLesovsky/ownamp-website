@@ -149,12 +149,12 @@ async function addThemes(stage, looks) {
     name: card.querySelector('.theme-name').textContent,
     screens: { black: card.querySelector('.only-dark').dataset.texture, silver: card.querySelector('.only-light').dataset.texture },
   }));
-  // Whoever jumps out of the section leaves its look behind.
+  // Whoever jumps out of the section leaves its look behind, although the stage still follows for a moment.
   const reset = () => looks.present(null);
-  ScrollTrigger.create({ trigger: '.themes', start: 'top bottom', end: 'bottom top', onLeave: reset, onLeaveBack: reset });
+  const passage = ScrollTrigger.create({ trigger: '.themes', start: 'top bottom', end: 'bottom top', onLeave: reset, onLeaveBack: reset });
   stage.canvas.addEventListener('stagerest', reset);
   await near('.themes');
-  const scene = new ThemesScene(themes, { onTheme: (id) => looks.present(id) });
+  const scene = new ThemesScene(themes, { onTheme: (id) => { if (passage.isActive) looks.present(id); } });
   await stage.add('themes', scene);
   document.addEventListener('finishchange', ({ detail }) => scene.load(stage.renderer, detail.silver));
   await scene.load(stage.renderer, isSilver());
