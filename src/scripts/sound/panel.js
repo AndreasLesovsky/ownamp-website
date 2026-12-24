@@ -7,6 +7,7 @@ const RANGE = 15; // dB from the middle of the display to its edge
 const LOWEST = 20;
 const HIGHEST = 20000;
 const TARGET = -1; // dBTP
+const LOOP = 30.72; // seconds of music in the demo; some decoders leave a little silence before them
 
 const format = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' });
 
@@ -34,7 +35,7 @@ export function initEqualizer(form) {
     }
     form.querySelector('[data-eq-line]').setAttribute('d', `M${points.join('L')}`);
     form.querySelector('[data-eq-fill]').setAttribute('d', `M0 ${CURVE_HEIGHT / 2}L${points.join('L')}L${CURVE_WIDTH} ${CURVE_HEIGHT / 2}Z`);
-    demo?.shape(filters);
+    demo?.shape();
   }
 
   function showGain(gain) {
@@ -56,7 +57,13 @@ export function initEqualizer(form) {
 
   const button = form.querySelector('[data-demo]');
   button.addEventListener('click', async () => {
-    demo ??= await openDemo(form, showGain);
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    if (!demo) {
+      button.setAttribute('aria-disabled', 'true'); // the music is on its way
+      demo = await openDemo(form, sliders, showGain).catch(() => null);
+      button.removeAttribute('aria-disabled');
+      if (!demo) return;
+    }
     const playing = await demo.toggle();
     draw();
     button.querySelector('span').textContent = playing ? button.dataset.labelPause : button.dataset.labelPlay;
@@ -67,9 +74,13 @@ export function initEqualizer(form) {
   choose('rock');
 }
 
-async function openDemo(form, showGain) {
+async function openDemo(form, sliders, showGain) {
+  // Made at once, while the click still allows it to sound.
   const context = new AudioContext({ latencyHint: 'playback' });
-  const buffer = await context.decodeAudioData(await (await fetch(form.dataset.demo)).arrayBuffer());
+  const buffer = await fetch(form.dataset.demo).then((response) => response.arrayBuffer()).then((data) => context.decodeAudioData(data)).catch((error) => {
+    context.close();
+    throw error;
+  });
 
   // The same chain as in the app: ten filters, then one gain that follows from the measured True Peak.
   const design = new EqualizerDesign(context.sampleRate);
@@ -100,14 +111,16 @@ async function openDemo(form, showGain) {
     const peak = truePeak([rendered.getChannelData(0), rendered.getChannelData(1)]);
     const decibels = Math.min(12, TARGET - peak);
     showGain(decibels);
-    gain.gain.setTargetAtTime(10 ** (decibels / 20), context.currentTime, 0.12);
+    const factor = 10 ** (decibels / 20);
+    if (demo.playing) gain.gain.setTargetAtTime(factor, context.currentTime, 0.12);
+    else gain.gain.value = factor;
   }
 
   let pending = 0;
   const demo = {
     playing: false,
     shape() {
-      const filters = design.filters(currentSliders(form));
+      const filters = design.filters(sliders());
       const next = connect(filters);
       if (source) {
         source.connect(next[0]);
@@ -125,19 +138,22 @@ async function openDemo(form, showGain) {
         source.stop();
         source = null;
       } else {
-        source = new AudioBufferSourceNode(context, { buffer, loop: true });
-        if (chain) source.connect(chain[0]);
-        source.start();
+        const loopStart = Math.max(0, buffer.duration - LOOP);
+        source = new AudioBufferSourceNode(context, { buffer, loop: true, loopStart, loopEnd: buffer.duration });
+        source.connect(chain[0]);
+        source.start(0, loopStart);
         spectrum(form.querySelector('[data-eq-spectrum]'), analyser, context.sampleRate, () => this.playing);
       }
       this.playing = !this.playing;
       return this.playing;
     },
   };
+  // The first beat waits until the level is known, like every track in the app.
+  const filters = design.filters(sliders());
+  chain = connect(filters);
+  await measure(filters);
   return demo;
 }
-
-const currentSliders = (form) => (form.elements.power.checked ? [...form.querySelectorAll('.fader-input')].map((fader) => Number(fader.value)) : presets.flat);
 
 /** Bars behind the curve, drawn from what is being heard. */
 function spectrum(canvas, analyser, sampleRate, isPlaying) {
