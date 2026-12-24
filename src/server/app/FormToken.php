@@ -41,11 +41,18 @@ final class FormToken
             return self::STALE;
         }
         if ($this->usedLastHour() >= self::MAX_PER_HOUR) {
+            error_log('Contact form: more than ' . self::MAX_PER_HOUR . ' messages within an hour, further ones are refused.');
+
             return self::REFUSED;
         }
         // "x" fails if the file exists, so two requests cannot use one token.
-        $handle = @fopen($this->folder . '/used-' . $parts[2], 'x');
+        $mark = $this->folder . '/used-' . $parts[2];
+        $handle = @fopen($mark, 'x');
         if ($handle === false) {
+            if (!is_file($mark)) {
+                throw new RuntimeException('The folder storage/ is not writable.');
+            }
+
             return self::STALE;
         }
         fclose($handle);

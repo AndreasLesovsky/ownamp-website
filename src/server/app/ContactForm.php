@@ -134,9 +134,16 @@ final class ContactForm
         return self::escape($this->status);
     }
 
+    /** Without a token a message is refused, with the mail address as the way out; the page itself stays whole. */
     public function token(): string
     {
-        return $this->token->issue();
+        try {
+            return $this->token->issue();
+        } catch (Throwable $error) {
+            error_log('Contact form: ' . $error->getMessage());
+
+            return '';
+        }
     }
 
     private static function escape(string $text): string
