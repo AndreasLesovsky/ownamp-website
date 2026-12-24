@@ -4,7 +4,7 @@ import { watch } from 'node:fs';
 import path from 'node:path';
 import { root, src, dist } from './lib/paths.mjs';
 
-const address = '127.0.0.1:8080';
+const address = `127.0.0.1:${process.env.PORT ?? 8080}`;
 
 function build() {
   return new Promise((resolve) => {
