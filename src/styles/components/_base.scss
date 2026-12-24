@@ -82,6 +82,16 @@
     .icon { margin: 0 -1.75em 0 .5em; vertical-align: -.25em; }
   }
 
+  // Pages fade into each other, and the picture of a guide grows from its card into the head of its page.
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    .site-header { view-transition-name: site-header; }
+    [data-still] { view-transition-name: attr(data-still type(<custom-ident>), none); }
+
+    ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--amp-ease); }
+  }
+
   // Pictures that belong to one finish.
   .only-dark { display: none; @include black { display: block; } }
   .only-light { @include black { display: none; } }

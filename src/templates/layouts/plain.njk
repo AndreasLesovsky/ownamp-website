@@ -3,7 +3,7 @@
 {% block body_attributes %} class="plain"{% endblock %}
 {% block main %}
 {% if still %}
-<figure class="page-still">{{ ui.still(still, t.guides.pictures[still], '(width < 768px) 100vw, 66vw') }}</figure>
+<figure class="page-still" data-still="{{ still }}">{{ ui.still(still, t.guides.pictures[still], '(width < 768px) 100vw, 66vw') }}</figure>
 {% endif %}
 <div class="container page{{ ' page-with-still' if still }}">
   {% block breadcrumb %}

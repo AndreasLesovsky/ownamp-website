@@ -15,7 +15,7 @@
 
 {% macro guideCard(guide) %}
 <li class="guide-card">
-  {{ still(guide.still, '', '(width < 768px) 90vw, 30vw') }}
+  <div class="guide-card-picture" data-still="{{ guide.still }}">{{ still(guide.still, '', '(width < 768px) 90vw, 30vw') }}</div>
   <h3><a class="stretched-link" href="{{ guide.url }}">{{ guide.short }}</a></h3>
   <p>{{ guide.teaser }}</p>
 </li>
