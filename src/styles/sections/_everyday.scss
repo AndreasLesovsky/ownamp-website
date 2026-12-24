@@ -58,7 +58,8 @@
     h3 { font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem); line-height: 1; letter-spacing: -.035em; }
     figure { width: min(100%, 27rem); }
 
-    @media (width < 768px) { figure { height: 33rem; } }
+    // The whole widget, down to its buttons.
+    @media (width < 768px) { figure { width: min(100%, 15.5rem); height: 34.5rem; } }
   }
 
   // The editor fills the lower half of its screen, so this window looks at that half.
