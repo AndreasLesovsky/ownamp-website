@@ -42,6 +42,9 @@
     }
   }
 
+  // A section gets the focus when a link leads there; the whole window needs no frame for that.
+  main > section:focus { outline: none; }
+
   // Quiet sections cover the stage.
   .sound, .everyday, .principles, .specs, .guides, .faq {
     position: relative;

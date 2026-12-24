@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initLooks } from './home/looks.js';
 import { initScenes, initTitles } from './home/choreography.js';
+import { initTravel } from './home/travel.js';
 import { initContactForm } from './forms/contact.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +13,7 @@ gsap.defaults({ ease: 'none' });
 const root = document.documentElement;
 const looks = initLooks();
 initContactForm(document.querySelector('[data-contact-form]'));
+initTravel(); // after the form, which handles its own links
 if ('scenes' in root.dataset) initTitles();
 
 // Nothing heavy may delay the first paint or the first tap.

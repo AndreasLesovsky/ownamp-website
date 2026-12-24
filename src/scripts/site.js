@@ -33,10 +33,8 @@ menu.addEventListener('click', async (event) => {
   if (!link?.hash || link.pathname !== location.pathname) return;
   event.preventDefault();
   await drawer.hide();
-  history.replaceState(null, '', location.pathname + location.search);
-  // Goes through the link itself, so the contact form hears of it as well.
-  link.dispatchEvent(new CustomEvent('followed', { bubbles: true }));
-  location.hash = link.hash;
+  // Goes through the link itself: the contact form hears of it, and the landing page travels there.
+  if (link.dispatchEvent(new CustomEvent('followed', { bubbles: true, cancelable: true }))) location.hash = link.hash;
 });
 
 // A table that is wider than the window scrolls sideways; the keyboard has to reach it for that.

@@ -1,4 +1,5 @@
 // The contact form. Same rules as src/server/app/ContactForm.php; the server has the last word.
+import { travelTo } from '../home/travel.js';
 import { FormControl, FormGroup, Validators, bindControl } from './reactive.js';
 
 const { required, email, minLength, maxLength } = Validators;
@@ -52,7 +53,7 @@ export function initContactForm(form) {
       // covers what it says.
       const wide = matchMedia('(width >= 1100px)').matches;
       const title = document.getElementById('contact-title');
-      (wide ? form.closest('section') : title.parentElement).scrollIntoView();
+      travelTo(wide ? form.closest('section') : title.parentElement);
       (wide ? field('email') : title).focus({ preventScroll: true });
     }
   };

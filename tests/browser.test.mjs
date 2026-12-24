@@ -125,6 +125,32 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     assert.equal(await middle(page), 'themes');
   }));
 
+  test('a link in the menu travels to its section, and the visitor can stop it', () => visit('/', {}, async (page) => {
+    await stage(page);
+    const place = () => page.evaluate(() => scrollY);
+    const target = await page.evaluate(() => { const section = document.getElementById('watch'); return section.offsetTop - parseFloat(getComputedStyle(section).scrollMarginTop); });
+    await page.locator('.navbar-nav a[href$="#watch"]').click();
+    await page.waitForTimeout(1000);
+    const halfway = await place();
+    assert.ok(halfway > 200 && halfway < target - 200, `${halfway} on the way to ${target}`);
+    await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, target);
+    assert.deepEqual(await page.evaluate(() => [location.hash, document.activeElement.id]), ['#watch', 'watch']);
+    await page.locator('.navbar-nav a[href$="#coverdeck"]').click();
+    await page.waitForTimeout(400);
+    await page.mouse.move(600, 500);
+    await page.mouse.wheel(0, 200);
+    await page.waitForTimeout(200);
+    const stopped = await place();
+    await page.waitForTimeout(500);
+    assert.ok(Math.abs(await place() - stopped) < 2, 'the ride went on');
+  }));
+
+  test('with reduced motion a link jumps', () => visit('/', calm, async (page) => {
+    await page.locator('.navbar-nav a[href$="#watch"]').click();
+    await page.waitForTimeout(100);
+    assert.ok(await page.evaluate(() => Math.abs(document.getElementById('watch').getBoundingClientRect().top) < innerHeight / 2));
+  }));
+
   test('a tablet stays in its section when it is turned', () => visit('/', { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }, async (page) => {
     await stage(page);
     for (const id of ['coverdeck', 'visualizer']) {

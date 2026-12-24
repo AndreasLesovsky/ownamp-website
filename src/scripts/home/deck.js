@@ -1,4 +1,5 @@
 // Hands on CoverDeck: drag and flick, arrow keys, buttons, and the album behind the front cover.
+import { travelTo } from './travel.js';
 
 const FLICK_WINDOW = 90; // ms of a gesture that decide its speed
 
@@ -49,7 +50,7 @@ export function initDeck(scene, albums, { onAlbum }) {
 
   function setOpen(isOpen) {
     // Only the deck itself has room for an album. Whoever opens one early is taken there.
-    if (isOpen && section.getBoundingClientRect().top > 1) section.scrollIntoView();
+    if (isOpen && section.getBoundingClientRect().top > 1) travelTo(section);
     scene.open(isOpen);
     sheet.hidden = !isOpen;
     open.setAttribute('aria-expanded', String(isOpen));
