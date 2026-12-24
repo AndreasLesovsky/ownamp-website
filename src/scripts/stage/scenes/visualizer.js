@@ -36,12 +36,19 @@ export class VisualizerScene {
     const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: this.clips[index][tall ? 'tall' : 'wide'] });
     const texture = Object.assign(new VideoTexture(video), { colorSpace: NoColorSpace, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false });
     const clip = { video, texture, tall, ready: 0 };
-    // New pictures wake the stage, so it draws as often as the clip has pictures and no more.
-    const onFrame = () => {
-      stage.wake();
-      if (!video.paused) video.requestVideoFrameCallback?.(onFrame);
+    // New pictures wake the stage, so it draws as often as the clip has pictures and no more. A clip starts
+    // again with every loop; one request at a time is enough.
+    let waiting = false;
+    const next = () => {
+      if (waiting || !video.requestVideoFrameCallback) return;
+      waiting = true;
+      video.requestVideoFrameCallback(() => {
+        waiting = false;
+        stage.wake();
+        if (!video.paused) next();
+      });
     };
-    video.addEventListener('playing', () => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(onFrame) : stage.wake()));
+    video.addEventListener('playing', () => { stage.wake(); next(); });
     this.#clips[index] = clip;
     return clip;
   }

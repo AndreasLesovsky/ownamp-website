@@ -22,7 +22,7 @@
     .motion & {
       position: absolute;
       inset: auto var(--amp-edge) clamp(3rem, 11svh, 7rem);
-      visibility: hidden;
+      opacity: 0;
     }
   }
 
@@ -31,6 +31,6 @@
     font-size: 1.0625rem;
     color: var(--fg-2);
 
-    .motion & { position: absolute; inset: auto var(--amp-edge) clamp(1.25rem, 5svh, 3rem); visibility: hidden; }
+    .motion & { position: absolute; inset: auto var(--amp-edge) clamp(1.25rem, 5svh, 3rem); opacity: 0; }
   }
 }

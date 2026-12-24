@@ -36,7 +36,8 @@
     .visualizer-preset {
       position: absolute;
       inset: 0;
-      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
       list-style: none;
 
       // The picture stands in until the stage draws the running one.
@@ -62,7 +63,7 @@
       color: #f1f2f4;
       background: #0a0a0cd9;
       border-radius: .75rem;
-      visibility: hidden;
+      opacity: 0;
     }
 
     .visualizer-pause {

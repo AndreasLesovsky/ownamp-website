@@ -17,11 +17,6 @@ export const looks = {
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
-/** Mixes two sets of values, so a change of the look can glide. */
-export function mixLooks(from, to, amount) {
-  return Object.fromEntries(Object.keys(from).map((key) => [key, from[key] + (to[key] - from[key]) * amount]));
-}
-
 export class DeckGeometry {
   constructor(look) {
     this.look = look;

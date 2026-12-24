@@ -82,7 +82,7 @@
       .watch-beats, .watch-foot { grid-column: 1; }
     }
 
-    .watch-beat { grid-area: 1 / 1; visibility: hidden; }
+    .watch-beat { grid-area: 1 / 1; opacity: 0; }
     .watch-foot { margin: 0; }
     @media (height < 700px) { .watch-foot p { display: none; } }
   }

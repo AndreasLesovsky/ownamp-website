@@ -28,26 +28,26 @@ export class Stage {
   camera = new PerspectiveCamera(20, 1, 0.05, 120);
   // Everything a scene may read. Values that change by a switch glide to their goal.
   state = {
-    time: 0, dt: 0, width: 1, height: 1, aspect: 1, portrait: 0, small: false, calm: false,
-    pointer: new Vector2(), look: { ...looks.hifi }, lookName: 'hifi', finish: 0, still: false,
+    time: 0, dt: 0, width: 1, height: 1, aspect: 1, portrait: 0, small: false,
+    pointer: new Vector2(), look: { ...looks.hifi }, lookName: 'hifi', finish: 0,
   };
   // Places the layout keeps free for an object, in CSS pixels of the window: { x, y, width, height }.
   frames = {};
   #world = new Scene();
   #groundScene = new Scene();
-  #goal = { pointer: new Vector2(), look: { ...looks.hifi }, finish: 0, light: { ...lights.hifi } };
+  #goal = { pointer: new Vector2(), look: { ...looks.hifi }, finish: 0, light: { ...lights.hifi }, mirror: 1 };
+  #mirror = 1; // the reflections, 0 on a processor that cannot draw everything twice
   #progress = new Map();
   #active = null;
   #frameId = 0;
   #last = 0;
   #lost = false;
-  #visible = true;
+  #visible = new Set(); // sections in the window that show the stage; all others cover it
   #resting = false;
   #resized = true;
 
-  constructor(canvas, { still = false } = {}) {
+  constructor(canvas) {
     this.canvas = canvas;
-    this.state.still = still;
     shared.uEye.value = this.camera.position;
     shared.uAccent.value = new Vector3(...lights.hifi.color);
     shared.uAccentGain.value = lights.hifi.gain;
@@ -58,7 +58,7 @@ export class Stage {
 
   /** Creates the renderer. Throws when the browser has no usable WebGL 2; the page then keeps its pictures. */
   async open() {
-    const interval = this.state.still ? 1000 / 60 : await displayInterval();
+    const interval = await displayInterval();
     const renderer = new WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     renderer.debug.checkShaderErrors = false;
     renderer.toneMapping = ACESFilmicToneMapping;
@@ -71,15 +71,18 @@ export class Stage {
 
     this.#measure();
     const ratio = Math.min(devicePixelRatio, 1.5, this.#maxRatio());
-    this.governor = new Governor({ ratio, max: this.#maxRatio(), interval, onCalm: () => { this.state.calm = true; } });
+    this.governor = new Governor({ ratio, max: this.#maxRatio(), interval, onCalm: () => { this.#goal.mirror = 0; } });
 
     new ResizeObserver(() => { this.#resized = true; this.wake(); }).observe(this.canvas);
-    new IntersectionObserver(([entry]) => { this.#visible = entry.isIntersecting; this.wake(); }).observe(this.canvas);
+    const windows = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) this.#visible[isIntersecting ? 'add' : 'delete'](target);
+      this.wake();
+    });
+    document.querySelectorAll('[data-scene]').forEach((section) => windows.observe(section));
     document.addEventListener('visibilitychange', () => this.wake());
     this.canvas.addEventListener('webglcontextlost', () => { this.#lost = true; this.canvas.dispatchEvent(new CustomEvent('stagelost')); });
-    this.canvas.addEventListener('webglcontextrestored', async () => {
+    this.canvas.addEventListener('webglcontextrestored', () => {
       this.#lost = false;
-      for (const scene of this.scenes.values()) await scene.refill?.(this);
       this.canvas.dispatchEvent(new CustomEvent('stagerestored'));
       this.wake();
     });
@@ -148,7 +151,7 @@ export class Stage {
   }
 
   wake() {
-    if (!this.#frameId && this.#visible && !this.#resting && !this.#lost && !document.hidden && this.renderer) {
+    if (!this.#frameId && this.#visible.size && !this.#resting && !this.#lost && !document.hidden && this.renderer) {
       this.#frameId = requestAnimationFrame((time) => this.#frame(time));
     }
   }
@@ -199,7 +202,7 @@ export class Stage {
     const step = (value, target, speed, precision = 1e-4) => {
       if (Math.abs(target - value) < precision) return target;
       moving = true;
-      return state.still ? target : damp(value, target, speed, dt);
+      return damp(value, target, speed, dt);
     };
     for (const entry of this.#progress.values()) entry.value = step(entry.value, entry.goal, 9);
     state.pointer.set(step(state.pointer.x, goal.pointer.x, 5, 1e-3), step(state.pointer.y, goal.pointer.y, 5, 1e-3));
@@ -209,6 +212,7 @@ export class Stage {
     accent.set(...accent.toArray().map((channel, i) => step(channel, goal.light.color[i], 5, 1e-3)));
     shared.uAccentGain.value = step(shared.uAccentGain.value, goal.light.gain, 5, 1e-3);
     shared.uFinish.value = state.finish;
+    this.#mirror = step(this.#mirror, goal.mirror, 3, 1e-2);
     return moving;
   }
 
@@ -224,21 +228,21 @@ export class Stage {
     let alive = false;
     if (scene) {
       for (const other of this.scenes.values()) other.root.visible = other === scene;
-      alive = scene.update(this.#progress.get(this.#active)?.value ?? 0, state, this, this.#active) === true && !state.still;
+      alive = scene.update(this.#progress.get(this.#active)?.value ?? 0, state, this, this.#active) === true;
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
     }
     renderer.clear();
     renderer.render(this.#groundScene, camera);
     if (scene) {
-      if (scene.reflects !== false) {
+      if (scene.reflects !== false && this.#mirror > 0) {
+        shared.uMirrorGain.value *= this.#mirror;
         shared.uMirror.value = 1;
         renderer.render(this.#world, camera);
         renderer.clearDepth();
         shared.uMirror.value = 0;
       }
       renderer.render(this.#world, camera);
-      scene.overlay?.(renderer, camera);
     }
     return alive;
   }

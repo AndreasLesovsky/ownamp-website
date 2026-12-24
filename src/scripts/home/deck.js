@@ -8,13 +8,16 @@ export function initDeck(scene, albums, { onAlbum }) {
   const status = document.querySelector('[data-deck-status]');
   const [previous, next, open] = ['previous', 'next', 'open'].map((name) => document.querySelector(`[data-deck-${name}]`));
   const sheet = document.querySelector('[data-deck-album]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const section = view.closest('section');
   // While the page shows its plain form, the shelf of pictures scrolls by itself.
   const playing = () => document.documentElement.classList.contains('webgl');
   let current = -1;
   let spoken = 0;
 
-  scene.motion.reduced ||= still;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const respect = () => { scene.motion.reduced = calm.matches; };
+  calm.addEventListener('change', respect);
+  respect();
 
   /** Called whenever another album passes the middle. */
   function show(index) {
@@ -45,6 +48,8 @@ export function initDeck(scene, albums, { onAlbum }) {
   }
 
   function setOpen(isOpen) {
+    // Only the deck itself has room for an album. Whoever opens one early is taken there.
+    if (isOpen && section.getBoundingClientRect().top > 1) section.scrollIntoView();
     scene.open(isOpen);
     sheet.hidden = !isOpen;
     open.setAttribute('aria-expanded', String(isOpen));
@@ -61,7 +66,7 @@ export function initDeck(scene, albums, { onAlbum }) {
   next.addEventListener('click', () => step(1));
   open.addEventListener('click', () => setOpen(!isOpen()));
   sheet.querySelector('[data-deck-cover]').addEventListener('click', () => setOpen(false));
-  view.closest('section').addEventListener('keydown', ({ key }) => { if (key === 'Escape' && isOpen()) setOpen(false); });
+  section.addEventListener('keydown', ({ key }) => { if (key === 'Escape' && isOpen()) setOpen(false); });
 
   view.addEventListener('keydown', (event) => {
     const moves = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => scene.goTo(0), End: () => scene.goTo(albums.length - 1), Enter: () => setOpen(!isOpen()) };
@@ -73,8 +78,10 @@ export function initDeck(scene, albums, { onAlbum }) {
   // One finger or the mouse. Vertical swipes stay with the page (touch-action: pan-y).
   let gesture = null;
   view.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || !playing()) return;
-    gesture = { id: event.pointerId, start: event.clientX, x: event.clientX, trail: [[event.timeStamp, event.clientX]], moved: false };
+    if (event.button !== 0 || !event.isPrimary || !playing()) return;
+    gesture = { id: event.pointerId, start: event.clientX, x: event.clientX, y: event.clientY, trail: [[event.timeStamp, event.clientX]], moved: false };
+    // Whatever happens to the pointer, its end is heard here.
+    view.setPointerCapture(event.pointerId);
     scene.hold();
   });
   view.addEventListener('pointermove', (event) => {
@@ -82,7 +89,6 @@ export function initDeck(scene, albums, { onAlbum }) {
     if (!gesture.moved && Math.abs(event.clientX - gesture.start) < 5) return;
     if (!gesture.moved) {
       gesture.moved = true;
-      view.setPointerCapture(event.pointerId);
       if (isOpen()) setOpen(false);
     }
     scene.drag(event.clientX - gesture.x);
@@ -92,12 +98,12 @@ export function initDeck(scene, albums, { onAlbum }) {
   });
   const finish = (event) => {
     if (gesture?.id !== event.pointerId) return;
-    const { trail, moved, start } = gesture;
+    const { trail, moved, start, y } = gesture;
     gesture = null;
     if (!moved) {
       // A tap: a side cover comes to the front, the front cover opens its album.
       scene.release();
-      if (event.type !== 'pointerup') return;
+      if (event.type !== 'pointerup' || Math.abs(event.clientY - y) > 10) return;
       const box = view.getBoundingClientRect();
       const offset = (start - box.left - box.width / 2) / scene.pixelsPerAlbum;
       if (Math.abs(offset) < 0.55) setOpen(!isOpen());
@@ -110,6 +116,7 @@ export function initDeck(scene, albums, { onAlbum }) {
   };
   view.addEventListener('pointerup', finish);
   view.addEventListener('pointercancel', finish);
+  view.addEventListener('lostpointercapture', finish);
 
   // A sideways wheel or trackpad swipe turns the covers, too.
   let wheel = 0;

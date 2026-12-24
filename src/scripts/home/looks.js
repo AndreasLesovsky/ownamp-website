@@ -2,7 +2,7 @@
 const ORDER = ['nano', 'retro', 'hifi', 'ambient'];
 const ANGLES = { nano: -78, retro: -26, hifi: 26, ambient: 78 };
 
-/** Returns the current look and a way to follow or change it. */
+/** Returns what other parts of the page do with the look: follow it, or show one for a while. */
 export function initLooks() {
   const root = document.documentElement;
   const field = document.querySelector('[data-look-switch]');
@@ -29,10 +29,13 @@ export function initLooks() {
   turnWithPointer(field.querySelector('[data-knob]'), field, (index) => { if (ORDER[index] !== current) show(ORDER[index]); }, () => ORDER.indexOf(current));
   field.style.setProperty('--amp-knob-angle', `${ANGLES[current]}deg`);
   drawBars(document.querySelector('[data-bars]'));
+  // On the way back browsers put the old choice into the field without telling anybody.
+  addEventListener('pageshow', () => {
+    const chosen = inputs.find((input) => input.checked).value;
+    if (chosen !== current) show(chosen);
+  });
 
   return {
-    get current() { return current; },
-    set: show,
     /** Shows a look without choosing it; null returns to the chosen one. */
     present: (name) => present(name ?? current),
     follow(listener) { listeners.add(listener); listener(shown ?? current); },

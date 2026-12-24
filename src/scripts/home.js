@@ -28,13 +28,20 @@ async function openStage() {
   const patience = setTimeout(() => root.classList.add('slow'), 2500);
   try {
     const { openJourney } = await import('./home/journey.js');
-    return await openJourney(looks);
+    return await openJourney(looks, { onFailure: giveUp });
   } catch (error) {
-    console.info('3D stage not available, showing pictures instead:', error.message);
+    giveUp(error);
     return null;
   } finally {
     clearTimeout(patience);
   }
+}
+
+/** Without 3D the page is the same as with reduced motion: ordinary sections with their own pictures. */
+function giveUp(error) {
+  console.info('3D stage not available, showing pictures instead:', error.message);
+  delete root.dataset.scenes;
+  inPlace(stop);
 }
 
 async function start() {
@@ -44,11 +51,7 @@ async function start() {
   await loaded;
   journey ??= openStage();
   const stage = await journey;
-  // Without 3D the page is the same as with reduced motion: ordinary sections with their own pictures.
-  if (!stage) {
-    delete root.dataset.scenes;
-    return stop();
-  }
+  if (!stage || !('scenes' in root.dataset)) return;
   stage.rest(!scenes);
   root.classList.toggle('webgl', scenes !== null);
   ScrollTrigger.refresh();
@@ -64,19 +67,56 @@ function stop() {
 
 if (root.classList.contains('motion')) start();
 
-// A phone held sideways or a page zoomed far in leaves too little height for scenes; the page then changes to
-// its plain form and back. The section in the middle of the window stays there.
-const low = matchMedia('(height < 380px)');
-let current = null;
-const middle = new IntersectionObserver((entries) => { for (const { isIntersecting, target } of entries) if (isIntersecting) current = target; }, { rootMargin: '-50% 0px' });
-document.querySelectorAll('main > section').forEach((section) => middle.observe(section));
-low.addEventListener('change', () => {
-  // The keyboard of a phone makes the window low, too: nothing may jump while somebody is typing.
-  if (!('scenes' in root.dataset) || low.matches === (scenes === null) || document.activeElement.matches('input, select, textarea')) return;
-  const place = current;
-  if (low.matches) stop();
-  else start();
+// The page has two forms, scenes and plain, of very different length. When it changes, the section in the middle
+// of the window stays there.
+const sections = [...document.querySelectorAll('main > section')];
+let middle = null;
+const centre = new IntersectionObserver((entries) => { for (const { isIntersecting, target } of entries) if (isIntersecting) middle = target; }, { rootMargin: '-50% 0px' });
+sections.forEach((section) => centre.observe(section));
+
+function inPlace(change) {
+  const place = scrollY > 0 ? middle : null;
+  change();
   place?.scrollIntoView({ behavior: 'instant' });
+}
+
+// A phone held sideways or a page zoomed far in leaves too little height for scenes. The keyboard of a phone makes
+// the window low, too: nothing may jump while somebody is typing, so the page looks again afterwards.
+const low = matchMedia('(height < 380px)');
+const typing = () => document.activeElement?.matches('textarea, input:not([type="radio"], [type="checkbox"], [type="range"])');
+function adapt() {
+  if ('scenes' in root.dataset && low.matches === (scenes !== null) && !typing()) inPlace(low.matches ? stop : start);
+}
+low.addEventListener('change', adapt);
+document.addEventListener('focusout', () => setTimeout(adapt, 600));
+
+// The scenes are as long as the window is high. After a turn or a resize the same address would be another place,
+// so the page returns to the same share of the same section.
+let boxes = [];
+let place = null;
+const measure = () => { boxes = sections.map(({ offsetTop, offsetHeight }) => ({ top: offsetTop, height: offsetHeight })); };
+const remember = () => {
+  const index = boxes.findLastIndex(({ top }) => top <= scrollY + 1);
+  place = index < 0 ? null : { index, share: (scrollY - boxes[index].top) / boxes[index].height };
+};
+addEventListener('scroll', remember, { passive: true });
+addEventListener('resize', () => {
+  const before = boxes[place?.index];
+  measure();
+  const after = boxes[place?.index];
+  if (scenes && before && (before.top !== after.top || before.height !== after.height)) scrollTo({ top: after.top + place.share * after.height, behavior: 'instant' });
+});
+ScrollTrigger.addEventListener('refresh', () => {
+  measure();
+  remember();
+});
+measure();
+remember();
+
+// The controls of the hero are transparent after it has been scrolled away. Whoever returns to them with the
+// keyboard sees them again.
+document.querySelector('.hero').addEventListener('focusin', ({ target }) => {
+  if (scenes && scrollY > innerHeight * 0.05 && target.matches(':focus-visible')) scrollTo({ top: 0 });
 });
 
 // The equalizer is calculated only when somebody comes near it.

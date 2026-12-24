@@ -35,8 +35,9 @@
     .theme-card {
       position: absolute;
       inset: 0;
-      visibility: hidden;
       list-style: none;
+
+      > * { opacity: 0; } // choreography.js shows them in turn
     }
 
     // The name crosses the whole window behind the device.

@@ -17,8 +17,8 @@ const WINDOW = 45;
 
 /**
  * Lowers the pixel ratio until 60 frames a second hold, tries one step up when there is room, then rests.
- * If fewer pixels do not help, the processor is the limit: the sharpness comes back and onCalm() asks the
- * scenes for less work.
+ * If fewer pixels do not help, the processor is the limit: the sharpness comes back and onCalm() asks for
+ * less work per frame.
  */
 export class Governor {
   #start;

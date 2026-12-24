@@ -1,5 +1,7 @@
 // What the HTML of the landing page does while it is scrolled. Every timeline depends on the scroll position
 // alone, so it plays backwards as well as forwards and never gets out of step with the stage.
+//
+// Texts only become transparent. They are never hidden, so screen readers find all of them at any time.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -26,9 +28,10 @@ export function initScenes() {
 function hero() {
   const lines = $$('.hero-title span');
   track($('.hero'))
-    .to(lines, { yPercent: -60, autoAlpha: 0, duration: 0.2, stagger: 0.025 }, 0.02)
-    .to('.hero-text', { y: -60, autoAlpha: 0, duration: 0.14 }, 0.03)
-    .to('.hero-panel', { y: 120, autoAlpha: 0, duration: 0.2 }, 0.03);
+    .to(lines, { yPercent: -60, opacity: 0, duration: 0.2, stagger: 0.025 }, 0.02)
+    .to('.hero-text', { y: -60, opacity: 0, duration: 0.14 }, 0.03)
+    .to('.hero-panel', { y: 120, opacity: 0, duration: 0.2 }, 0.03)
+    .set(['.hero-text', '.hero-panel'], { pointerEvents: 'none' }, 0.14);
 }
 
 /** Sentences come and go in one place: [appears, stays until, gone]. */
@@ -36,38 +39,37 @@ function sequence(timeline, elements, times, { rise = 60 } = {}) {
   elements.forEach((element, i) => {
     const [start, end] = times[i];
     const length = Math.min(0.05, (end - start) / 3);
-    timeline.fromTo(element, { autoAlpha: 0, y: rise }, { autoAlpha: 1, y: 0, duration: length, ease: 'power2.out' }, start);
-    if (end < 1) timeline.to(element, { autoAlpha: 0, y: -rise, duration: length, ease: 'power2.in' }, end - length);
+    timeline.fromTo(element, { opacity: 0, y: rise }, { opacity: 1, y: 0, duration: length, ease: 'power2.out' }, start);
+    if (end < 1) timeline.to(element, { opacity: 0, y: -rise, duration: length, ease: 'power2.in' }, end - length);
   });
 }
 
 function story() {
   const timeline = track($('.story'));
   sequence(timeline, $$('.story-line'), [[0.02, 0.2], [0.21, 0.4], [0.41, 0.6], [0.62, 0.79]]);
-  timeline.fromTo('.story-signature', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.67).to('.story-signature', { autoAlpha: 0, duration: 0.02 }, 0.77);
+  timeline.fromTo('.story-signature', { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.67).to('.story-signature', { opacity: 0, duration: 0.02 }, 0.77);
 }
 
 function themes() {
   const timeline = track($('.themes'));
-  timeline.to('.themes-head', { autoAlpha: 0, y: -80, duration: 0.05 }, 0.1);
+  timeline.to('.themes-head', { opacity: 0, y: -80, duration: 0.05 }, 0.1);
   sequence(timeline, $$('.theme-text'), [[0.16, 0.32], [0.33, 0.48], [0.49, 0.64], [0.65, 0.81]]);
-  const cards = $$('.theme-card');
-  timeline.set(cards, { visibility: 'visible' }, 0.12);
   // The pictures are only there while the stage is not.
   for (const kind of ['.theme-name', '.theme-screens']) sequence(timeline, $$(kind), [[0.15, 0.32], [0.32, 0.48], [0.48, 0.64], [0.64, 0.82]], { rise: 90 });
 }
 
 function visualizer() {
   const timeline = track($('.visualizer'));
-  timeline.to('.visualizer-head', { autoAlpha: 0, y: -80, duration: 0.06 }, 0.12);
+  timeline.to('.visualizer-head', { opacity: 0, y: -80, duration: 0.06 }, 0.12);
   sequence(timeline, $$('.visualizer-preset'), [[0.24, 0.34], [0.34, 0.445], [0.445, 0.55], [0.55, 0.655], [0.655, 0.765]]);
-  timeline.fromTo('.visualizer-own', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { autoAlpha: 0, duration: 0.03 }, 0.7);
+  timeline.fromTo('.visualizer-own', { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.28).to('.visualizer-own', { opacity: 0, duration: 0.03 }, 0.7);
+  // The key that stops the pictures is there while they run.
   timeline.fromTo('.visualizer-pause', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.2).to('.visualizer-pause', { autoAlpha: 0, duration: 0.03 }, 0.74);
 }
 
 function watch() {
   const timeline = track($('.watch'));
-  timeline.to('.watch-head', { autoAlpha: 0, y: -80, duration: 0.06 }, 0.13);
+  timeline.to('.watch-head', { opacity: 0, y: -80, duration: 0.06 }, 0.13);
   timeline.fromTo('.watch .stage', { '--texts': 0 }, { '--texts': 1, duration: 0.05 }, 0.16);
   sequence(timeline, $$('.watch-beat'), [[0.2, 0.38], [0.39, 0.57], [0.58, 0.82]]);
 }

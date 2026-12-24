@@ -6,7 +6,7 @@ import { nameMaterial, phoneMaterial } from '../materials.js';
 import { drawName, loadTexture, upload } from '../textures.js';
 import { shared } from '../shaders.js';
 
-const { lerp, smoothstep, clamp } = MathUtils;
+const { lerp, smoothstep } = MathUtils;
 const RADIANS = Math.PI / 180;
 const TURN = Math.PI * 2;
 
@@ -22,8 +22,9 @@ export class ThemesScene {
   sections = ['themes'];
   #names = [];
   #screens = { black: [], silver: [] };
+  #loading = {};
 
-  /** `themes`: [{ id, name, screens: { black, silver } }], addresses of the pictures. */
+  /** `themes`: [{ id, name, screens: { black, silver } }], addresses of the pictures. `onTheme` hears which one is shown. */
   constructor(themes, { onTheme } = {}) {
     this.themes = themes;
     this.onTheme = onTheme ?? (() => {});
@@ -43,13 +44,20 @@ export class ThemesScene {
   }
 
   /** Pictures of the other finish follow when it is chosen. */
-  async load(renderer, silver) {
-    const set = this.#screens[silver ? 'silver' : 'black'];
-    for (const [i, { screens }] of this.themes.entries()) {
-      if (set[i]) continue;
-      const texture = await loadTexture(silver ? screens.silver : screens.black);
+  load(renderer, silver) {
+    const finish = silver ? 'silver' : 'black';
+    return (this.#loading[finish] ??= this.#fetch(renderer, finish));
+  }
+
+  async #fetch(renderer, finish) {
+    // The theme that is being shown comes first.
+    const first = this.active ?? 0;
+    const order = [...this.themes.keys()].sort((a, b) => Math.abs(a - first) - Math.abs(b - first));
+    for (const i of order) {
+      const texture = await loadTexture(this.themes[i].screens[finish]).catch(() => null);
+      if (!texture) continue;
       await upload(renderer, texture);
-      set[i] = texture;
+      this.#screens[finish][i] = texture;
       this.stage?.wake();
     }
   }
@@ -82,9 +90,10 @@ export class ThemesScene {
     const aside = (1 - smoothstep(progress, 0.09, 0.19)) * (1 - portrait);
     phone.position.set(aside * tangent * distance * state.aspect * 0.5, 0, 0);
 
-    const screens = this.#screens[state.finish > 0.5 ? 'silver' : 'black'];
+    // Until its picture has arrived, a theme shows the one of the other finish.
+    const finishes = state.finish > 0.5 ? ['silver', 'black'] : ['black', 'silver'];
     const { uniforms } = phone.material;
-    const picture = screens[active] ?? screens.find(Boolean) ?? null;
+    const picture = finishes.map((finish) => this.#screens[finish][active]).find(Boolean) ?? null;
     if (picture) uniforms.uFirst.value = uniforms.uSecond.value = picture;
     uniforms.uPower.value = picture ? smoothstep(progress, 0.05, 0.13) : 0;
 
@@ -114,10 +123,8 @@ export class ThemesScene {
       mesh.material.uniforms.uPresence.value = presence * lerp(1, 0.94, state.finish);
     });
 
-    if (active !== this.active || clamp(progress, 0.13, LAST) !== progress) {
-      this.active = active;
-      this.onTheme(progress > 0.13 && progress < LAST ? this.themes[active].id : null);
-    }
+    this.active = active;
+    this.onTheme(progress > 0.13 && progress < LAST ? this.themes[active].id : null);
     return false;
   }
 }

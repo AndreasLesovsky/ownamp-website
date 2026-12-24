@@ -58,6 +58,9 @@
     border-radius: 50%;
     box-shadow: 0 0 0 1px var(--amp-key-rim), 0 10px 20px -12px #000;
     cursor: pointer;
+
+    // The first and the last album: nothing further that way.
+    &[aria-disabled='true'] { cursor: default; opacity: .4; }
     transition: transform .25s var(--amp-ease);
 
     &:hover { transform: scale(1.05); }

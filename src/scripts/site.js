@@ -38,3 +38,15 @@ menu.addEventListener('click', async (event) => {
   link.dispatchEvent(new CustomEvent('followed', { bubbles: true }));
   location.hash = link.hash;
 });
+
+// A table that is wider than the window scrolls sideways; the keyboard has to reach it for that.
+const tables = document.querySelectorAll('main table');
+if (tables.length) {
+  const watch = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth + 1) target.tabIndex = 0;
+      else target.removeAttribute('tabindex');
+    }
+  });
+  for (const table of tables) watch.observe(table);
+}

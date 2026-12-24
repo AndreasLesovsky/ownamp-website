@@ -22,6 +22,7 @@ const DISC = 0.845 / 2; // a disc in a case, 120 of 142 mm
 export class ShelfScene {
   root = new Group();
   sections = ['story', 'deck'];
+  pixelsPerAlbum = 300; // measured with every picture
   #records = [];
   #disc = new Group();
   #deck;
@@ -37,9 +38,8 @@ export class ShelfScene {
   }
 
   async build(stage) {
-    const { still, look } = stage.state;
     this.stage = stage;
-    this.motion = new DeckMotion(this.albums.length, look, { index: this.start, reduced: still });
+    this.motion = new DeckMotion(this.albums.length, stage.state.look, { index: this.start });
 
     const spines = drawSpines(this.albums);
     const shape = plateGeometry(5, 2);
@@ -64,11 +64,12 @@ export class ShelfScene {
     this.root.position.z = 0;
   }
 
-  /** Loads the covers one after the other, the visible ones first. */
+  /** Loads the covers one after the other, the visible ones first. One that fails stays a dark record. */
   async load(renderer, size) {
     const order = [...this.albums.keys()].sort((a, b) => Math.abs(a - this.start) - Math.abs(b - this.start));
     for (const index of order) {
-      const texture = await loadTexture(this.albums[index].texture[size]);
+      const texture = await loadTexture(this.albums[index].texture[size]).catch(() => null);
+      if (!texture) continue;
       await upload(renderer, texture);
       const { material } = this.#records[index + FILLERS];
       material.uniforms.uCover.value = texture;
@@ -85,7 +86,7 @@ export class ShelfScene {
   hold() { this.motion.hold(); this.stage.wake(); }
   /** `pixels` of pointer travel; one album is as wide as the way of a cover from the middle to the side. */
   drag(pixels) { this.motion.drag(-pixels / this.pixelsPerAlbum); this.stage.wake(); }
-  release(pixelsPerSecond) { this.motion.release(-pixelsPerSecond / this.pixelsPerAlbum); this.stage.wake(); }
+  release(pixelsPerSecond = 0) { this.motion.release(-pixelsPerSecond / this.pixelsPerAlbum); this.stage.wake(); }
   goTo(index, velocity) { this.motion.goTo(index, velocity); this.stage.wake(); }
   open(open) { this.#albumGoal = open ? 1 : 0; this.stage.wake(); }
 
@@ -223,7 +224,7 @@ export class ShelfScene {
       // The chrome rim of Hi-Fi and the dark mat of Retro 2000.
       uniforms.uFrame.value.set(state.lookName === 'hifi' ? 0.011 * o : state.lookName === 'retro' ? 0.004 * o : 0, state.lookName === 'retro' ? 0.014 * o : 0);
       if (record.fade && uniforms.uReady.value < 1) {
-        uniforms.uReady.value = state.still ? 1 : Math.min(1, uniforms.uReady.value + state.dt * 2.5);
+        uniforms.uReady.value = Math.min(1, uniforms.uReady.value + state.dt * 2.5);
         alive = true;
       }
     }

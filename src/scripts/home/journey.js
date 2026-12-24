@@ -51,7 +51,8 @@ function followScroll(stage) {
   // All other scenes play while the stage of their section stands still.
   for (const section of document.querySelectorAll('[data-scene]:not([data-scene=finale])')) {
     const { scene } = section.dataset;
-    const tell = ({ progress, isActive }) => { if (isActive) stage.setProgress(scene, progress); };
+    // At the very top no section is active, but the hero is what the visitor sees.
+    const tell = ({ progress, isActive }) => { if (isActive || (scene === 'hero' && progress === 0)) stage.setProgress(scene, progress); };
     ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom top', onUpdate: tell, onToggle: tell });
     // Behind a section without a scene the next one is already set when it comes into view.
     if (scene !== 'hero' && !section.previousElementSibling?.dataset?.scene) {
@@ -71,8 +72,11 @@ function followFinale(stage) {
   measure();
 }
 
-/** Opens the stage. Returns what the page needs of it: rest(true) while the window is too low for scenes. */
-export async function openJourney(looks) {
+/**
+ * Opens the stage. Returns what the page needs of it: rest(true) while the window is too low for scenes.
+ * `onFailure` is called when a later scene cannot be built, for example because its data did not arrive.
+ */
+export async function openJourney(looks, { onFailure }) {
   const stage = new Stage(document.querySelector('[data-journey]'));
   await stage.open();
   stage.setFinish(isSilver(), true);
@@ -94,10 +98,13 @@ export async function openJourney(looks) {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     addEventListener('pointermove', ({ clientX, clientY }) => stage.setPointer((clientX / innerWidth) * 2 - 1, 1 - (clientY / innerHeight) * 2), { passive: true });
   }
-  stage.canvas.addEventListener('stagelost', () => root.classList.remove('webgl'));
+  stage.canvas.addEventListener('stagelost', () => {
+    root.classList.remove('webgl');
+    root.classList.add('slow'); // the still picture of the mark takes over
+  });
   stage.canvas.addEventListener('stagerestored', () => root.classList.toggle('webgl', root.classList.contains('motion')));
 
-  addScenes(stage, looks);
+  addScenes(stage, looks).catch(onFailure);
   return {
     rest(resting) {
       if (resting) stage.canvas.dispatchEvent(new CustomEvent('stagerest'));
@@ -110,9 +117,7 @@ export async function openJourney(looks) {
 async function addScenes(stage, looks) {
   const shelf = await addShelf(stage);
   stage.scenes.get('hero').setCovers(shelf.covers([3, 4, 5, 6, 7, 8, 9]));
-  addThemes(stage, looks);
-  addVisualizer(stage);
-  addWatch(stage, shelf);
+  await Promise.all([addThemes(stage, looks), addVisualizer(stage), addWatch(stage, shelf)]);
 }
 
 async function addShelf(stage) {
@@ -127,7 +132,8 @@ async function addShelf(stage) {
       root.style.setProperty('--amp-cover', `rgb(${glow.map((channel) => Math.round(channel * 255)).join(' ')})`);
     },
   });
-  ScrollTrigger.create({ trigger: '.deck', start: 'top top', end: 'bottom 60%', onLeave: deck.close, onLeaveBack: deck.close });
+  // Nobody finds an open album in another section.
+  for (const start of ['top top', 'top bottom']) ScrollTrigger.create({ trigger: '.deck', start, end: 'bottom 60%', onLeave: deck.close, onLeaveBack: deck.close });
   stage.canvas.addEventListener('stagerest', deck.close);
   shelf.load(stage.renderer, stage.state.small ? 512 : 768);
   return shelf;
@@ -150,8 +156,8 @@ async function addThemes(stage, looks) {
   await near('.themes');
   const scene = new ThemesScene(themes, { onTheme: (id) => looks.present(id) });
   await stage.add('themes', scene);
-  await scene.load(stage.renderer, isSilver());
   document.addEventListener('finishchange', ({ detail }) => scene.load(stage.renderer, detail.silver));
+  await scene.load(stage.renderer, isSilver());
 }
 
 async function addVisualizer(stage) {
@@ -164,7 +170,6 @@ async function addVisualizer(stage) {
   const button = document.querySelector('[data-visualizer-pause]');
   button.addEventListener('click', () => {
     scene.setPaused(!scene.paused, stage);
-    button.setAttribute('aria-pressed', String(scene.paused));
     button.setAttribute('aria-label', scene.paused ? button.dataset.labelResume : button.dataset.labelPause);
     const icon = button.querySelector('use');
     icon.setAttribute('href', icon.getAttribute('href').replace(/#.*/, scene.paused ? '#play' : '#pause'));
@@ -173,8 +178,9 @@ async function addVisualizer(stage) {
 
 async function addWatch(stage, shelf) {
   await near('.watch');
-  const scene = new WatchScene(JSON.parse(document.querySelector('[data-watch]').dataset.watch), shelf.covers([7, 6, 5, 3, 11]));
+  const size = stage.state.small || devicePixelRatio < 1.2 ? 498 : 996;
+  const scene = new WatchScene(JSON.parse(document.querySelector('[data-watch]').dataset.watch), shelf.covers([7, 6, 5, 3, 11]), size);
   await stage.add('watch', scene);
-  await scene.load(stage.renderer, isSilver());
   document.addEventListener('finishchange', ({ detail }) => scene.load(stage.renderer, detail.silver));
+  await scene.load(stage.renderer, isSilver());
 }
