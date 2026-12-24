@@ -115,6 +115,7 @@ export class VisualizerScene {
     shared.uSpot.value.set(0.5, 0.5, 0.6, 0.6);
     shared.uPool.value.set(0.5, 0.2, 0.4, 0.3);
     shared.uShade.value = 0.4 * (1 - state.finish);
-    return loading;
+    // Whoever only seemed to rush, after a reload for example, gets the clip with the next picture.
+    return loading || rushing;
   }
 }

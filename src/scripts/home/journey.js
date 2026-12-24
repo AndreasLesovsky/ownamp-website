@@ -44,11 +44,7 @@ function measureFrames(stage) {
 }
 
 function followScroll(stage) {
-  // The covers of the finale close while their place in the page rises from the lower edge of the window.
-  const close = ({ progress }) => { if (progress > 0) stage.setProgress('finale', progress); };
-  ScrollTrigger.create({ trigger: '.contact-mark', start: 'top bottom', end: 'bottom 60%', onUpdate: close, onToggle: close });
-
-  // All other scenes play while the stage of their section stands still.
+  // The scenes play while the stage of their section stands still; the finale has its own rule.
   for (const section of document.querySelectorAll('[data-scene]:not([data-scene=finale])')) {
     const { scene } = section.dataset;
     // At the very top no section is active, but the hero is what the visitor sees.
@@ -61,14 +57,17 @@ function followScroll(stage) {
   }
 }
 
-/** The place of the mark in the last section moves with the page. */
+/** The covers of the finale move with their place in the page, and close while it rises from the lower edge. */
 function followFinale(stage) {
   const place = document.querySelector('.contact-mark');
   const measure = () => {
     const { left, top, width, height } = place.getBoundingClientRect();
     stage.setFrame('finale', { x: left, y: top, width, height });
   };
-  ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: measure, onToggle: measure, onRefresh: measure });
+  const closing = ScrollTrigger.create({ trigger: place, start: 'top bottom', end: 'bottom 60%' });
+  // The scene takes over with the first line of its section, or the one before would show up again behind it.
+  const follow = ({ isActive }) => { measure(); if (isActive) stage.setProgress('finale', closing.progress); };
+  ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: follow, onToggle: follow, onRefresh: measure });
   measure();
 }
 
