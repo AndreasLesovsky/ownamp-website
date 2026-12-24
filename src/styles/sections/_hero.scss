@@ -77,6 +77,16 @@ $low: '(height < 860px)';
       mask-composite: intersect;
     }
 
+    // On a small phone there is no room left between claim and sentence, but beside the claim there is.
+    @media (width < 768px) and (height < 620px) {
+      position: absolute;
+      top: calc(var(--amp-header) + 1svh);
+      right: -1.5rem;
+      width: 66vw;
+      height: auto;
+      margin: 0;
+    }
+
     @media #{$beside} {
       position: absolute;
       top: 18svh;

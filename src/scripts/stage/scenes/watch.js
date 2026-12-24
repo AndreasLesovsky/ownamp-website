@@ -109,7 +109,10 @@ export class WatchScene {
     // Height of the window at which the devices are centred. They rise into the picture from its lower edge;
     // on a tall window they first stand below the headline, then above the texts.
     const { top, bottom, headline } = stage.frames.watch ?? { top: 0, bottom: state.height, headline: 0 };
-    const tall = lerp(headline + state.height, top + bottom, ease(progress, 0.13, 0.2)) / 2 / state.height;
+    const rise = ease(progress, 0.13, 0.2);
+    const tall = lerp(headline + state.height, top + bottom, rise) / 2 / state.height;
+    // Where the texts leave them little height, as on a very small phone, they are smaller.
+    const fit = lerp(1, Math.min(1, (bottom - top) / state.height / 0.42), portrait * rise);
     const centre = lerp(0.545, tall, portrait) + lerp(0.8, 0, enter);
     camera.setViewOffset(state.width, state.height, 0, (0.5 - centre) * state.height, state.width, state.height);
     const half = tangent * distance * state.aspect;
@@ -118,14 +121,14 @@ export class WatchScene {
     const phoneX = lerp(half * 0.19, -0.34, portrait);
     this.phone.position.set(lerp(phoneX, phoneX - lerp(0.9, 0.5, portrait), go), -go * 0.25, go * -2.6);
     this.phone.rotation.set(0, 0.42 + pointer.x * 0.08 - go * 0.9, 0);
-    this.phone.scale.setScalar(lerp(1.24, 1.12, portrait));
+    this.phone.scale.setScalar(lerp(1.24, 1.12, portrait) * fit);
     const rest = lerp(half * 0.66, 0.345, portrait);
     const front = lerp(half * 0.3, 0, portrait);
     const arrive = ease(progress, 0.02, 0.18);
     // The watch stands on its band, as in a shop window, until it comes to the front.
     this.watch.position.set(lerp(rest, front, go), lerp(0.14, 0, portrait) - go * lerp(0.1, 0, portrait), lerp(-0.6, 0.2, arrive) + go * 0.7);
     this.watch.rotation.set(-0.12 + pointer.y * -0.05, -0.5 + go * 0.3 + pointer.x * 0.14 + Math.sin(progress * 14) * 0.05, 0.02);
-    this.watch.scale.setScalar(lerp(lerp(0.76, 0.6, portrait), lerp(1.16, 0.92, portrait), go));
+    this.watch.scale.setScalar(lerp(lerp(0.76, 0.6, portrait), lerp(1.16, 0.92, portrait), go) * fit);
 
     this.#showPhone(progress, state, stage, enter, go);
     this.#showWatch(progress, stage, enter);

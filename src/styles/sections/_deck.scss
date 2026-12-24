@@ -26,7 +26,7 @@ $beside: '(width >= 1100px), (height < 500px) and (min-aspect-ratio: 1)';
     @media (width < 768px) { .section-lead { font-size: 1.0625rem; } }
   }
 
-  .deck-more { margin: 0; }
+  .deck-more { margin: 0; @media (width < 768px) and (height < 620px) { display: none; } } // the covers need the room
 
   // The area that takes swipes and arrow keys.
   .deck-view {
