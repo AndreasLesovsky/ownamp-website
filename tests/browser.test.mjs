@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import sharp from 'sharp';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const axe = await fs.readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -43,7 +44,8 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     await prepare?.(page);
     const complaints = [];
     page.on('pageerror', (error) => complaints.push(error.message));
-    page.on('console', (message) => { if (message.type() === 'error') complaints.push(message.text()); });
+    // A shader that does not compile is no error for the browser, only a warning with every picture.
+    page.on('console', (message) => { if (message.type() === 'error' || /INVALID_|stage not available/.test(message.text())) complaints.push(message.text()); });
     page.on('response', (response) => { if (response.status() >= 400 && !response.url().endsWith('/404.html')) complaints.push(`${response.status()} ${response.url()}`); });
     try {
       await page.goto(origin + url, { waitUntil: 'load' });
@@ -103,7 +105,7 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     await page.addInitScript(() => {
       const { getContext } = HTMLCanvasElement.prototype;
       HTMLCanvasElement.prototype.getContext = function context(kind, ...rest) { return kind.startsWith('webgl') ? null : getContext.call(this, kind, ...rest); };
-      console.error = () => {}; // three.js reports the missing context, as intended here
+      console.error = console.info = () => {}; // three.js and the page report the missing context, as intended here
     });
     await page.reload({ waitUntil: 'load' });
     await page.waitForFunction(() => !document.documentElement.classList.contains('motion'));
@@ -162,6 +164,23 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
       const { top, share } = await page.evaluate((name) => { const box = document.getElementById(name).getBoundingClientRect(); return { top: box.top, share: -box.top / box.height }; }, id);
       assert.ok(Math.abs(share - 0.4) < 0.02, `${id}: ${share} (${top} px)`);
     }
+  }));
+
+  test('the albums of the phone arrive on the watch', () => visit('/', {}, async (page) => {
+    await stage(page);
+    /** How colourful a square of the window is: the mean difference between the channels of a pixel. */
+    const colour = async (share, x, y) => {
+      await go(page, 'watch', share);
+      await page.waitForTimeout(800);
+      const pixels = await sharp(await page.screenshot({ clip: { x: x - 60, y: y - 60, width: 120, height: 120 } })).removeAlpha().raw().toBuffer();
+      let sum = 0;
+      for (let i = 0; i < pixels.length; i += 3) sum += Math.max(...pixels.subarray(i, i + 3)) - Math.min(...pixels.subarray(i, i + 3));
+      return (3 * sum) / pixels.length;
+    };
+    const empty = await colour(0.17, 1150, 410);
+    const full = await colour(0.718, 940, 410);
+    assert.ok(empty < 6, `the display is not empty before: ${empty.toFixed(1)}`);
+    assert.ok(full > 30, `no cover on the display: ${full.toFixed(1)}`);
   }));
 
   test('screen readers find the texts of all scenes', () => visit('/', {}, async (page) => {
