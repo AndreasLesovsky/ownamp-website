@@ -76,7 +76,7 @@ vec3 studio(vec3 dir, float soft) {
   float low = 0.035 + 0.2 * smoothstep(0.0, 0.1, -e) + 0.5 * smoothstep(0.12, 0.25, -e) * (1.0 - smoothstep(0.28, 0.45, -e));
   float level = mix(low, sky, smoothstep(-0.005 - soft, 0.004 + soft, e));
 
-  float height = smoothstep(-0.05, 0.02, e) * (1.0 - smoothstep(0.3, 0.36, e));
+  float height = smoothstep(-0.05 - soft, 0.02 + soft, e) * (1.0 - smoothstep(0.3 - soft, 0.36 + soft, e));
   float white = box(a, 0.2, 0.035 + soft) * 2.4 + box(a, 0.66, 0.02 + soft) * 2.0 + box(a, 0.03, 0.06 + soft) * 1.1;
   float wide = box(a, 0.82, 0.05 + soft) * 1.7;
   float narrow = box(a, 0.335, 0.014 + soft) * 2.4 + box(a, 0.95, 0.007 + soft) * 1.8;

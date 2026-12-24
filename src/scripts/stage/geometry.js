@@ -1,5 +1,5 @@
 // Shapes on the stage. Unit: the edge of a cover.
-import { BufferAttribute, BufferGeometry, ExtrudeGeometry, Path, Shape } from 'three';
+import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from 'three';
 
 /** Corner radius of a cover in the mark (1.8 of 22, see app_icon.py of the app) and of a record case. */
 export const MARK_RADIUS = 1.8 / 22;
@@ -8,28 +8,82 @@ export const CASE_RADIUS = 0.018;
 /** The play symbol of the mark, in cover edges from the cover's centre. */
 export const PLAY = [[-0.1472, 0.2394], [0.266, 0], [-0.1472, -0.2394]];
 
-function roundedPath(path, points, radius) {
-  const n = points.length;
-  points.forEach(([x, y], i) => {
-    const [px, py] = points[(i + n - 1) % n];
-    const [nx, ny] = points[(i + 1) % n];
-    const a = radius / Math.hypot(px - x, py - y);
-    const b = radius / Math.hypot(nx - x, ny - y);
-    path[i ? 'lineTo' : 'moveTo'](x + (px - x) * a, y + (py - y) * a);
-    path.quadraticCurveTo(x, y, x + (nx - x) * b, y + (ny - y) * b);
+/**
+ * Outline of a convex polygon with round corners, counter-clockwise. Every point knows the centre of its arc and
+ * the direction outwards, so the same outline can be drawn wider or narrower and its normals are exact.
+ */
+function roundOutline(corners, segments) {
+  const unit = ([ax, ay], [bx, by]) => [(bx - ax) / Math.hypot(bx - ax, by - ay), (by - ay) / Math.hypot(bx - ax, by - ay)];
+  return corners.flatMap((corner, i) => {
+    const [ix, iy] = unit(corners.at(i - 1), corner);
+    const [ox, oy] = unit(corner, corners[(i + 1) % corners.length]);
+    const from = Math.atan2(-ix, iy);
+    const turn = Math.atan2(ix * oy - iy * ox, ix * ox + iy * oy);
+    // From the corner to the centre of an arc of radius 1.
+    const inset = [ox - ix, oy - iy].map((value) => value / Math.sin(turn));
+    return Array.from({ length: segments + 1 }, (_, k) => {
+      const angle = from + (turn * k) / segments;
+      return { corner, inset, direction: [Math.cos(angle), Math.sin(angle)] };
+    });
   });
-  path.closePath();
-  return path;
 }
 
-/** The front cover of the mark: a thick plate with the play symbol cut through it. */
-export function markFrontGeometry(depth = 0.1, bevel = 0.016) {
-  const h = 0.5 - bevel;
-  const shape = roundedPath(new Shape(), [[-h, h], [-h, -h], [h, -h], [h, h]], MARK_RADIUS);
-  shape.holes.push(roundedPath(new Path(), PLAY, 0.018));
-  const geometry = new ExtrudeGeometry(shape, { depth: depth - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 10 });
-  geometry.translate(0, 0, bevel - depth / 2);
-  geometry.deleteAttribute('uv');
+/**
+ * The front cover of the mark: a thick plate with the play symbol cut through it. The outer edge is one round
+ * radius, the cut has one flat chamfer, both with exact normals: an extruded shape would show every facet.
+ */
+export function markFrontGeometry({ depth = 0.1, radius = 0.016, chamfer = 0.013, playRadius = 0.02 } = {}) {
+  const position = [];
+  const normal = [];
+  const index = [];
+  // `reach` is the radius of the round corners: the outline grows and shrinks with it.
+  const at = (point, home, reach) => [0, 1].map((axis) => point.corner[axis] + point.inset[axis] * home + point.direction[axis] * reach);
+  const strip = (outline, home, rows) => {
+    const start = position.length / 3;
+    for (const [reach, z, across, along] of rows) {
+      for (const point of outline) {
+        position.push(...at(point, home, reach), z);
+        normal.push(point.direction[0] * across, point.direction[1] * across, along);
+      }
+    }
+    const n = outline.length;
+    for (let row = 0; row < rows.length - 1; row++) {
+      for (let i = 0; i < n; i++) {
+        const [p, q] = [start + row * n + i, start + row * n + ((i + 1) % n)];
+        index.push(p, p + n, q, q, p + n, q + n);
+      }
+    }
+  };
+
+  const half = depth / 2;
+  const plate = roundOutline([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], 12);
+  const play = roundOutline([PLAY[2], PLAY[1], PLAY[0]], 10);
+
+  const quarter = Array.from({ length: 9 }, (_, i) => (i / 8) * (Math.PI / 2));
+  const round = quarter.map((angle) => [MARK_RADIUS - radius * (1 - Math.sin(angle)), half - radius * (1 - Math.cos(angle)), Math.sin(angle), Math.cos(angle)]);
+  strip(plate, MARK_RADIUS, [...round, ...round.toReversed().map(([reach, z, across, along]) => [reach, -z, across, -along])]);
+
+  // Into the cut: the chamfer, then the wall. The material lies outside, so the normals point inwards.
+  const slope = Math.SQRT1_2;
+  strip(play, playRadius, [[playRadius + chamfer, half, -slope, slope], [playRadius, half - chamfer, -slope, slope]]);
+  strip(play, playRadius, [[playRadius, half - chamfer, -1, 0], [playRadius, chamfer - half, -1, 0]]);
+  strip(play, playRadius, [[playRadius, chamfer - half, -slope, -slope], [playRadius + chamfer, -half, -slope, -slope]]);
+
+  for (const side of [1, -1]) {
+    const start = position.length / 3;
+    const rim = plate.map((point) => new Vector2(...at(point, MARK_RADIUS, MARK_RADIUS - radius)));
+    const hole = play.map((point) => new Vector2(...at(point, playRadius, playRadius + chamfer))).reverse();
+    for (const { x, y } of [...rim, ...hole]) {
+      position.push(x, y, side * half);
+      normal.push(0, 0, side);
+    }
+    for (const face of ShapeUtils.triangulateShape(rim, [hole])) index.push(...face.map((i) => start + i));
+  }
+
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(position), 3));
+  geometry.setAttribute('normal', new BufferAttribute(new Float32Array(normal), 3));
+  geometry.setIndex(index);
   return geometry;
 }
 

@@ -25,8 +25,13 @@ varying vec3 vLocal, vNormalLocal;
 varying mat3 vTurn;
 vec3 metal(float soft) {
   vec3 n = normalize(vNormalLocal);
+  // A narrow edge mirrors the whole room at once, which looks like a bundle of lines, or like a dashed one when it
+  // is thinner than a pixel. So it is ground: the more it bends within a pixel, the softer it reflects.
+  float edge = 4.0 * n.z * n.z * (1.0 - n.z * n.z);
+  soft = max(mix(soft, 0.2, edge), 0.3 * min(length(fwidth(n)), 1.0));
   n = normalize(n + vec3(vLocal.x * uPillow.x * abs(n.z), vLocal.y * uPillow.y, 0.0));
-  return studio(reflect(viewDir(), normalize(vTurn * n)), soft);
+  vec3 light = studio(reflect(viewDir(), normalize(vTurn * n)), soft);
+  return mix(light, min(light, vec3(1.5)), edge);
 }
 `;
 
