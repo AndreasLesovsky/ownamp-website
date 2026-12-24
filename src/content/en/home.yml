@@ -171,7 +171,7 @@ faq:
 contact:
   title_beta: Become a beta tester
   title_released: Get in touch
-  lead_beta: "Before OwnAmp launches on Google Play, a small group will test it on their own devices. Do you have music files and a phone with Android\u00a013 or later? Then join in."
+  lead_beta: "Before OwnAmp launches on Google Play, a small group is testing it on their own devices. Do you have music files and a phone with Android\u00a013 or later? Then join in."
   lead_released: Questions, ideas, a bug in the app? I read every message myself.
   required: Fields marked with * are required.
   fields:

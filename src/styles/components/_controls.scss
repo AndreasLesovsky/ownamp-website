@@ -111,8 +111,8 @@
     white-space: nowrap;
     text-shadow: 0 0 14px color-mix(in oklch, var(--amp-glow) 45%, transparent);
 
-    // The comma stands between two digits, as the point does, and takes no place of its own.
-    .comma { position: relative; top: .13em; margin: 0 -.5em 0 -.17em; }
+    // Among segments the comma stands between two digits, as the point does, and takes no place of its own.
+    :root:not([data-look='nano'], [data-look='ambient']) & .comma { position: relative; top: .13em; margin: 0 -.5em 0 -.17em; }
     .unit { font-family: var(--body-font-family); font-size: .72em; font-weight: 640; }
   }
 

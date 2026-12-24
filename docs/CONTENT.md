@@ -69,7 +69,8 @@ Addresses, language links, `hreflang`, sitemap and the language switch follow by
 | `src/media/screens/` | Screenshots `<theme>-<dark or light>-<screen>-<language>` | the app in an emulator |
 | `src/media/watch/` | Screenshots of the watch app. `interface` is the CoverDeck as the watch on the 3D stage needs it: the website clears its covers and its text and draws its own in their place | the watch app in an emulator |
 | `src/media/visualizer/`, `src/files/visualizer/` | Stills and loops of the visualizer presets, `wide` for windows, `tall` for phones | the drawing engine of the app |
-| `src/media/stage/`, `src/files/mark-*.avif`, `src/files/og.jpg` | Stills from the 3D stage | `npm run stills` |
+| `src/media/stage/`, `src/files/mark-*.avif`, `src/files/og.jpg` | Stills from the 3D stage: `<name>-<dark or light>`, with the language in between where a device shows texts of the app | `npm run stills` |
+| `src/media/posters/` | First picture of every loop in `src/files/visualizer/`; it stands in until the loop has arrived | `npm run stills posters`, before the build |
 | `src/files/demo.m4a` | The piece in the equalizer | `node scripts/demo-track.mjs` |
 
 The build makes all sizes and formats from these sources. Originals that no page shows (all themes and screens as PNG, more presets) may lie in `exports/`; git ignores that folder. After new screenshots run `npm run build`, `npm run stills` and `npm run build` again, because the stills show them.
