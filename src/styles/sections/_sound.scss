@@ -119,4 +119,6 @@
   }
 
   .eq-note { margin: 0; font-size: .9375rem; color: var(--fg-3); }
+
+  @media (forced-colors: active) { .fader-input::-webkit-slider-thumb { margin-left: 0; } }
 }

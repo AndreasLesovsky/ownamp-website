@@ -173,4 +173,6 @@
     &:focus-visible { border-radius: 1rem; }
     @media (forced-colors: active) { width: auto; height: auto; appearance: auto; &::before, &::after { display: none; } }
   }
+
+  @media (forced-colors: active) { .key, .round-key { border: 1px solid; } }
 }

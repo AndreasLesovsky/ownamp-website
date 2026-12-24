@@ -2,7 +2,7 @@
 @use '../mixins' as *;
 
 // Room for the tracks beside the cover of an opened album.
-$beside: '(width >= 68.75em), (height < 33em) and (min-aspect-ratio: 1)';
+$beside: '(width >= 68.75em), (height < 35em) and (min-aspect-ratio: 1)';
 
 @layer custom {
   .deck {

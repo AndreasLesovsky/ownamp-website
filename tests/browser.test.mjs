@@ -219,6 +219,13 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     await page.locator('.deck-tracks').focus();
     await page.keyboard.press('Escape');
     assert.deepEqual(await page.evaluate(() => [document.activeElement.matches('[data-deck-open]'), document.querySelector('[data-deck-album]').hidden]), [true, true]);
+    // Whoever scrolls on with an open album closes it as well, and is not pulled back to the key.
+    await page.keyboard.press('Enter');
+    await page.locator('.deck-tracks').focus();
+    await go(page, 'themes', 0.1);
+    const place = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(600);
+    assert.deepEqual(await page.evaluate(() => [scrollY, document.querySelector('[data-deck-album]').hidden]), [place, true]);
   }));
 
   test('with reduced motion a link jumps', () => visit('/', calm, async (page) => {

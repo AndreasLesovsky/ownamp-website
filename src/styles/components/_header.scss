@@ -127,7 +127,7 @@
     &:hover { color: var(--fg-body); }
     &:has(:checked) { color: var(--amp-key-text); background: var(--amp-key); box-shadow: 0 0 0 1px var(--amp-key-rim); }
     &:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
-    @media (forced-colors: active) { border: 1px solid transparent; &:has(:checked) { border-color: Highlight; } }
+    @media (forced-colors: active) { &:has(:checked) { border: 2px solid Highlight; } }
   }
 
   .navbar-toggler {

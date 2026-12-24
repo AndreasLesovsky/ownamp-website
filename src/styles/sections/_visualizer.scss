@@ -28,6 +28,8 @@
       position: absolute;
       inset: calc(var(--amp-header) + clamp(1rem, 5svh, 3.5rem)) var(--amp-edge) auto;
       margin: 0;
+
+      @media (width < 48em) { .section-title { padding-right: 4.5rem; } } // beside it stands the key
     }
 
     .visualizer-presets { display: contents; }
@@ -72,7 +74,7 @@
       display: grid;
       visibility: hidden;
 
-      &:focus-visible { outline-color: #ffb629; } // it lies on the pictures, whatever the finish
+      &:focus-visible { outline-color: #ffb629; box-shadow: 0 0 0 7px #101114; } // on dark pictures and in the silver room
     }
   }
 

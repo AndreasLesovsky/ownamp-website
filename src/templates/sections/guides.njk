@@ -6,7 +6,7 @@
     </header>
     <ul class="guide-list guide-wall">
       {% for entry in guides %}
-      {{ ui.guideCard(entry, '(width < 68.75em) 92vw, 30vw' if loop.first else '(width < 68.75em) 46vw, 30vw') }}
+      {{ ui.guideCard(entry, '(width < 68.75em) 92vw, 30vw' if loop.first else '(width < 68.75em) calc(50vw - 1.5rem), 30vw') }}
       {% endfor %}
     </ul>
     <p><a class="quiet-link" href="{{ url('guides') }}">{{ t.home.guides.all }}{{ ui.icon('arrow-right') }}</a></p>

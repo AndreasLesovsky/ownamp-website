@@ -52,7 +52,6 @@ export function initDeck(scene, albums, { onAlbum }) {
     // Only the deck itself has room for an album. Whoever opens one early is taken there.
     if (isOpen && section.getBoundingClientRect().top > 1) travelTo(section);
     scene.open(isOpen);
-    if (!isOpen && sheet.contains(document.activeElement)) open.focus({ preventScroll: true });
     sheet.hidden = !isOpen;
     open.setAttribute('aria-expanded', String(isOpen));
     open.textContent = isOpen ? open.dataset.labelClose : open.dataset.labelOpen;
@@ -68,7 +67,12 @@ export function initDeck(scene, albums, { onAlbum }) {
   next.addEventListener('click', () => step(1));
   open.addEventListener('click', () => setOpen(!isOpen()));
   sheet.querySelector('[data-deck-cover]').addEventListener('click', () => setOpen(false));
-  section.addEventListener('keydown', ({ key }) => { if (key === 'Escape' && isOpen()) setOpen(false); });
+  section.addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape' || !isOpen()) return;
+    // The list that has the focus is about to go. Not in setOpen(): whoever scrolls on closes the album, too.
+    if (sheet.contains(document.activeElement)) open.focus({ preventScroll: true });
+    setOpen(false);
+  });
 
   view.addEventListener('keydown', (event) => {
     const moves = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => scene.goTo(0), End: () => scene.goTo(albums.length - 1), Enter: () => setOpen(!isOpen()) };
