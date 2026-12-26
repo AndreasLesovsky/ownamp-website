@@ -19,7 +19,7 @@ const wide = { width: 1600, height: 900 };
 /** name: [section, progress of the scene, look] */
 const pictures = {
   disc: ['story', 0.16, 'hifi'],
-  shelf: ['story', 0.33, 'hifi'],
+  shelf: ['story', 0.36, 'hifi'], // the disc has just gone into its case
   opening: ['story', 0.7, 'hifi'],
   deck: ['deck', 0.1, 'nano'],
   nano: ['themes', 0.24, 'nano'],

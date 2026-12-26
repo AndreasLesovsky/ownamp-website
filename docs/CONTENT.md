@@ -13,7 +13,7 @@ Every language has a folder in `src/content/`. The files in it have the same key
 | `legal.yml`, `legal/*.njk` | Imprint and privacy policies |
 | `guides/*.njk` | One file per guide |
 
-`src/content/albums.json` holds the invented albums that the CoverDeck, the screenshots and the 3D stage show. No real covers, artists or labels.
+`src/content/albums.json` holds the invented albums that the CoverDeck, the screenshots and the 3D stage show. No real covers, artists or labels, and nothing that reminds of them: visitors know their records. Before a new name or cover goes in, look the name up (Discogs, MusicBrainz, Spotify, Bandcamp) and ask somebody who does not know the idea which record the cover brings to mind. The app sorts by artist, so the names also decide which covers stand side by side in its screenshots.
 
 ## Tone
 

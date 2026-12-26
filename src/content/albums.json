@@ -2,7 +2,7 @@
   {
     "slug": "winterklavier",
     "artist": "Winterklavier",
-    "album": "Stille Post",
+    "album": "Feldweg, verweht",
     "year": 2018,
     "genre": "Neoclassical / Solo piano",
     "colors": [
@@ -108,19 +108,19 @@
     ]
   },
   {
-    "slug": "halden-quartet",
-    "artist": "The Halden Quartet",
-    "album": "Blue Hour, Second Set",
-    "year": 1963,
+    "slug": "larvik-quartet",
+    "artist": "The Larvik Quartet",
+    "album": "Chairs on the Tables",
+    "year": 1966,
     "genre": "Jazz",
     "colors": [
-      "#1C3BB1",
-      "#F3E5C6",
-      "#759CC5"
+      "#C8452B",
+      "#264030",
+      "#C98524"
     ],
     "tracks": [
       {
-        "title": "Last Tram to Halden",
+        "title": "Last Ferry from Larvik",
         "length": "7:48"
       },
       {
@@ -128,7 +128,7 @@
         "length": "6:26"
       },
       {
-        "title": "Blue Hour",
+        "title": "Chairs on the Tables",
         "length": "9:12"
       },
       {
@@ -150,11 +150,11 @@
     ]
   },
   {
-    "slug": "casa-palmera",
-    "artist": "Casa Palmera",
+    "slug": "las-persianas",
+    "artist": "Las Persianas",
     "album": "Siesta Club",
     "year": 1968,
-    "genre": "Bossa nova / Latin lounge",
+    "genre": "Latin lounge",
     "colors": [
       "#F0B62F",
       "#C9532C",
@@ -208,8 +208,8 @@
     ]
   },
   {
-    "slug": "mirovia",
-    "artist": "Mirovia",
+    "slug": "pelorus",
+    "artist": "Pelorus",
     "album": "Deep Water Catalogue",
     "year": 2009,
     "genre": "Ambient",
@@ -246,59 +246,59 @@
     ]
   },
   {
-    "slug": "iron-meridian",
-    "artist": "Iron Meridian",
-    "album": "Fault Lines",
-    "year": 1989,
-    "genre": "Heavy metal",
+    "slug": "basalt-motel",
+    "artist": "Basalt Motel",
+    "album": "Heavy Luggage",
+    "year": 1994,
+    "genre": "Stoner rock",
     "colors": [
-      "#100c0d",
-      "#b2531e",
-      "#efbb4a"
+      "#DFD7BC",
+      "#D3A457",
+      "#1F4756"
     ],
     "tracks": [
       {
-        "title": "First Tremor",
+        "title": "Check-In After Dark",
         "length": "1:24"
       },
       {
-        "title": "Fault Lines",
+        "title": "Heavy Luggage",
         "length": "4:52"
       },
       {
-        "title": "Obsidian Throne",
+        "title": "Ice Machine",
         "length": "5:17"
       },
       {
-        "title": "Ride the Meridian",
+        "title": "Roof Rack",
         "length": "3:58"
       },
       {
-        "title": "Hammer of the Deep",
+        "title": "Vacancy Sign",
         "length": "4:36"
       },
       {
-        "title": "Where the Mountain Broke",
+        "title": "Forty Miles of Flat",
         "length": "7:43"
       },
       {
-        "title": "Cold Iron Oath",
+        "title": "Slow Leak",
         "length": "4:11"
       },
       {
-        "title": "Ashes Fall Upward",
+        "title": "Gravel Lullaby",
         "length": "5:05"
       },
       {
-        "title": "Magma Heart",
+        "title": "Checkout Was at Ten",
         "length": "6:29"
       }
     ]
   },
   {
-    "slug": "tangerine-freight",
-    "artist": "Tangerine Freight",
-    "album": "Overnight to Lisbon",
+    "slug": "moonpeel-express",
+    "artist": "Moonpeel Express",
+    "album": "Boxcar Boogaloo",
     "year": 1972,
     "genre": "Psychedelic Funk / Soul",
     "colors": [
@@ -308,7 +308,7 @@
     ],
     "tracks": [
       {
-        "title": "All Aboard the Citrus Line",
+        "title": "Tickets, Please",
         "length": "3:46"
       },
       {
@@ -336,11 +336,11 @@
         "length": "3:55"
       },
       {
-        "title": "Overnight to Lisbon (Parts I & II)",
+        "title": "Moonpeel Express (Parts I & II)",
         "length": "8:24"
       },
       {
-        "title": "Santa Apolónia, 6 A.M.",
+        "title": "Last Stop, 6 A.M.",
         "length": "2:33"
       }
     ]
@@ -349,8 +349,8 @@
     "slug": "velour-static",
     "artist": "Velour Static",
     "album": "Afterglow Engine",
-    "year": 1986,
-    "genre": "Synth-pop / New Wave",
+    "year": 2016,
+    "genre": "Synthwave",
     "colors": [
       "#f36667",
       "#892158",
@@ -400,9 +400,9 @@
     ]
   },
   {
-    "slug": "dj-bandsalat",
-    "artist": "DJ Kassettendeck",
-    "album": "Bandsalat",
+    "slug": "sechskant",
+    "artist": "Sechskant",
+    "album": "Rückspultaste",
     "year": 1999,
     "genre": "Instrumental hip-hop",
     "colors": [
@@ -416,7 +416,7 @@
         "length": "0:52"
       },
       {
-        "title": "Bandsalat",
+        "title": "Rückspultaste",
         "length": "2:47"
       },
       {
@@ -477,8 +477,8 @@
     "genre": "IDM / Electronica",
     "colors": [
       "#9cc927",
-      "#8544d1",
-      "#100d21"
+      "#2f9be6",
+      "#0b1430"
     ],
     "tracks": [
       {
@@ -528,10 +528,10 @@
     ]
   },
   {
-    "slug": "cinder-and-salt",
-    "artist": "Cinder & Salt",
+    "slug": "tanner-and-vale",
+    "artist": "Tanner & Vale",
     "album": "Ember Roads",
-    "year": 1974,
+    "year": 2012,
     "genre": "Folk / Americana",
     "colors": [
       "#251406",
@@ -582,7 +582,7 @@
     ]
   },
   {
-    "slug": "paper-satellites",
+    "slug": "foldaway-moons",
     "artist": "Foldaway Moons",
     "album": "Small Orbits",
     "year": 2021,
@@ -636,8 +636,8 @@
     ]
   },
   {
-    "slug": "werk-neun",
-    "artist": "Werk Neun",
+    "slug": "taktstrasse",
+    "artist": "Taktstrasse",
     "album": "Beton und Chrom",
     "year": 1991,
     "genre": "Industrial / EBM",
@@ -686,9 +686,9 @@
     ]
   },
   {
-    "slug": "lumen-choir",
+    "slug": "lanthorn-choir",
     "artist": "Lanthorn Choir",
-    "album": "Vesper in Glass",
+    "album": "Vespers in Glass",
     "year": 1995,
     "genre": "Choral / Contemporary Classical",
     "colors": [
@@ -732,15 +732,15 @@
     ]
   },
   {
-    "slug": "pixel-paladin",
-    "artist": "Pixel Paladin",
+    "slug": "castle-dither",
+    "artist": "Castle Dither",
     "album": "Level Twelve",
     "year": 1990,
     "genre": "Chiptune",
     "colors": [
-      "#3766c5",
+      "#c64544",
       "#1a1748",
-      "#c64544"
+      "#3766c5"
     ],
     "tracks": [
       {
@@ -797,7 +797,7 @@
     "slug": "fuzz-cabinet",
     "artist": "Fuzz Cabinet",
     "album": "Loud in the Kitchen",
-    "year": 1997,
+    "year": 2001,
     "genre": "Garage rock",
     "colors": [
       "#d83823",
