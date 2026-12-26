@@ -65,6 +65,10 @@ test('title and description fit into a search result and exist once', () => {
   none(problems);
 });
 
+test('no page shows the code of a character instead of the character', () => {
+  none(pages.flatMap(({ file, html }) => all(html, /(\S{0,20}&amp;(?:#\w+|[a-z]+);)/gi).map((spot) => `${file}: ${spot}`)));
+});
+
 test('the overview for AI assistants names every page', async () => {
   const overview = await fs.readFile(path.join(dist, 'llms.txt'), 'utf8');
   assert.deepEqual(all(overview, /^- \[[^\]]+\]\(([^)]+)\): \S/gm).sort(), indexed().map(({ url }) => site.origin + url).sort());
