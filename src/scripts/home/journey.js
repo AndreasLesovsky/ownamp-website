@@ -59,7 +59,7 @@ function followScroll(stage) {
   }
 }
 
-/** The covers of the finale move with their place in the page, and close while it rises from the lower edge. */
+/** The covers of the finale move with their place in the page. They close when the visitor has seen them. */
 function followFinale(stage) {
   const place = document.querySelector('.contact-mark');
   const measure = () => {
@@ -74,7 +74,14 @@ function followFinale(stage) {
   section = ScrollTrigger.create({ trigger: '.contact', start: 'top bottom', end: 'bottom top', onUpdate: follow, onToggle: follow, onRefresh: follow });
   // The mark is complete where the call to action ends, at the latest.
   const end = () => Math.min(place.getBoundingClientRect().bottom + scrollY - innerHeight * 0.6, placeOf(place.closest('.contact')));
-  closing = ScrollTrigger.create({ trigger: place, start: 'top bottom', end, onUpdate: follow, onToggle: follow });
+  // Until then the covers keep their pictures as long as they can: until they are in the window, almost with their
+  // lower edge. In a low window, where the end is near, they have to begin halfway.
+  const start = () => {
+    const { top, height } = place.getBoundingClientRect();
+    const first = top + scrollY - innerHeight;
+    return Math.min(first + height * 0.66, (first + end()) / 2);
+  };
+  closing = ScrollTrigger.create({ trigger: place, start, end, onUpdate: follow, onToggle: follow });
   follow(); // whoever comes from another page arrives here without scrolling
 }
 

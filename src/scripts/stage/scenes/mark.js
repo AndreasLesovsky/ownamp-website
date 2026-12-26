@@ -89,13 +89,13 @@ export class MarkScene {
     return finale ? this.#fold(progress, state, stage) : this.#hero(progress, state, stage);
   }
 
-  /** progress 0: an open deck, 0.7: seven platinum covers, 0.95: the mark. */
+  /** progress 0: an open deck, 0.57: seven platinum covers, 0.93: the mark. */
   #fold(progress, state, stage) {
     const { camera } = stage;
     const { portrait, pointer } = state;
     const box = stage.frames.finale;
-    const fold = smoothstep(progress, 0.3, 0.72);
-    const metal = smoothstep(progress, 0.42, 0.7);
+    const fold = smoothstep(progress, 0, 0.6);
+    const metal = smoothstep(progress, 0.16, 0.57);
     const geometry = new DeckGeometry(state.look, CASE);
 
     const tangent = Math.tan(10 * RADIANS);
@@ -130,12 +130,12 @@ export class MarkScene {
       this.#heart.visible = true;
       this.#heart.position.copy(mesh.position);
       this.#heart.rotation.copy(mesh.rotation);
-      this.#heart.material.uniforms.uPlay.value = smoothstep(progress, 0.7, 0.95);
+      this.#heart.material.uniforms.uPlay.value = smoothstep(progress, 0.57, 0.93);
     });
     shared.uFloorY.value = y0 - 0.512;
     shared.uMirrorReach.value = 0.5;
     shared.uMirrorGain.value = lerp(0.3, 0.42, state.finish);
-    shared.uSweep.value = progress * 0.3 - 0.24 + pointer.x * 0.03;
+    shared.uSweep.value = progress * 0.21 - 0.15 + pointer.x * 0.03;
     stage.setHorizon(distance * 1.5, shared.uFloorY.value);
     const middle = (box.x + box.width / 2) / state.width;
     shared.uSpot.value.set(middle, 1 - box.y / state.height, lerp(0.45, 0.95, portrait), 0.6);
