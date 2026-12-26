@@ -102,7 +102,7 @@ watch:
   beats:
     - { title: Pick your workout music, text: "Open the menu of an album, a playlist or a track and tap “Send to the watch”. The app does the rest." }
     - { title: Sent as is, text: "The files arrive over Bluetooth, in full quality. The watch checks each one before you can play it." }
-    - { title: "Phone away, music on", text: "Turn the bezel or crown to flip through your albums or set the volume. Pause, next track, shuffle: it is all on your wrist." }
+    - { title: "Phone away, music on", text: "Turn the bezel or crown to flip through your playlists and albums or set the volume. Pause, next track, shuffle: it is all on your wrist." }
   note: "For watches with Wear OS 5.1 or later. One purchase covers phone and watch."
   alt: "The OwnAmp watch app: album covers on a round display"
 
@@ -115,7 +115,7 @@ everyday:
     formats: { title: From MP3 to FLAC, text: "MP3, FLAC, WAV, AAC and M4A, Ogg Vorbis and Opus. FLAC and WAV in hi-res, too." }
     car: { title: Android Auto, text: "Albums, artists and playlists in the car, with covers and search." }
     search: { title: Voice search without the cloud, text: "Type or speak, and OwnAmp searches your whole library. What you say is recognized on the phone itself." }
-    lists: { title: Playlists that fill themselves, text: "Recently added, recently played, most played: the app keeps these lists for you, along with your favorites and your own playlists." }
+    lists: { title: Playlists that fill themselves, text: "Recently added, recently played, most played: the app keeps these lists for you, along with your favorites and your own playlists, which you sort by drag and drop." }
     statistics: { title: Your listening stats, text: "Listening time, plays, and how much of your library you have heard so far. It all stays on the phone." }
     tags: { title: Edit tags, text: "Correct the title, artist and album right in the file, for MP3, FLAC, M4A and Ogg Vorbis. A backup is kept until everything is saved." }
     timer: { title: Sleep timer, text: "Set a time, and the music stops by itself." }

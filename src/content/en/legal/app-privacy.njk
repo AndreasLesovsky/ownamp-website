@@ -1,4 +1,4 @@
-{# Privacy policy of the app, for Google Play and for the app itself. Checked against phone app 1.7.2 and watch app 1.3.0.
+{# Privacy policy of the app, for Google Play and for the app itself. Checked against phone app 1.7.3 and watch app 1.4.1.
    Before every release compare again: permissions, stored data, what phone and watch exchange, who may read the session. #}
 <p>For Android phones and Wear OS watches</p>
 <p>Last updated: <time datetime="{{ legal.updated }}">{{ legal.updated | longdate(lang) }}</time>, for phone app {{ site.app.version }} and watch app {{ site.app.watchVersion }} or later</p>
@@ -56,7 +56,7 @@
     </tr>
     <tr>
       <th scope="row">Music for the watch</th>
-      <td>On the phone: the name of your watch, what is still to be sent and what the watch last reported. On the watch: a list of the music you sent. This lets a transfer go on later and shows you what is on the watch. See <a href="#watch">section&nbsp;6</a>.</td>
+      <td>On the phone: the name of your watch, what is still to be sent, what the watch last reported and a random identifier by which the watch recognizes the playlists of this phone. On the watch: a list of the music you sent. This lets a transfer go on later and shows you what is on the watch. See <a href="#watch">section&nbsp;6</a>.</td>
     </tr>
     <tr>
       <th scope="row">Visualizer presets</th>
@@ -95,7 +95,7 @@
 <p>If you use OwnAmp on the phone and on the watch, the two apps exchange this data:</p>
 <dl>
   <dt>From the phone to the watch</dt>
-  <dd>When you choose “Send to the watch”: the music files you chose and their covers, folder and file names, file sizes and checksums, and the names and order of playlists.</dd>
+  <dd>When you choose “Send to the watch”: the music files you chose and their covers, folder and file names, file sizes and checksums, and for playlists also their name, their order, the time they were created and the random identifier from section&nbsp;3.</dd>
   <dt>From the watch to the phone</dt>
   <dd>While and after sending and when you open the statistics or “Music for the watch” on the phone: which of the music you sent is on the watch and what is still missing, the space used and free, and how long and how often you listened to music on the watch each day. The listening time is added to the statistics on the phone.</dd>
 </dl>

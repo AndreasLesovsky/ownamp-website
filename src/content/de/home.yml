@@ -102,7 +102,7 @@ watch:
   beats:
     - { title: Musik fürs Training, text: "Öffne das Menü eines Albums, einer Playlist oder eines Titels und tippe auf „An die Uhr senden“. Den Rest macht die App." }
     - { title: Unverändert auf die Uhr, text: "Die Dateien kommen per Bluetooth und in voller Qualität an. Die Uhr prüft jede einzelne, bevor du sie abspielen kannst." }
-    - { title: "Handy weg, Musik an", text: "Mit der Lünette oder Krone blätterst du durch die Alben und regelst die Lautstärke. Pause, nächster Titel, Zufallswiedergabe, das geht alles am Handgelenk." }
+    - { title: "Handy weg, Musik an", text: "Mit der Lünette oder Krone blätterst du durch deine Playlists und Alben und regelst die Lautstärke. Pause, nächster Titel, Zufallswiedergabe, das geht alles am Handgelenk." }
   note: "Für Uhren ab Wear\u00a0OS\u00a05.1. Du zahlst einmal, für Smartphone und Uhr zusammen."
   alt: "Die Uhr-App von OwnAmp: Albumcover auf einem runden Display"
 
@@ -115,7 +115,7 @@ everyday:
     formats: { title: Von MP3 bis FLAC, text: "MP3, FLAC, WAV, AAC und M4A, Ogg Vorbis und Opus. FLAC und WAV auch in Hi-Res." }
     car: { title: Android Auto, text: "Alben, Künstler und Playlists im Auto, mit Covern und Suche." }
     search: { title: Sprachsuche ohne Cloud, text: "Du tippst oder sprichst, OwnAmp durchsucht die ganze Bibliothek. Was du sagst, erkennt das Handy selbst." }
-    lists: { title: "Playlists, die sich selbst füllen", text: "Zuletzt hinzugefügt, zuletzt gespielt, meistgespielt: Diese Listen führt die App für dich. Dazu kommen deine Favoriten und eigene Playlists." }
+    lists: { title: "Playlists, die sich selbst füllen", text: "Zuletzt hinzugefügt, zuletzt gespielt, meistgespielt: Diese Listen führt die App für dich. Dazu kommen deine Favoriten und eigene Playlists, die du mit dem Finger umsortierst." }
     statistics: { title: Deine Hörstatistik, text: "Hörzeit, Wiedergaben und wie viel von deiner Bibliothek du schon gehört hast. Das alles bleibt auf dem Handy." }
     tags: { title: Tags bearbeiten, text: "Titel, Künstler und Album korrigierst du direkt in der Datei, bei MP3, FLAC, M4A und Ogg Vorbis. Bis alles gespeichert ist, hebt die App eine Sicherungskopie auf." }
     timer: { title: Sleep-Timer, text: "Stell ein, wie lange die Musik noch laufen soll. Danach geht sie von selbst aus." }

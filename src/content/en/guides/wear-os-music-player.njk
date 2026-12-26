@@ -15,7 +15,7 @@ questions:
   - q: "Do I have to keep the phone nearby?"
     a: "Only while you send music. After that the watch plays on its own, with the phone turned off or somewhere else."
   - q: "What happens when I change a playlist on the phone?"
-    a: "That depends on the player. WearMedia and Samsung keep chosen lists in sync. OwnAmp sends a copy: after a change, send the playlist again and the watch has the new version."
+    a: "That depends on the player. WearMedia and Samsung keep chosen lists in sync. OwnAmp sends a copy, so send the playlist again after a change. New tracks are added, and what you took out leaves the watch if it was there for this playlist alone."
   - q: "Can I copy files to the watch with a cable?"
     a: "Not to a Galaxy Watch, because it has no data port. Files reach it through the phone, or from a PC over Wi-Fi with the developer options. Some watches, such as the Pixel Watch 2, also take data through their charging cable, again only with the developer options."
   - q: "Can I build a playlist on the watch?"
@@ -60,10 +60,10 @@ questions:
 <p>How long other formats take, and how much fits on which Galaxy Watch, is in the guide to <a href="{{ url('transfer-music-to-galaxy-watch') }}">transferring music to a Galaxy Watch</a>.</p>
 
 <h2>What you see on the watch</h2>
-<p>The app opens with your albums as covers, <a href="{{ url('classic-album-view') }}">as on the phone</a>. The bezel or crown moves one album per step. The music note at the bottom leads to all tracks, and above them stand the playlists you sent.</p>
+<p>The app opens with your music as covers, <a href="{{ url('classic-album-view') }}">as on the phone</a>: first the playlists you sent, then the albums. The bezel or crown moves one cover per step, and a tap opens the playlist or the album. The music note at the bottom leads to all tracks.</p>
 {{ c.shots([
-  { name: 'watch/deck-' + lang, kind: 'watch', alt: 'Round watch screen with the cover of the album Overnight to Lisbon in the middle and the neighboring covers turned to the side', caption: 'Albums as covers' },
-  { name: 'watch/playlists-' + lang, kind: 'watch', alt: 'List on the watch with the playlists Gym, 10 tracks, and Running, 12 tracks, above all tracks', caption: 'Playlists from the phone' },
+  { name: 'watch/deck-' + lang, kind: 'watch', alt: 'Round watch screen with the cover of the album Boxcar Boogaloo in the middle and the neighboring covers turned to the side', caption: 'Albums as covers' },
+  { name: 'watch/playlist-cover-' + lang, kind: 'watch', alt: 'Start view on the watch: the cover of the playlist Running with a list symbol in the middle, below it the words Playlist, 12 tracks, and the cover of the first album on the right', caption: 'Playlists come before the albums' },
   { name: 'watch/tile-' + lang, kind: 'watch', alt: 'Tile on the watch with cover, title and artist, and buttons for previous, pause and next', caption: 'The tile for quick control' }
 ]) }}
 <p>In the player, the bezel or crown sets the volume and a ring shows the progress. Shuffle, repeat and the choice of headphones are one tap away. The four themes of the phone app are there as well, in their dark version, and so are the 17 equalizer presets and the preamp, both without sliders. The app measures every track for them while the watch is charging, so the measuring costs no battery on the road. Listening with the equalizer or the preamp turned on does use more battery. I haven’t measured how much yet.</p>

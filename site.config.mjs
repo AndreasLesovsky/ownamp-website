@@ -18,8 +18,8 @@ export default {
 
   app: {
     id: 'app.ownamp',
-    version: '1.7.2',
-    watchVersion: '1.3.0',
+    version: '1.7.3',
+    watchVersion: '1.4.1',
     minAndroid: 13,
     minWearOs: '5.1',
     presets: 31,

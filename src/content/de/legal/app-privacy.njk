@@ -1,4 +1,4 @@
-{# Privacy policy of the app, for Google Play and for the app itself. Checked against phone app 1.7.2 and watch app 1.3.0.
+{# Privacy policy of the app, for Google Play and for the app itself. Checked against phone app 1.7.3 and watch app 1.4.1.
    Before every release compare again: permissions, stored data, what phone and watch exchange, who may read the session. #}
 <p>Für Android-Smartphones und Uhren mit Wear OS</p>
 <p>Stand: <time datetime="{{ legal.updated }}">{{ legal.updated | longdate(lang) }}</time>, ab Smartphone-App {{ site.app.version }} und Uhr-App {{ site.app.watchVersion }}</p>
@@ -56,7 +56,7 @@
     </tr>
     <tr>
       <th scope="row">Musik für die Uhr</th>
-      <td>Auf dem Smartphone: der Name der Uhr, was noch gesendet wird und was die Uhr zuletzt gemeldet hat. Auf der Uhr: eine Liste der gesendeten Musik. So kann eine Übertragung später weitergehen, und die App zeigt, was auf der Uhr ist. Siehe <a href="#watch">Punkt&nbsp;6</a>.</td>
+      <td>Auf dem Smartphone: der Name der Uhr, was noch gesendet wird, was die Uhr zuletzt gemeldet hat und eine zufällige Kennung, an der die Uhr die Playlists dieses Smartphones erkennt. Auf der Uhr: eine Liste der gesendeten Musik. So kann eine Übertragung später weitergehen, und die App zeigt, was auf der Uhr ist. Siehe <a href="#watch">Punkt&nbsp;6</a>.</td>
     </tr>
     <tr>
       <th scope="row">Presets für den Visualizer</th>
@@ -95,7 +95,7 @@
 <p>Wenn OwnAmp auf dem Smartphone und auf der Uhr verwendet wird, tauschen die beiden Apps diese Daten aus:</p>
 <dl>
   <dt>Vom Smartphone zur Uhr</dt>
-  <dd>Beim Befehl „An die Uhr senden“: die gewählten Musikdateien und ihre Cover, Ordner- und Dateinamen, Dateigrößen und Prüfsummen sowie Namen und Reihenfolge von Playlists.</dd>
+  <dd>Beim Befehl „An die Uhr senden“: die gewählten Musikdateien und ihre Cover, Ordner- und Dateinamen, Dateigrößen und Prüfsummen, bei Playlists auch ihr Name, ihre Reihenfolge, der Zeitpunkt, zu dem sie angelegt wurden, und die zufällige Kennung aus Punkt&nbsp;3.</dd>
   <dt>Von der Uhr zum Smartphone</dt>
   <dd>Beim und nach dem Senden und wenn am Smartphone die Statistik oder „Musik für die Uhr“ geöffnet wird: welche gesendete Musik auf der Uhr liegt und was davon noch fehlt, der belegte und der freie Speicher und wie lange und wie oft pro Tag auf der Uhr Musik gehört wurde. Die Hörzeit fließt in die Statistik auf dem Smartphone ein.</dd>
 </dl>

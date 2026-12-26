@@ -15,7 +15,7 @@ questions:
   - q: "Muss das Handy in der Nähe bleiben?"
     a: "Nur solange du Musik sendest. Danach spielt die Uhr allein, auch wenn das Handy ausgeschaltet ist oder zu Hause liegt."
   - q: "Was passiert, wenn ich eine Playlist auf dem Handy ändere?"
-    a: "Das hängt vom Player ab. WearMedia und Samsung halten ausgewählte Playlists aktuell. OwnAmp sendet eine Kopie. Hast du etwas geändert, schick die Playlist noch einmal, dann ist auch die Uhr auf dem neuesten Stand."
+    a: "Das hängt vom Player ab. WearMedia und Samsung halten ausgewählte Playlists aktuell. OwnAmp sendet eine Kopie. Hast du etwas geändert, schick die Playlist noch einmal. Neue Titel kommen dann dazu, und was du herausgenommen hast, verschwindet von der Uhr, wenn es nur für diese Playlist dort war."
   - q: "Kann ich Dateien per Kabel auf die Uhr kopieren?"
     a: "Auf eine Galaxy Watch nicht, denn sie hat keinen Datenanschluss. Dort geht es über das Handy oder per WLAN vom PC aus, wenn du die Entwickleroptionen einschaltest. Manche Uhren wie die Pixel Watch 2 nehmen Daten auch über ihr Ladekabel an, ebenfalls nur mit den Entwickleroptionen."
   - q: "Kann ich auf der Uhr eine Playlist anlegen?"
@@ -60,10 +60,10 @@ questions:
 <p>Wie lange andere Formate brauchen und wie viel auf welche Galaxy Watch passt, steht im Ratgeber <a href="{{ url('transfer-music-to-galaxy-watch') }}">Musik auf die Galaxy Watch übertragen</a>.</p>
 
 <h2>So sieht OwnAmp auf der Uhr aus</h2>
-<p>Wenn du die App öffnest, siehst du zuerst die Cover deiner Alben, <a href="{{ url('classic-album-view') }}">wie auf dem Handy</a>. Mit der Lünette oder Krone blätterst du Album für Album. Das Notensymbol am unteren Rand führt zu allen Titeln, und ganz oben in dieser Liste stehen die Playlists, die du geschickt hast.</p>
+<p>Wenn du die App öffnest, siehst du deine Musik als Cover, <a href="{{ url('classic-album-view') }}">wie auf dem Handy</a>: zuerst die Playlists, die du geschickt hast, dann die Alben. Mit der Lünette oder Krone blätterst du Cover für Cover, und mit einem Fingertipp öffnest du die Playlist oder das Album. Das Notensymbol am unteren Rand führt zu allen Titeln.</p>
 {{ c.shots([
-  { name: 'watch/deck-' + lang, kind: 'watch', alt: 'Rundes Uhrendisplay mit dem Cover des Albums „Overnight to Lisbon“ in der Mitte, die Cover daneben sind zur Seite gedreht', caption: 'Die Cover deiner Alben' },
-  { name: 'watch/playlists-' + lang, kind: 'watch', alt: 'Liste auf der Uhr: die Playlists „Krafttraining“ mit 10 Titeln und „Laufen“ mit 12 Titeln, darunter „Alle Titel“', caption: 'Playlists vom Handy' },
+  { name: 'watch/deck-' + lang, kind: 'watch', alt: 'Rundes Uhrendisplay mit dem Cover des Albums „Boxcar Boogaloo“ in der Mitte, die Cover daneben sind zur Seite gedreht', caption: 'Die Cover deiner Alben' },
+  { name: 'watch/playlist-cover-' + lang, kind: 'watch', alt: 'Startansicht auf der Uhr: in der Mitte das Cover der Playlist „Laufen“ mit einem Listensymbol, darunter „Playlist · 12 Titel“, rechts daneben das Cover des ersten Albums', caption: 'Playlists stehen vor den Alben' },
   { name: 'watch/tile-' + lang, kind: 'watch', alt: 'Kachel auf der Uhr mit Cover, Titel und Künstler und den Tasten Zurück, Pause und Weiter', caption: 'Die Kachel für den schnellen Zugriff' }
 ]) }}
 <p>Im Player regelst du mit der Lünette oder Krone die Lautstärke, und ein Ring zeigt, wie weit der Titel schon ist. Zufallswiedergabe, Wiederholen und die Auswahl der Kopfhörer erreichst du mit einem Fingertipp. Die vier Themes der Smartphone-App gibt es auch hier, in ihrer dunklen Variante, dazu die 17 Presets des Equalizers und den Preamp, nur ohne Schieberegler. Für beides muss die App jeden Titel analysieren. Das macht sie, während die Uhr lädt, unterwegs kostet das also keinen Akku. Wenn du mit Equalizer oder Preamp hörst, braucht die Uhr aber mehr Strom. Wie viel mehr, habe ich noch nicht gemessen.</p>
