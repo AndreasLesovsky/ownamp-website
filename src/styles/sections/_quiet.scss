@@ -60,7 +60,7 @@
   }
 
   // Questions
-  .faq .accordion { --accordion-bg: transparent; border-top: 1px solid var(--amp-hairline); }
+  .faq .accordion { --accordion-bg: transparent; --accordion-panel-transition-duration: .32s; --accordion-panel-transition-timing: cubic-bezier(.3, .7, .2, 1); border-top: 1px solid var(--amp-hairline); }
 
   .faq .accordion-item { background: none; border: 0; border-bottom: 1px solid var(--amp-hairline); }
 
@@ -77,5 +77,20 @@
   // Question and answer belong together: no line between them.
   .faq [open] > .accordion-header { box-shadow: none; }
 
-  .faq .accordion-body { max-width: 44em; padding: 0 3rem 1.5rem 0; font-size: 1.0625rem; color: var(--fg-2); p { margin: 0; } }
+  // An answer opens and closes softly. Bootstrap lets its height grow to `auto`, which only Chromium can do; a row of a
+  // grid grows from nothing to its content in every browser.
+  .faq .accordion-item::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    block-size: auto;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: grid-template-rows var(--accordion-panel-transition-duration) var(--accordion-panel-transition-timing), content-visibility var(--accordion-panel-transition-duration) allow-discrete;
+    }
+  }
+
+  .faq .accordion-item[open]::details-content { grid-template-rows: 1fr; }
+
+  // The room around the text belongs to the text, or it would stay when the row is closed.
+  .faq .accordion-body { min-height: 0; padding: 0; overflow: hidden; p { max-width: 44em; margin: 0; padding: 0 3rem 1.5rem 0; font-size: 1.0625rem; color: var(--fg-2); } }
 }

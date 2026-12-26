@@ -212,6 +212,32 @@ describe('in the browser', { skip: browser ? false : 'Google Chrome is not insta
     await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, before);
   }));
 
+  test('an answer opens and closes softly, also where a height cannot grow to `auto`', () => visit('/', {}, async (page) => {
+    const ways = await page.evaluate(async () => {
+      const item = document.querySelector('.faq .accordion-item');
+      item.style.interpolateSize = 'numeric-only'; // Firefox and Safari know nothing else
+      item.style.setProperty('--accordion-panel-transition-duration', '2s'); // enough pictures on a slow computer, too
+      item.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const wait = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
+      const press = async () => {
+        const from = item.offsetHeight;
+        item.querySelector('summary').click();
+        const between = [];
+        for (let i = 0; i < 6; i++) {
+          await wait(80);
+          between.push(item.getBoundingClientRect().height);
+        }
+        await wait(2000);
+        return { from, between, to: item.offsetHeight };
+      };
+      return [await press(), await press()];
+    });
+    for (const { from, between, to } of ways) {
+      assert.ok(Math.abs(to - from) > 30, `the answer needs room: ${from} to ${to}`);
+      assert.ok(between.some((height) => height > Math.min(from, to) + 5 && height < Math.max(from, to) - 5), `no way in between: ${from}, ${between.map(Math.round)}, ${to}`);
+    }
+  }));
+
   test('Escape closes an album and leaves the keyboard in the deck', () => visit('/', {}, async (page) => {
     await stage(page);
     await go(page, 'coverdeck', 0.2);
