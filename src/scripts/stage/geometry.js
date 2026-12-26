@@ -4,8 +4,15 @@ import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from 'three';
 /** Corner radius of a cover in the mark (1.8 of 22, see app_icon.py of the app) and of a record case. */
 export const MARK_RADIUS = 1.8 / 22;
 export const CASE_RADIUS = 0.018;
-/** Room between two cases of the deck that pass the middle, and their thickness. */
-export const CASE = { gap: 0.075, depth: 0.075 };
+/** A millimetre: a CD case is 125 mm high. */
+export const MM = 1 / 125;
+/** Room between two cases of the deck that pass the middle, and their thickness of 10.4 mm. */
+export const CASE = { gap: 0.075, depth: 10.4 * MM };
+/**
+ * Radii of a compact disc in millimetres, as the standard has them (ECMA-130, section 8): the hole, the clear hub with
+ * the ridge that keeps stacked discs apart, the silver, the tracks in it, the clear rim.
+ */
+export const DISC = { hole: 7.5, ridge: 17.2, silver: 19, tracks: 23, tracksEnd: 58.4, silverEnd: 59, edge: 60, thickness: 1.2 };
 
 /** The play symbol of the mark, in cover edges from the cover's centre. */
 export const PLAY = [[-0.1472, 0.2394], [0.266, 0], [-0.1472, -0.2394]];

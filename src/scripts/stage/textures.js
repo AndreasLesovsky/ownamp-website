@@ -32,7 +32,7 @@ function inkOn(hex) {
 
 /** The spines of the record cases, one column per album, read from top to bottom. */
 export function drawSpines(albums, columns = 16) {
-  const width = 64;
+  const width = 72;
   const height = 1024;
   const canvas = canvasOf(width * columns, height);
   const context = canvas.getContext('2d');

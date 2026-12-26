@@ -3,11 +3,12 @@
 // Story: a disc turns from a line of light into a rainbow, flies into its case on a long shelf, the camera
 // passes the spines, and the shelf opens from its middle: the cases turn to the visitor.
 // CoverDeck: the open shelf, moved by drag, keys and buttons with the app's geometry and physics.
-import { CylinderGeometry, Group, MathUtils, Mesh, RingGeometry } from 'three';
-import { DeckGeometry } from '../../deck/geometry.js';
+import { Group, MathUtils, Mesh } from 'three';
+import { DeckGeometry, makeWay } from '../../deck/geometry.js';
 import { DeckMotion } from '../../deck/physics.js';
-import { CASE, plateGeometry } from '../geometry.js';
-import { discMaterial, platinumMaterial, recordMaterial } from '../materials.js';
+import { CASE, MM, plateGeometry } from '../geometry.js';
+import { recordMaterial } from '../materials.js';
+import { buildDisc } from '../models/disc.js';
 import { drawSpines, loadTexture, upload } from '../textures.js';
 import { shared } from '../shaders.js';
 
@@ -16,15 +17,15 @@ const RADIANS = Math.PI / 180;
 
 const DEPTH = -8; // where the shelf stands, behind the mark of the hero
 const FILLERS = 24; // cases on each side that only belong to the shelf, enough for a very wide window
-const PITCH = 0.094; // distance between two cases on the shelf
-const DISC = 0.845 / 2; // a disc in a case, 120 of 142 mm
+const GAP = 1.4 * MM; // air between two cases on the shelf
+const PITCH = CASE.depth + GAP;
 
 export class ShelfScene {
   root = new Group();
   sections = ['story', 'deck'];
   pixelsPerAlbum = 300; // measured with every picture
   #records = [];
-  #disc = new Group();
+  #disc = null;
   #deck;
   #album = 0; // how far the front album is open
   #albumGoal = 0;
@@ -55,11 +56,7 @@ export class ShelfScene {
       this.#records.push({ mesh, material, album, own });
     }
 
-    const face = new Mesh(new RingGeometry(DISC * 0.125, DISC, 96, 1), discMaterial());
-    // Turned to its edge the disc is a line of light, so the rim has a body.
-    const rim = new Mesh(new CylinderGeometry(DISC, DISC, 0.006, 96, 1, true), platinumMaterial({ tone: 2.2, pillow: [0, 0] }));
-    rim.rotation.x = Math.PI / 2;
-    this.#disc.add(face, rim);
+    this.#disc = buildDisc();
     this.root.add(this.#disc);
   }
 
@@ -176,27 +173,33 @@ export class ShelfScene {
     let alive = false;
 
     for (const record of this.#records) {
-      const { mesh, material, album, own } = record;
-      const { uniforms } = material;
+      const { album, own } = record;
       const d = album - position;
       const steps = Math.abs(d);
       const sign = Math.sign(d) || 1;
-      // The shelf opens from the middle outwards.
+      // The shelf opens from the middle outwards. The records that only fill it do not turn; they make way.
       const o = smoothstep(open * 1.9 - steps * 0.07, 0, 1);
-
-      const shelfX = d * PITCH;
-      const shelfTurn = -sign * 90 * RADIANS;
       const deckX = geometry.x(d);
       // The app gives every cover a camera of its own; turning by the line of sight has the same effect.
       const deckTurn = geometry.turn(d) - Math.atan2(deckX, distance) * Math.min(steps, 1);
-      const scale = lerp(1, geometry.scale(d), o);
+      const shelfTurn = -sign * 90 * RADIANS;
+      const size = own ? lerp(1, geometry.scale(d), o) : 1;
+      Object.assign(record, {
+        d, steps, sign, o, size,
+        x: own ? lerp(d * PITCH, deckX, o) : d * PITCH + sign * o * o * 7,
+        turn: own ? lerp(shelfTurn, deckTurn, o) : shelfTurn,
+        width: size,
+        depth: CASE.depth * size,
+      });
+    }
+    if (open < 1) makeWay(this.#records, Math.round(position) + FILLERS, GAP);
 
-      let x = lerp(shelfX, deckX, o);
-      let turn = lerp(shelfTurn, deckTurn, o);
+    for (const record of this.#records) {
+      const { mesh, material, own, d, steps, sign, o, turn } = record;
+      const { uniforms } = material;
+      let { x, size } = record;
       let z = 0;
       let y = 0;
-      let size = scale;
-      if (!own) x += sign * o * o * 7;
 
       // An opened album: the front cover moves to its place, the others step back into the dark.
       const aside = this.#album * Math.min(steps, 1);
@@ -244,7 +247,7 @@ export class ShelfScene {
     const reveal = smoothstep(story, 0.0, 0.17);
     const fly = smoothstep(story, 0.19, 0.35);
     const { portrait } = state;
-    const reach = lerp(2.6, 3.3, portrait);
+    const reach = lerp(2.95, 4, portrait);
     const near = camera.position.z - reach;
     const aside = lerp(0.4, 0, portrait);
     for (const { material } of disc.children) material.uniforms.uPresence.value = smoothstep(story, 0, 0.035);

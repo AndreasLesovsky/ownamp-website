@@ -1,7 +1,7 @@
 // Materials of the stage. Each is one small shader; none of three's lit materials is used.
 import { DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three';
 import { groundGlsl, placeGlsl, shared, showGlsl, studioGlsl } from './shaders.js';
-import { CASE_RADIUS, MARK_RADIUS, PLAY_CENTRE, plateGlsl } from './geometry.js';
+import { CASE, CASE_RADIUS, DISC, MARK_RADIUS, MM, PLAY_CENTRE, plateGlsl } from './geometry.js';
 
 const material = ({ uniforms = {}, vertex, fragment, ...options }) =>
   new ShaderMaterial({ uniforms: { ...shared, ...uniforms }, vertexShader: vertex, fragmentShader: fragment, side: DoubleSide, ...options });
@@ -61,7 +61,7 @@ export const platinumMaterial = ({ tone = 1, pillow = [0.1, 0.46] } = {}) => mat
  */
 export const recordMaterial = ({ spine = 0 } = {}) => material({
   uniforms: {
-    uSize: { value: new Vector3(1, 1, 0.075) },
+    uSize: { value: new Vector3(1, 1, CASE.depth) },
     uRadius: { value: CASE_RADIUS },
     uBevel: { value: 0.008 },
     uPillow: { value: new Vector2(0.1, 0.46) },
@@ -138,44 +138,91 @@ export function markRecord(record) {
   return record;
 }
 
-/** Compact disc: light split by the pits of the track, 1.6 micrometres apart (after J. Stam, GPU Gems, ch. 8). */
+// What both parts of a compact disc know about a point: how far it is from the middle, and which way is up and outwards.
+const discVertex = /* glsl */ `
+${placeGlsl}
+varying vec3 vRadial, vUp, vCentre; varying float vRadius;
+void main() {
+  vRadius = length(position.xy) * ${(1 / MM).toFixed(1)};
+  vRadial = mat3(modelMatrix) * vec3(normalize(position.xy + 1e-5), 0.0);
+  vUp = mat3(modelMatrix) * vec3(0.0, 0.0, 1.0);
+  vCentre = modelMatrix[3].xyz;
+  gl_Position = place(modelMatrix * vec4(position, 1.0));
+}`;
+const discGlsl = /* glsl */ `
+varying vec3 vRadial, vUp, vCentre; varying float vRadius; // millimetres
+uniform float uPresence;
+const float RIDGE = ${DISC.ridge.toFixed(1)}, SILVER = ${DISC.silver.toFixed(1)}, TRACKS = ${DISC.tracks.toFixed(1)}, TRACKS_END = ${DISC.tracksEnd.toFixed(1)}, SILVER_END = ${DISC.silverEnd.toFixed(1)}, HOLE = ${DISC.hole.toFixed(1)}, EDGE = ${DISC.edge.toFixed(1)};
+// 1 between two radii, with edges of one pixel.
+float ring(float from, float to) { float pixel = fwidth(vRadius) * 0.7; return smoothstep(from - pixel, from + pixel, vRadius) * (1.0 - smoothstep(to - pixel, to + pixel, vRadius)); }
+// A flat mirror in a distant room shows one spot of it everywhere. This room is near, so every point sees another one.
+vec3 nearby(vec3 dir) { return normalize(dir + (vWorld - vCentre) * 0.8); }
+`;
+
+/** The silver of a compact disc: a mirror, and in it the tracks, 1.6 micrometres apart, that split the light (after J. Stam, GPU Gems, ch. 8). */
 export const discMaterial = () => material({
   uniforms: { uPresence: { value: 1 } },
-  vertex: /* glsl */ `
-    ${placeGlsl}
-    varying vec3 vRadial, vUp; varying float vRadius;
-    void main() {
-      vRadius = length(position.xy) * 2.0;
-      vRadial = mat3(modelMatrix) * vec3(normalize(position.xy + 1e-5), 0.0);
-      vUp = mat3(modelMatrix) * vec3(0.0, 0.0, 1.0);
-      gl_Position = place(modelMatrix * vec4(position, 1.0));
-    }`,
+  vertex: discVertex,
   fragment: /* glsl */ `
-    ${groundGlsl} ${studioGlsl} ${showGlsl}
-    uniform float uPresence;
-    varying vec3 vRadial, vUp; varying float vRadius;
-    vec3 spectrum(float um) { vec3 x = (um - vec3(0.61, 0.54, 0.45)) / vec3(0.075, 0.07, 0.06); return max(vec3(0.0), 1.0 - x * x); }
-    vec3 rainbow(vec3 v, vec3 radial, vec3 lamp) {
+    ${groundGlsl} ${studioGlsl} ${showGlsl} ${discGlsl}
+    // What the eye makes of one wavelength (micrometres): violet begins with a little red again.
+    vec3 spectrum(float um, float blur) {
+      vec3 width = sqrt(vec3(0.043, 0.036, 0.026) * vec3(0.043, 0.036, 0.026) + blur * blur);
+      vec3 x = (um - vec3(0.602, 0.545, 0.456)) / width;
+      float violet = (um - 0.418) / 0.02;
+      return exp(-0.5 * x * x) * vec3(0.043, 0.036, 0.026) / width + vec3(0.22, 0.0, 0.12) * exp(-0.5 * violet * violet);
+    }
+    // A lamp at a place in the room. Across the tracks its light leaves the disc in one direction per colour and order.
+    vec3 split(vec3 v, vec3 radial, vec3 lamp, float size) {
       float s = dot(radial, normalize(lamp - vWorld) - v);
-      float u = abs(s) * 1.6;
-      vec3 c = vec3(0.0);
-      for (int n = 1; n <= 5; n++) c += spectrum(u / float(n)) / float(n);
-      return c * 0.5 + exp(-s * s * 90.0) * 0.35;
+      float path = abs(s) * 1.6;
+      vec3 c = vec3(exp(-s * s / (0.0016 + size * size * 0.35)) * 0.8);
+      c += spectrum(path, size) + spectrum(path / 2.0, size * 0.5) * 0.62 + spectrum(path / 3.0, size * 0.34) * 0.36 + spectrum(path / 4.0, size * 0.25) * 0.22;
+      return c;
     }
     void main() {
       vec3 v = viewDir();
-      vec3 radial = normalize(vRadial);
       vec3 up = normalize(vUp);
-      float data = smoothstep(0.375, 0.38, vRadius) * (1.0 - smoothstep(0.972, 0.977, vRadius));
-      // The silver itself stays dark, so the colours of the split light carry the disc.
-      vec3 light = studio(reflect(v, up), 0.03);
-      vec3 c = light * mix(0.13, 0.085, data) * mix(1.0, 2.6, uFinish);
-      vec3 split = rainbow(v, radial, vec3(-6.0, 3.2, vWorld.z + 5.0)) + rainbow(v, radial, vec3(7.0, 4.5, vWorld.z + 4.0)) + rainbow(v, radial, vec3(1.0, -5.0, vWorld.z + 6.0));
-      c += data * split * split * mix(0.95, 0.7, uFinish);
-      // Hub and rim are clear plastic with a bright ring where the silver begins.
-      c += 0.35 * (smoothstep(0.366, 0.374, vRadius) - smoothstep(0.378, 0.386, vRadius));
-      c += 0.2 * smoothstep(0.978, 0.99, vRadius);
+      vec3 radial = normalize(vRadial);
+      float tracks = ring(TRACKS, TRACKS_END);
+      vec3 light = studio(nearby(reflect(v, up)), mix(0.012, 0.05, tracks));
+      // The silver stays dark, so that the split light carries the disc.
+      vec3 c = light * mix(0.2, 0.05, tracks) * mix(1.0, 2.6, uFinish);
+      vec3 colours = split(v, radial, vCentre + vec3(-3.4, 3.6, 5.2), 0.02) * 0.72 + split(v, radial, vCentre + vec3(5.0, 1.4, 3.0), 0.07) * 0.26;
+      colours *= 0.45 + 0.75 * colours;
+      // Recorded and empty rings differ a little, and the last ring carries nothing.
+      float band = 0.94 + 0.06 * sin(vRadius * 2.1) * sin(vRadius * 0.73 + 1.0);
+      c += tracks * colours * band * mix(1.0, 0.8, uFinish);
       show(developed(c), uPresence);
+    }`,
+});
+
+/** The clear plastic of a compact disc: its hub with the ridge, and the last millimetre of the rim. What is behind it shows through. */
+export const discClearMaterial = () => material({
+  uniforms: { uPresence: { value: 1 } },
+  transparent: true,
+  premultipliedAlpha: true,
+  depthWrite: false,
+  vertex: discVertex,
+  fragment: /* glsl */ `
+    ${groundGlsl} ${studioGlsl} ${showGlsl} ${discGlsl}
+    void main() {
+      float clear = 1.0 - ring(SILVER, SILVER_END);
+      if (clear < 0.01) discard;
+      vec3 v = viewDir();
+      vec3 up = normalize(vUp);
+      up *= -sign(dot(v, up));
+      // The ridge and the edges are round: they bend the light, and shine where they face a lamp.
+      float ridge = (vRadius - RIDGE) / 0.55;
+      float bend = -2.2 * ridge * exp(-ridge * ridge * 1.4) + 1.6 * smoothstep(HOLE + 0.9, HOLE, vRadius) * -1.0 + 1.4 * smoothstep(EDGE - 0.8, EDGE, vRadius);
+      vec3 n = normalize(up + normalize(vRadial) * bend * 0.55);
+      float rim = pow(1.0 - abs(dot(v, n)), 4.0);
+      vec3 light = studio(nearby(reflect(v, n)), 0.02);
+      float presence = seen(uPresence) * clear;
+      float shine = 0.045 + 0.5 * rim + 0.16 * min(abs(bend), 1.0);
+      // Plastic swallows a little of the light, more of it where it is bent.
+      float cover = 0.07 + 0.3 * min(abs(bend), 1.0) + 0.3 * rim;
+      gl_FragColor = vec4(developed(light * shine) * presence, cover * presence);
     }`,
 });
 

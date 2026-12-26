@@ -127,9 +127,9 @@ vec3 viewDir() {
 
 vec3 developed(vec3 light) { return linearToOutputTexel(vec4(toneMapping(light), 1.0)).rgb; }
 
-// Prints a colour as the visitor sees it; a reflection sinks into the floor with its height above it.
+// How much of an object is to be seen here: a reflection sinks into the floor with its height above it.
 // \`presence\` 0 is an object that has not come out of the dark (or the bright) of the room yet.
-void show(vec3 color, float presence) {
+float seen(float presence) {
   presence *= uThere;
   if (uMirror > 0.5) {
     float height = (vWorld.y - uFloorY) / uMirrorReach;
@@ -137,6 +137,11 @@ void show(vec3 color, float presence) {
     presence *= uMirrorGain * pow(clamp(1.0 - height, 0.0, 1.0), 1.35);
   }
   if (presence < 0.004) discard;
+  return presence;
+}
+// Prints a colour as the visitor sees it.
+void show(vec3 color, float presence) {
+  presence = seen(presence);
   gl_FragColor = vec4(presence < 0.999 ? mix(ground(gl_FragCoord.xy), color, presence) : color, 1.0);
 }
 void show(vec3 color) { show(color, 1.0); }

@@ -17,6 +17,37 @@ export const looks = {
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
+/** Half the extent of a case, seen from above, in a direction that is `angle` away from the row. */
+const reach = ({ turn, width, depth }, angle) => (width * Math.abs(Math.cos(angle - turn)) + depth * Math.abs(Math.sin(angle - turn))) / 2;
+
+/**
+ * How far apart the centres of two solid cases in a row have to be so that they just touch. Seen from above both are
+ * rectangles, turned by `turn` as three.js counts it; they are apart as soon as an edge of one of them separates them.
+ */
+export function contact(one, other) {
+  let least = Infinity;
+  for (const { turn } of [one, other]) {
+    for (const angle of [turn, turn + Math.PI / 2]) {
+      least = Math.min(least, (reach(one, angle) + reach(other, angle)) / Math.max(Math.abs(Math.cos(angle)), 1e-9));
+    }
+  }
+  return least;
+}
+
+/**
+ * A case that turns needs room: it pushes its neighbours aside, from the one at `middle` outwards, so that no case of the
+ * row cuts into another. `gap` is the air that stays between them. Changes `x` of the cases.
+ */
+export function makeWay(cases, middle, gap) {
+  for (const side of [1, -1]) {
+    for (let i = middle + side; cases[i]; i += side) {
+      const [inner, outer] = [cases[i - side], cases[i]];
+      const least = inner.x * side + contact(inner, outer) + gap;
+      if (outer.x * side < least) outer.x = least * side;
+    }
+  }
+}
+
 export class DeckGeometry {
   /**
    * `gap`: smallest distance between the two covers nearest the centre, at every moment of a movement.

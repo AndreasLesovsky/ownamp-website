@@ -2,8 +2,9 @@
 // (CoverFlowPhysicsTest.kt, CoverFlowGeometryTest.kt).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DeckGeometry, looks } from '../src/scripts/deck/geometry.js';
+import { DeckGeometry, looks, makeWay } from '../src/scripts/deck/geometry.js';
 import { DeckMotion, inertiaTimeConstant, targetIndex } from '../src/scripts/deck/physics.js';
+import { CASE, DISC, MM } from '../src/scripts/stage/geometry.js';
 
 const { friction } = looks.nano;
 const near = (actual, expected, tolerance) => assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} is not within ${tolerance} of ${expected}`);
@@ -75,31 +76,65 @@ test('the centred cover faces the visitor, its neighbours turn by the angle of t
   }
 });
 
+// Seen from above every case is a rectangle; two of them are apart if an edge of one separates them.
+const outline = ({ x, turn, width, depth }) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => {
+  const [u, v] = [(a * width) / 2, (b * depth) / 2];
+  return [x + u * Math.cos(turn) + v * Math.sin(turn), v * Math.cos(turn) - u * Math.sin(turn)];
+});
+const distanceBetween = (one, other) => Math.max(...[one, other].flatMap((shape) => shape.map(([x, y], i) => {
+  const [nextX, nextY] = shape[(i + 1) % 4];
+  const length = Math.hypot(nextX - x, nextY - y);
+  const along = (points) => points.map(([px, py]) => (px * (nextY - y) - py * (nextX - x)) / length);
+  const [a, b] = [along(one), along(other)];
+  return Math.max(Math.min(...a) - Math.max(...b), Math.min(...b) - Math.max(...a));
+})));
+
 test('the cases on the stage never cut into each other', () => {
-  // Seen from above every case is a rectangle; two of them are apart if an edge of one separates them.
-  const outline = (geometry, distance) => {
+  const caseAt = (geometry, distance) => {
     const x = geometry.x(distance);
-    const turn = geometry.turn(distance) - Math.atan2(x, 7) * Math.min(Math.abs(distance), 1);
-    const size = geometry.scale(distance);
-    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => {
-      const [u, v] = [(a * size) / 2, (b * size * 0.075) / 2];
-      return [x + u * Math.cos(turn) + v * Math.sin(turn), v * Math.cos(turn) - u * Math.sin(turn)];
-    });
+    const width = geometry.scale(distance);
+    return { x, turn: geometry.turn(distance) - Math.atan2(x, 7) * Math.min(Math.abs(distance), 1), width, depth: width * CASE.depth };
   };
-  const distanceBetween = (one, other) => Math.max(...[one, other].flatMap((shape) => shape.map(([x, y], i) => {
-    const [nextX, nextY] = shape[(i + 1) % 4];
-    const length = Math.hypot(nextX - x, nextY - y);
-    const along = (points) => points.map(([px, py]) => (px * (nextY - y) - py * (nextX - x)) / length);
-    const [a, b] = [along(one), along(other)];
-    return Math.max(Math.min(...a) - Math.max(...b), Math.min(...b) - Math.max(...a));
-  })));
   for (const [name, look] of Object.entries(looks)) {
-    const geometry = new DeckGeometry(look, { gap: 0.075, depth: 0.075 });
+    const geometry = new DeckGeometry(look, CASE);
     for (let position = 0; position <= 1; position += 0.02) {
       for (let i = -5; i < 6; i++) {
-        const apart = distanceBetween(outline(geometry, i - position), outline(geometry, i + 1 - position));
+        const apart = distanceBetween(outline(caseAt(geometry, i - position)), outline(caseAt(geometry, i + 1 - position)));
         assert.ok(apart > 0.05, `${name}: ${apart.toFixed(3)} between ${i} and ${i + 1} at ${position.toFixed(2)}`);
       }
     }
   }
+});
+
+test('a case that turns pushes its neighbours aside and never cuts into them', () => {
+  // Any row whatever: the turns, sizes and places come from a sequence that is the same in every run.
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let run = 0; run < 400; run++) {
+    const row = Array.from({ length: 15 }, (_, i) => ({ x: (i - 7) * (0.05 + 0.1 * random()), turn: (random() - 0.5) * Math.PI, width: 0.7 + 0.3 * random(), depth: CASE.depth }));
+    const middle = row[7].x;
+    makeWay(row, 7, 0.01);
+    assert.equal(row[7].x, middle, 'the case in the middle stays');
+    for (let i = 1; i < row.length; i++) {
+      const apart = distanceBetween(outline(row[i - 1]), outline(row[i]));
+      assert.ok(apart > 0, `run ${run}: ${apart.toFixed(4)} between ${i - 1} and ${i}`);
+    }
+  }
+  // Where there is room enough nobody moves.
+  const free = [-2, -1, 0, 1, 2].map((x) => ({ x, turn: 0, width: 0.9, depth: CASE.depth }));
+  makeWay(free, 2, 0.01);
+  assert.deepEqual(free.map(({ x }) => x), [-2, -1, 0, 1, 2]);
+});
+
+test('disc and case have the measures of real ones', () => {
+  // ECMA-130, section 8, as diameters: 15 mm hole, tracks from 46 mm at the latest, silver up to 118 mm, 120 mm, 1.2 mm thick.
+  assert.equal(DISC.hole * 2, 15);
+  assert.ok(DISC.silver * 2 <= 44 && DISC.silver * 2 > 33, 'the silver begins behind the clamping area');
+  assert.ok(DISC.tracks * 2 <= 46);
+  assert.ok(DISC.silverEnd * 2 <= 118);
+  assert.equal(DISC.edge * 2, 120);
+  assert.equal(DISC.thickness, 1.2);
+  // It fits into its case, and the case is a jewel case.
+  assert.ok(DISC.edge * 2 * MM < 1);
+  near(CASE.depth / MM, 10.4, 1e-9);
 });
